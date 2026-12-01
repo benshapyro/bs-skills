@@ -18,6 +18,8 @@ The October export took two hours by hand on 2026-10-31. [src: finance lead]
 ```
 Passes if: exits 0.
 Seen failing: swapped two columns on 2026-11-09; 1 failed.
+Receipts: acceptance.sh output and the exported October file.
+Checked by: reconcile.py, then Dana, finance lead.
 ## Pieces
 <!-- a comment with a [[slot]] is ignored -->
 ### 1. One invoice
@@ -75,6 +77,8 @@ CASES = [(old, new, 1, msg) for old, new, msg in [
     ("| No production writes | deny rule |\n", "", "'## Agent rules': fill in"),
     ("```\n./scripts/acceptance.sh\n```\n", "Run it.\n", "Done when: put the command"),
     ("Passes if:", "Result:", "'Passes if:'"),
+    ("Receipts: acceptance.sh output and the exported October file.\n", "", "Done when: add 'Receipts:'"),
+    ("Checked by: reconcile.py, then Dana, finance lead.\n", "", "Done when: add 'Checked by:'"),
     ("Seen failing: swapped two columns on 2026-11-09; 1 failed.", "Seen failing: no", "Done when: never seen failing"),
     ("Seen failing: dropped the last row; 1 failed.\n", "", "'2. Month export': add 'Seen failing:'"),
     ("**Decided by:** pytest", "", "'2. Month export': no 'Decided by:'"),
@@ -131,6 +135,9 @@ class ReadyCheck(unittest.TestCase):
         got, out = run(brief.replace("--max-turns 120 ", ""), light=True)
         self.assertEqual(got, 1)
         self.assertIn("cap the tool enforces", out)
+        got, out = run(brief.replace(" > ", " | tee ").replace("Receipts:", "Proof:"), light=True)
+        self.assertEqual(got, 1)
+        self.assertIn("'Receipts:'", out)
 
     def test_blank_template_has_gaps(self):
         with open(os.path.join(HERE, "..", "references", "spec-template.md"), encoding="utf-8") as f:
