@@ -2,6 +2,16 @@
 
 A record of every change to this skill, most recent first.
 
+## v2.0 — 2026-11-30 19:55 PST
+
+Folded in the repo-wide half of a research brief on verifying agent work, instead of adding a separate skill. Directed by Ben Shapiro.
+
+Decision: the per-task checks went to build-spec, the once-per-repo setup came here. The first number goes up because the gap list and the usual fix set now find and propose new things.
+
+- Two new gaps: a reviewer or check that reads its rules from the change it judges, and no record of misses or of which checker findings were real.
+- Three new items in the usual set: rules and scripts from the default branch, a receipts check shipped in observe mode, and a misses log plus checker scorecard.
+- Second real run noted: a payments app whose PR reviewer read its rules from the PR.
+
 ## v1.0 — 2026-11-24 09:25 PST
 
 New skill. It checks a codebase before an AI coding agent works in it and, on the owner's say-so, closes the gaps as a tested local patch. Two modes: Check (read what exists, score it on a five-rung ladder, list gaps worst first, stop) and Set up (also build the fixes on a private branch, prove each lock, hand over a patch and a one-page before and after). It never pushes, never opens secret files and never rewrites the owner's instruction files.
