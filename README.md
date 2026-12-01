@@ -1,6 +1,6 @@
 # bs-skills
 
-Claude skills by Ben Shapiro, grouped into four plugins. They work in Claude (the app, Cowork and Claude Code) and in Codex. Plain Markdown, plus a few small scripts.
+Claude skills by Ben Shapiro, grouped into five plugins. They work in Claude (the app, Cowork and Claude Code) and in Codex. Plain Markdown, plus a few small scripts.
 
 | Plugin | Skills | For |
 |---|---|---|
@@ -8,6 +8,7 @@ Claude skills by Ben Shapiro, grouped into four plugins. They work in Claude (th
 | `product` | `prd`, `build-spec`, `codebase-audit`, `preflight`, `changelog`, `ai-pr-review-setup` | Deciding what to build, speccing it for a coding agent, auditing a codebase, locking a repo down before an agent works in it, keeping change history, and automatic pull request reviews |
 | `writing` | `say-less-but-more`, `walk-me-through`, `learn-anything`, `build-log` | Tightening drafts, interactive explainers, learning a subject properly, and logging lessons worth writing about |
 | `music` | `suno-assistant` | Songwriting prompts for Suno |
+| `productivity` | `parking-lot` | Capturing ideas and open loops into one list, a weekly review, and picking what to do next |
 
 ## Install
 
