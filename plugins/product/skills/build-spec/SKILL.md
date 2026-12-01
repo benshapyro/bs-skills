@@ -1,8 +1,8 @@
 ---
 name: build-spec
-description: Readies work for a coding agent to build unattended (overnight, a /goal loop, a headless claude -p job) so the run finishes alone and fixes the real problem. Sizes the preparation, limits what the agent may touch, writes a spec whose finish line is a runnable command, and hands over a paste-ready start command. Later says whether a finished run actually fixed the problem. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?" or "can Claude build the booking page while I sleep?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, personal goals, decks, or small edits. Never starts the build.
+description: Readies work for a coding agent so it finishes alone and fixes the real problem, with a finish line written before the work, proof to bring back, a separate checker, and a later verdict on whether the run worked. For a small job it writes just a finish line and the proof; for an unattended run (overnight, a /goal loop, a headless claude -p job) a full spec and a paste-ready start command. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?", "can Claude build the booking page while I sleep?" or "what does done mean for this task?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, repo-wide checks and locks (use preflight), personal goals or decks. Never starts the build.
 metadata:
-  version: "3.0"
+  version: "4.0"
 ---
 
 # Build spec
@@ -17,10 +17,11 @@ A finished run (log, branch, pull request) goes to `references/review.md`. A wri
 
 Ask one thing: if this run went wrong with nobody watching, what would it take to notice and put right? Weigh that against how much code it touches, then pick a level.
 
-If one plain request to the agent would do it, say so and stop: no spec, no checker.
+If one plain request to the agent would do it, skip the spec but still write the finish line before the work starts: one sentence an outsider could check, plus the proof to bring back. Example: "Done when a coach with no team sees 'No teams yet' on the test site; bring back a phone-size screenshot." For research: "Done when every claim links a page that says it." Then stop.
 
 | Level | Fits | You produce |
 |---|---|---|
+| Finish line | One plain request | One checkable sentence and the proof to bring back |
 | Brief | One small change, obvious test | A start command, a "done when", informal checks; `--light` check |
 | Full spec | A real feature or fix | A spec from `references/spec-template.md` |
 | Chain | Too big for one night | Runs in order, a spec apiece, each keeping earlier work passing |
@@ -64,6 +65,16 @@ Fill in a copy of `references/spec-template.md` in the project (in a repository,
 - **Model behavior** (a prompt, a classifier): success is example inputs with the answers the person expects, written before the build.
 - **Sources** on every requirement, so facts and guesses stay apart. Saying a check catches a case means showing that case, or marking it `(assumed: ...)`.
 
+## Proof and the checker
+
+An agent saying "done" is a claim. Every spec, brief and finish line also says how the claim gets checked.
+
+- **Receipts, not a report.** Name the proof the agent brings back: test output, a screenshot, a record id, a link. A result with no receipts is not done.
+- **A different checker.** The agent that did the work does not grade it. Name who checks (a second model, a test robot, a person), and have them gather their own evidence where they can: open the real page, run the check, open the cited source. The checker reads the receipts before the agent's summary; a review of a finished run (`references/review.md`) does the same.
+- **Yes/no questions.** Write the checks as short questions with an expected answer and one piece of evidence each, before the build: "Signed in as a parent, is the refund button refused? Expect yes, screenshot." A broad "does this look right?" is easy to fool.
+- **Three tries.** The agent fixes a failing check at most three times, then stops and reports. It never skips, disables or loosens a check to get green.
+- **Read back a passed-along yes.** When an approval reaches the agent through another agent or thread, it quotes the person's exact words and what they approved before acting. If the words don't name this step, it asks the person.
+
 ## Check it before handover
 
 1. **Ready check:** `python3 scripts/ready_check.py <spec.md>` (`--light` for a brief). 0 is READY; 1 is GAPS, listed; 2 is ON HOLD, complete but stopped by a Still open item or unproven launch blocker. Fix and rerun. Without Python, run its checks by eye and say so.
@@ -74,7 +85,7 @@ Fill in a copy of `references/spec-template.md` in the project (in a repository,
 
 The spec holds the detail; your reply doesn't repeat it. Aim for two minutes of reading: what you wrote and where, the level you picked (theirs to change), each decision needed from them with your recommendation, what to do before launch, the command to paste with its cap as a number, when they'll be needed, and to come back with the log for a review.
 
-Watch for hidden open decisions, checks never seen failing, a stall on a missing key, a requirement quietly left unbuilt, and every test green while the person still can't do the job.
+Watch for a "done" with no receipts, hidden open decisions, checks never seen failing, a stall on a missing key, a requirement quietly left unbuilt, and every test green while the person still can't do the job.
 
 ## Keeping this skill up to date
 

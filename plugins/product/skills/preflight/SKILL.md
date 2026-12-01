@@ -1,8 +1,8 @@
 ---
 name: preflight
-description: Checks and locks down a codebase before an AI coding agent works in it, alone or supervised. Reads what is already set up, scores it on a five-rung safety ladder, lists the gaps in plain English (rules that only ask versus locks that hold), then on the owner's say-so closes them as a tested local patch (permissions, secret deny rules, locks on fragile files, checks after each edit, a done-gate). Never pushes. Use for "is it safe to let Claude loose on this repo", "set up Claude Code on this repo", "make this repo agent-ready", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of existing hooks and settings, even if nobody says "preflight". Not for a code-quality audit (codebase-audit), pull request review setup (ai-pr-review-setup) or writing the task an agent will run (build-spec).
+description: Checks and locks down a codebase before an AI coding agent works in it, alone or supervised. Reads what is already set up, scores it on a five-rung safety ladder, lists the gaps in plain English (rules that only ask versus locks that hold), then on the owner's say-so closes them as a tested local patch (permissions, secret deny rules, locks on fragile files, checks after each edit, a done-gate, checkers that read their rules from the default branch, a receipts check, a misses log and a checker scorecard). Never pushes. Use for "is it safe to let Claude loose on this repo", "set up Claude Code on this repo", "make this repo agent-ready", "how should this repo check agent work", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of existing hooks and settings, even if nobody says "preflight". Not for a code-quality audit (codebase-audit), pull request review setup (ai-pr-review-setup) or writing or judging one task (build-spec).
 metadata:
-  version: "1.0"
+  version: "2.0"
 ---
 
 # Preflight
@@ -87,6 +87,8 @@ Look for these in particular. They were the real gaps on the first repo this was
 - **No done-gate.** Nothing stops the agent saying "done" while checks fail.
 - **Contradictions.** The instruction file says two opposite things (for example "push freely" and "merge only through the safe script").
 - **Unprotected judges.** The agent can edit the tests, the CI config or the lock scripts themselves.
+- **A rulebook the change can rewrite.** An automatic reviewer or check that reads its rules or script from the change being checked (a PR reviewer that reads CLAUDE.md from the PR's checkout, a workflow that runs the PR's copy of a check). The change can loosen the rules that judge it. Found on the second repo this was run on.
+- **No memory of misses.** Nothing records what slipped past the checks, or which checker findings were real, so the same slip recurs and nobody knows which checker to trust.
 
 Also say what is already good. The owner should see what not to touch.
 
@@ -105,6 +107,9 @@ The usual set, smallest first. `references/hook-patterns.md` has a worked exampl
 3. **Check after each edit.** A PostToolUse hook that runs the repo's own fast check on the one file just edited and exits 2 with the findings on stderr.
 4. **Done-gate.** A Stop hook that runs the same check over changed and new files and exits 2 while it fails. It must exit 0 when `stop_hook_active` is true. Keep it under a couple of seconds; a slow gate gets removed.
 5. **Sandbox.** Recommend it, since it is the only layer here that holds. Add it to shared settings only if you tested it on this machine.
+6. **Rules from the default branch.** Make every automatic reviewer and CI check read its rules and script from the base branch, not the change. The change's edit to them is still reviewed as part of the diff; it just doesn't grade itself. Prove it with a test that fails on the current workflow and passes on the new one.
+7. **Receipts check.** A PR template with Finish line, Receipts and Checked by, and a CI check that warns when the first two are empty. Ship it in observe mode (warn, never block), run the base branch's copy, and pass the PR body as an environment variable, never inside a shell command. Switch to blocking only after a few weeks of warnings that were right.
+8. **Misses log and checker scorecard.** Two tables where the owner keeps notes. Misses: date, what slipped, who caught it, check added; the same kind twice gets a test or hook (rung L4). Scorecard: date, checker, item, finding, real / false / missed; after about 20 rows, decide with numbers which checkers to keep and what to stop checking by hand.
 
 Keep pure rules in a function that tests can import. Do not write a lock that commits, pushes or auto-fixes on its own.
 
@@ -147,7 +152,7 @@ Lead with the outcome and the surprise, if there was one. Then the gaps closed, 
 
 ## Where this comes from, and its limits
 
-Built from one private trial in November 2026 on a server-rendered marketing site whose owner had worked with an agent for months, plus a research set of 236 saved setup tips, of which about seven in ten held up when checked against current docs. On that repo the instruction file, path rules, a page lock and a content gate already existed; the trial added ask-before-push, secret deny rules, a shell tripwire, a per-edit check and a done-gate, with 30 new tests. Not yet tested: the sandbox step, the settings changes inside a live interactive session, any repo with no prior agent setup, and any non-Claude agent. When it is run on a second repo, update this section and the gap list in Step 3.
+Built from one private trial in November 2026 on a server-rendered marketing site whose owner had worked with an agent for months, plus a research set of 236 saved setup tips, of which about seven in ten held up when checked against current docs. On that repo the instruction file, path rules, a page lock and a content gate already existed; the trial added ask-before-push, secret deny rules, a shell tripwire, a per-edit check and a done-gate, with 30 new tests. Second run, December 2026, on a payments app with an automatic Claude PR reviewer: the reviewer read its rules from the PR's own checkout, and the fix reads them from the default branch, with a test that fails before and passes after. Items 6 to 8 of Step 5 came from that run and a research brief on verifying agent work. Not yet tested: the sandbox step, the settings changes inside a live interactive session, any repo with no prior agent setup, and any non-Claude agent. When it is run on a second repo, update this section and the gap list in Step 3.
 
 ## Files in this skill
 

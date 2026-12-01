@@ -2,6 +2,17 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v4.0 — 2026-11-30 19:55 PST
+
+Folded in the per-task half of a research brief on verifying agent work, instead of adding a separate skill. Directed by Ben Shapiro.
+
+Decision: merge into build-spec and preflight rather than ship a new verify-agent-work skill. Options: a separate skill, one merged skill, or each half where the work already happens. Reason: defining done before the work and judging a finished run were already this skill's job, so a third skill would overlap. The first number goes up because a one-request job now gets a finish line instead of nothing.
+
+- One plain request now gets a finish line: one checkable sentence and the proof to bring back. New "Finish line" row in the sizing table.
+- New section, **Proof and the checker**: receipts not a report, a different checker that gathers its own evidence and reads receipts before the summary, yes/no checks written before the build, a three-try cap, and a read-back for approvals passed between agents.
+- The handover reply watches for a "done" with no receipts.
+- Description now covers small jobs and points repo-wide checks to preflight.
+
 ## v3.0 — 2026-11-23 23:20 PST
 
 Five changes from a trial that gave the same four jobs to this skill and four other toolsets. Directed by Ben Shapiro.
