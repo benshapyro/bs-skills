@@ -122,6 +122,10 @@ def check(text, spec_name, light=False):
             gaps.append("Done when: put the command in a ``` block")
         if not field(done, "Passes if"):
             gaps.append("Done when: add 'Passes if:' (the exact passing result)")
+        if not field(done, "Receipts"):
+            gaps.append("Done when: add 'Receipts:' (the proof the agent brings back)")
+        if not field(done, "Checked by"):
+            gaps.append("Done when: add 'Checked by:' (who checks besides the building agent)")
         gaps += [] if light else seen_failing(done, "Done when")
     if "Start command" in secs:
         gaps += check_command(secs["Start command"], None if light else spec_name)

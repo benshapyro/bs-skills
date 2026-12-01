@@ -2,6 +2,16 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v5.0 — 2026-12-01 10:30 PST
+
+Code only again, plus two fixes from a review of v4.0. Directed by Ben Shapiro.
+
+Decision: send work that isn't code to a new done-check skill instead of covering it here. Options: keep research checking in this skill's finish-line level, one combined skill, or a separate skill. Reason: this skill's tools (ready check, turn caps, start command) fit coding runs, and its description rarely loads for research or written work. The first number goes up because a v4.0 spec now fails the ready check until it adds two fields.
+
+- Description points research, writing and other non-code work to done-check; the research finish-line example is gone.
+- The template's agent rule now allows three tries before stopping, matching "Proof and the checker". It said stop at once, and an unattended run follows the template.
+- Done when gains **Receipts** and **Checked by**, named to match preflight's PR template. The ready check requires both, for briefs too; three new test cases, each seen failing before the checker changed.
+
 ## v4.0 — 2026-11-30 19:55 PST
 
 Folded in the per-task half of a research brief on verifying agent work, instead of adding a separate skill. Directed by Ben Shapiro.

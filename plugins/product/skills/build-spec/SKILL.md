@@ -1,8 +1,8 @@
 ---
 name: build-spec
-description: Readies work for a coding agent so it finishes alone and fixes the real problem, with a finish line written before the work, proof to bring back, a separate checker, and a later verdict on whether the run worked. For a small job it writes just a finish line and the proof; for an unattended run (overnight, a /goal loop, a headless claude -p job) a full spec and a paste-ready start command. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?", "can Claude build the booking page while I sleep?" or "what does done mean for this task?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, repo-wide checks and locks (use preflight), personal goals or decks. Never starts the build.
+description: Readies work for a coding agent so it finishes alone and fixes the real problem, with a finish line written before the work, proof to bring back, a separate checker, and a later verdict on whether the run worked. For a small job it writes just a finish line and the proof; for an unattended run (overnight, a /goal loop, a headless claude -p job) a full spec and a paste-ready start command. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?", "can Claude build the booking page while I sleep?" or "what does done mean for this task?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, repo-wide checks and locks (use preflight), research, writing or other work that isn't code (use done-check), personal goals or decks. Never starts the build.
 metadata:
-  version: "4.0"
+  version: "5.0"
 ---
 
 # Build spec
@@ -17,7 +17,7 @@ A finished run (log, branch, pull request) goes to `references/review.md`. A wri
 
 Ask one thing: if this run went wrong with nobody watching, what would it take to notice and put right? Weigh that against how much code it touches, then pick a level.
 
-If one plain request to the agent would do it, skip the spec but still write the finish line before the work starts: one sentence an outsider could check, plus the proof to bring back. Example: "Done when a coach with no team sees 'No teams yet' on the test site; bring back a phone-size screenshot." For research: "Done when every claim links a page that says it." Then stop.
+If one plain request to the agent would do it, skip the spec but still write the finish line before the work starts: one sentence an outsider could check, plus the proof to bring back. Example: "Done when a coach with no team sees 'No teams yet' on the test site; bring back a phone-size screenshot." Then stop.
 
 | Level | Fits | You produce |
 |---|---|---|

@@ -13,6 +13,8 @@
 ```
 Passes if: [[exact passing result]]
 Seen failing: [[working code broken on purpose, what it printed, date]]
+Receipts: [[what the agent brings back as proof: test output, screenshots, record ids, links]]
+Checked by: [[who or what checks besides the building agent: a second model, a script, a named person]]
 
 ## Pieces
 <!-- Thin slices in build order, each working end to end, each Check run on varied inputs. Full spec or chain: for each Check, write down the laziest code that would still pass it, then add an input that code gets wrong. Model-behavior work: piece 1 builds the example-case runner. -->
@@ -50,7 +52,7 @@ Judge on: [[now or a date]]
 ## Agent rules
 | Rule | Enforced by |
 |---|---|
-| Report a failing check and stop; never weaken it or touch existing tests. | [[baseline in Done when + review]] |
+| Fix a failing check at most three times, then stop and report. Never skip, weaken or edit a check or existing tests to get green. | [[baseline in Done when + review]] |
 | Write each piece's check before its code. It must still be seen failing against working code afterwards. | [[Seen failing on each piece + review]] |
 | A fix run: reproduce the fault and name its cause in the log before changing any code. | [[a failing test committed before the fix / prose only]] |
 | [[rule]] | [[deny rule / hook / test / prose only]] |
