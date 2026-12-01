@@ -2,6 +2,13 @@
 
 A record of every change to this skill, most recent first.
 
+## v2.1 — 2026-11-30 22:05 PST
+
+Correction to v2.0, on Ben Shapiro's request for a Codex review of the app change it described.
+
+- v2.0 said the second repo's PR reviewer read its rules from the PR. It did not: the Claude GitHub Action already restores the root CLAUDE.md and .claude/ from the base branch on pull request events. The gap entry now says to read the reviewer's own code first and names the action's built-in restore; the one real leftover is a nested CLAUDE.md a PR adds.
+- Fix item 6 now warns against copying files over PR-controlled paths or putting branch names into shell lines, and points to `pull_request_target` with read-only contents for checks that only read PR text.
+
 ## v2.0 — 2026-11-30 19:55 PST
 
 Folded in the repo-wide half of a research brief on verifying agent work, instead of adding a separate skill. Directed by Ben Shapiro.
