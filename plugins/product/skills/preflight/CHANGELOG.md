@@ -2,6 +2,13 @@
 
 A record of every change to this skill, most recent first.
 
+## v2.2 — 2026-12-01 10:50 PST
+
+Two small fixes from a review of v2.1, on Ben Shapiro's go.
+
+- The misses log and checker scorecard now have one named home, `docs/current/agent-checks.md`, matching the filing skill's place for living documents. Without it, separate runs could start separate files and split the history the scorecard needs.
+- The testing note now says to update it after a third repo; the second run is already recorded.
+
 ## v2.1 — 2026-11-30 22:05 PST
 
 Correction to v2.0, on Ben Shapiro's request for a Codex review of the app change it described.
