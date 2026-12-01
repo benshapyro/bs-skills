@@ -24,6 +24,11 @@
       "name": "music",
       "source": "./plugins/music",
       "description": "Songwriting and music production with Suno: from an idea to a ready-to-paste prompt, and refining across generations."
+    },
+    {
+      "name": "productivity",
+      "source": "./plugins/productivity",
+      "description": "Keeping track of personal work: a parking lot that captures ideas and open loops without slowing you down, a weekly review, and help picking what to do next."
     }
   ]
 }

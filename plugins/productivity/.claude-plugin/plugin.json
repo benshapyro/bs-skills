@@ -1,0 +1,9 @@
+{
+  "name": "productivity",
+  "description": "Keeping track of personal work: a parking lot that captures ideas and open loops without slowing you down, a weekly review, and help picking what to do next.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "license": "MIT"
+}
