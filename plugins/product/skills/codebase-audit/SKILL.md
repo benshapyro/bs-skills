@@ -91,7 +91,7 @@ Several repos add a **seams pass** at any tier: what crosses repos (API calls, s
 
 ### Phase 2. Map before judging
 
-Build the picture before forming opinions. Work out what the product does from the code itself (README, entry points, routes, UI), not by asking the owner.
+Map the components below at the scope chosen for this audit. Work out what the product does from the code itself (README, entry points, routes, UI), not by asking the owner.
 
 - Components and what each owns. Entry points (web routes, API handlers, jobs, webhooks, mobile shells).
 - Data stores, what lives in each, and who can read or write it.
@@ -101,11 +101,11 @@ Build the picture before forming opinions. Work out what the product does from t
 - For each critical workflow, name who depends on it, the observable outcome they expect, the conditions under which it must hold, and the consequence if it fails. Cite the source of the expectation. If sources disagree, record the product decision needed before calling the behavior a defect.
 - Label every relationship as **confirmed** (seen in code or config), **likely** (inferred), or **unverified**.
 
-Output of this phase: a C4-style context and container map, plus the traced flows. These become layer 2.
+For an open-ended audit, layer 2 contains the system map and traced flows. For a focused audit, it contains the affected workflow trace and relevant boundaries.
 
 ### Phase 3. Investigate
 
-Pick lenses from this menu. It is a menu, not a checklist: use what fits the codebase and the reader, and record the skips on the sizing card.
+Pick lenses from this menu. It is a menu, not a checklist: use what fits the codebase and the reader, and record significant exclusions on the sizing card or focused scope note.
 
 | Lens | Look for | What "fine" looks like |
 | --- | --- | --- |
@@ -176,7 +176,7 @@ Default home: a document (a Claude Doc where available) for layers 1, 2 and 4, a
 
 **Client-safe version** (only when asked): a copy that leaves out what the user lists as sensitive (typically revenue and pricing, detail of personal data exposure, people and HR issues, anything about acquirers or partners). Every claim about the owner's systems stays framed as a hypothesis to confirm or correct. Never share the internal version by default.
 
-**State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, finding IDs with their status. On a re-run, read it, re-check only what changed since those commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For each production follow-up, record its status separately in the manifest and link its trigger and closure criteria. Revisit pending checks even if the code revision is unchanged.
+**State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, workflows and areas actually examined, known coverage gaps, and finding IDs with their status. On a re-run, compare the new scope with recorded coverage. Examine newly included areas even at the same revision. Within previously covered areas, re-check changes since the recorded commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For each production follow-up, record its status separately in the manifest and link its trigger and closure criteria. Revisit pending checks even if the code revision is unchanged.
 
 ## Subagents
 
