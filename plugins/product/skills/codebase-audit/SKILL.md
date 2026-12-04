@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Evidence-cited codebase audit for a non-technical owner. Use for onboarding, due diligence, investigating a reported problem, or deciding whether a proposed refactor is worthwhile. Not for PR or diff review.
 metadata:
-  version: "5.0"
+  version: "5.1"
 ---
 
 # Codebase Audit
@@ -137,7 +137,7 @@ Every finding uses the **finding format**:
 - **Severity**: critical, high, medium, low
 - **Effort**: S (hours), M (days), L (weeks)
 - **Who it affects**: end users, customers, the company, engineers
-- **First step**
+- **First step** and the role able to take it. Name a specific assignee only when supported by evidence.
 - **Evidence needed to close it:** specify the observation that would resolve the question or demonstrate the intended outcome. Separate what can be checked locally from what needs deployment or access.
 
 While investigating, also keep:
@@ -161,6 +161,7 @@ If independent verification is unavailable, mark it pending, keep the finding at
 The main agent does this alone, with everything side by side.
 
 - Merge duplicates; group findings that share a root cause.
+- When evidence points to an existing issue, branch, pull request or release, check what it covers at the audited revision before recommending new work. Cite the overlap and the remaining action. Verify merge and deployment status separately when they affect the decision. Record an unknown when the evidence is outside scope or unavailable.
 - Rank by severity, then by how likely it is to bite, then by effort (cheap fixes for serious problems first).
 - Sequence proposed changes by dependency. Give each independently reviewable change an intended outcome, the behavior to preserve, and a completion check. Include these in the findings register and surface the first moves on the decision page.
 - Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. Separately say how to verify the benefit that justified the work. For example, record what the last policy change required and check whether the next comparable change is simpler while intentional exceptions still work. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open. A claim of fewer failures also needs a comparable pre-change rate using the same definition and denominator.
@@ -171,7 +172,7 @@ The main agent does this alone, with everything side by side.
 
 Four layers, each for a different reader. Layers 1 and 2 are prose; layer 3 is a table people sort and filter.
 
-1. **Decision page.** One screen, no jargon. What this is, the top risks (at most 5), what's solid, the actions the evidence justifies, and a one-line scope note. Zero recommended changes is a valid result. State what you checked so the owner can judge that conclusion. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
+1. **Decision page.** One screen, no jargon. Lead with the next decision or action, who can take it, and any priority work that can proceed independently. Include the top risks (at most 5), what's solid, and a one-line note on the system and scope. Zero recommended changes is a valid result. In a sentence or two, explain what the checks showed. Identify failures reproduced, safeguards that held, and consequential checks skipped or blocked, as applicable. Say why a missing check matters. Include counts only when they help interpret the result. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
 2. **How it works.** The system explained by following one real user action end to end, the map or focused workflow trace, and a short glossary of terms the reader will meet. Quote code exactly, never simplified.
 3. **Findings register.** Every finding in the finding format, plus any examined concerns that proved reasonable.
 4. **Evidence appendix.** Citations, commands run, tool output, conflicts between sources, open questions, coverage note.
