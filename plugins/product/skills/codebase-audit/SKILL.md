@@ -152,7 +152,7 @@ The main agent does this alone, with everything side by side.
 - Merge duplicates; group findings that share a root cause.
 - Rank by severity, then by how likely it is to bite, then by effort (cheap fixes for serious problems first).
 - Sequence proposed changes by dependency. Give each independently reviewable change an intended outcome, the behavior to preserve, and a completion check. Include these in the findings register and surface the first moves on the decision page.
-- Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open.
+- Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open. A claim of fewer failures also needs a comparable pre-change rate using the same definition and denominator.
 - Where sources disagree (docs vs code, owner's claim vs data, two subagents), keep both and say which you believe and why.
 - Write the coverage note: what was read deeply, skimmed or skipped; tools run; models and number of agents used; rough time taken.
 
@@ -169,7 +169,7 @@ Default home: a document (a Claude Doc where available) for layers 1, 2 and 4, a
 
 **Client-safe version** (only when asked): a copy that leaves out what the user lists as sensitive (typically revenue and pricing, detail of personal data exposure, people and HR issues, anything about acquirers or partners). Every claim about the owner's systems stays framed as a hypothesis to confirm or correct. Never share the internal version by default.
 
-**State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, finding IDs with their status. On a re-run, read it, re-check only what changed since those commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For findings with a pending production check, revisit the evidence even if the code revision is unchanged.
+**State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, finding IDs with their status. On a re-run, read it, re-check only what changed since those commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For each production follow-up, record its status separately in the manifest and link its trigger and closure criteria. Revisit pending checks even if the code revision is unchanged.
 
 ## Subagents
 
