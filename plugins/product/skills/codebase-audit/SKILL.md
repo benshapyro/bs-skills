@@ -73,7 +73,7 @@ ls -a; ls .github/workflows 2>/dev/null                            # CI, config,
 
 Size the tier on source files, not all tracked files: data dumps, images and PDFs inflate the count. Hotspots = files in both the largest and the most-changed source lists. Note anything big that is not code (data exports, documents) for the data safety lens. If gitleaks, trufflehog, npm audit, pip-audit or similar are installed, run them now and keep the output for the appendix. Install nothing into the target repo.
 
-Write the **sizing card** and put it at the top of the working notes and of the final output:
+At the top of the working notes, record the **sizing card** below. Include it in the final evidence appendix.
 
 - Repos, files, lines, languages, age, contributors, test and CI presence.
 - Tier (below), the plan, which lenses you will use and which you will skip and why.
@@ -183,7 +183,7 @@ Lead the owner report with what can happen to a person or their work, the decisi
 
 Use the project's visual style when useful. Choose diagrams and controls that help the reader answer a question. Render the HTML at desktop and phone widths and follow the main link to its evidence. Check that the reader can also reach every finding. If rendering is unavailable, state which checks remain open.
 
-**Client-safe version** (only when asked): a copy that leaves out what the user lists as sensitive (typically revenue and pricing, detail of personal data exposure, people and HR issues, anything about acquirers or partners). Every claim about the owner's systems stays framed as a hypothesis to confirm or correct. Never share the internal version by default.
+**Client-safe version** (only when asked): a copy that leaves out what the user lists as sensitive (typically revenue and pricing, detail of personal data exposure, people and HR issues, anything about acquirers or partners). Every claim about the owner's systems stays framed as a hypothesis to confirm or correct. Never share the internal version by default. Place the client-safe files in their own delivery folder. Remove sensitive material from the register, rendered content, embedded data and link targets. Check the files and follow the links from that folder to verify that the reader can reach only material cleared for that audience.
 
 **State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, workflows and areas actually examined, known coverage gaps, and finding IDs with their status. On a re-run, compare the new scope with recorded coverage. Examine newly included areas even at the same revision. Within previously covered areas, re-check changes since the recorded commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For each production follow-up, record its status separately in the manifest and link its trigger and closure criteria. Revisit pending checks even if the code revision is unchanged.
 
