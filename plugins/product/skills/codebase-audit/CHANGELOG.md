@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## 3.0 — 2026-12-03 22:12 PST
+
+A reported problem or proposed refactor can now receive a focused audit. Refactor recommendations compare the cost of leaving working code alone with the smallest useful change and identify how to check its benefit. The report can recommend zero changes. On Ben's request.
+
 ## 2.1 — 2026-12-03 22:05 PST
 
 When an unknown could change priorities, the decision page distinguishes the first investigation from the first fix and explains how each possible result affects the plan. Findings distinguish a demonstrable failure from its observed production impact. Small audits now explicitly follow the existing independent review rule for high and critical findings. On Ben's request.

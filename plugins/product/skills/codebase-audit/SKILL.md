@@ -1,8 +1,8 @@
 ---
 name: codebase-audit
-description: Deep read of one or more unfamiliar codebases into a prioritized, evidence-cited audit a non-technical owner can act on. Use for onboarding, due diligence, or "what are we dealing with". Not for PR or diff review.
+description: Evidence-cited codebase audit for a non-technical owner. Use for onboarding, due diligence, investigating a reported problem, or deciding whether a proposed refactor is worthwhile. Not for PR or diff review.
 metadata:
-  version: "2.1"
+  version: "3.0"
 ---
 
 # Codebase Audit
@@ -14,7 +14,7 @@ Give someone who did not write this code an accurate picture of what it is, what
 
 Check every judgment call against that sentence. A good run passes all five:
 
-1. A non-technical reader can name the top 3 risks and the first next step after 5 minutes with the decision page.
+1. A non-technical reader can explain the material risks found and what action, if any, the evidence supports after 5 minutes with the decision page.
 2. An engineer can verify any finding in about 2 minutes from its citation.
 3. Nothing is invented. Every number, path or claim has a source or is marked unknown.
 4. It says what is fine, not only what is wrong.
@@ -45,11 +45,16 @@ Read these from the request; ask only for what is missing and changes the plan (
 
 ## The spine
 
-Every run goes through the same six phases in this order. Only the depth changes.
+Choose the scope from the decision the owner faces.
+
+- **Open-ended audit:** use the repository-wide sizing and mapping steps below to choose workflows for deeper review.
+- **Reported problem or proposed refactor:** start at the affected workflow. In phases 1 and 2, record the revision, symptom or proposal, relevant callers and boundaries, and what is outside scope. This short scope note and workflow trace replace the repository inventory, size tiers, and whole-system map. Expand only when evidence elsewhere could change the decision, such as another caller relying on the same rule. State why you expanded and keep conclusions within what you examined.
+
+Both scopes use the same evidence, independent verification, and reporting standards.
 
 ### Phase 1. Size up
 
-Measure, don't guess. For each repo, from its root:
+For an open-ended audit, measure each repo from its root:
 
 ```bash
 git rev-parse --is-shallow-repository                              # "true" = history is cut; fetch --unshallow (read-only) or say so
@@ -92,7 +97,7 @@ Build the picture before forming opinions. Work out what the product does from t
 - Data stores, what lives in each, and who can read or write it.
 - External services (payments, email, auth, analytics, hosting).
 - How it is built, tested and deployed, and which environments exist.
-- Trace 2 or 3 critical flows end to end as: trigger, then validation and auth, then state change, then side effect, then who sees the result. Pick flows that touch money, personal data, or the product's core promise.
+- For an open-ended audit, trace 2 or 3 critical flows end to end as: trigger, then validation and auth, then state change, then side effect, then who sees the result. Pick flows that touch money, personal data, or the product's core promise.
 - For each critical workflow, name who depends on it, the observable outcome they expect, the conditions under which it must hold, and the consequence if it fails. Cite the source of the expectation. If sources disagree, record the product decision needed before calling the behavior a defect.
 - Label every relationship as **confirmed** (seen in code or config), **likely** (inferred), or **unverified**.
 
@@ -114,7 +119,9 @@ Pick lenses from this menu. It is a menu, not a checklist: use what fits the cod
 | Live systems (only with access, read-only) | Does production match the repo: deployed rules, environment config, backups, keys in use, real usage | Production equals the repo, plus known extras |
 | Cost | Expensive queries, unbounded scans, oversized infrastructure | Spend tracks usage |
 
-Depth rule: spend the reading budget on entry points, money paths, auth and personal data, hotspots, and anything the owner named as critical. Breadth first, then depth where it matters.
+For a broad audit, start with critical entry points and hotspots. For a focused request, follow the affected path and its dependencies until the evidence supports a decision or a specific missing fact blocks it.
+
+Before recommending a refactor of working code, identify the change, failure, or recurring burden the current structure makes costly. Cite evidence such as a missed caller in an earlier edit or a committed change that touches the same rule. Compare the smallest useful refactor with leaving the code alone, including the cost and risk of each. If the benefit is speculative, say what would justify revisiting it.
 
 Every finding uses the **finding format**:
 
@@ -131,7 +138,7 @@ Every finding uses the **finding format**:
 
 While investigating, also keep:
 
-- **Looks bad but is fine.** Things you considered flagging and did not, with the reason. If this list is empty, you did not look hard enough.
+- **Looks bad but is fine.** Things you considered flagging and did not, with the reason. Include examples only when you encountered them.
 - **What's solid.** Strengths worth keeping, with evidence.
 - **Open questions** for the owner.
 
@@ -152,7 +159,7 @@ The main agent does this alone, with everything side by side.
 - Merge duplicates; group findings that share a root cause.
 - Rank by severity, then by how likely it is to bite, then by effort (cheap fixes for serious problems first).
 - Sequence proposed changes by dependency. Give each independently reviewable change an intended outcome, the behavior to preserve, and a completion check. Include these in the findings register and surface the first moves on the decision page.
-- Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open. A claim of fewer failures also needs a comparable pre-change rate using the same definition and denominator.
+- Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. Separately say how to verify the benefit that justified the work. For example, record what the last policy change required and check whether the next comparable change is simpler while intentional exceptions still work. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open. A claim of fewer failures also needs a comparable pre-change rate using the same definition and denominator.
 - Where sources disagree (docs vs code, owner's claim vs data, two subagents), keep both and say which you believe and why.
 - Write the coverage note: what was read deeply, skimmed or skipped; tools run; models and number of agents used; rough time taken.
 
@@ -160,9 +167,9 @@ The main agent does this alone, with everything side by side.
 
 Four layers, each for a different reader. Layers 1 and 2 are prose; layer 3 is a table people sort and filter.
 
-1. **Decision page.** One screen, no jargon. What this is, the top risks (at most 5), what's solid, the first 3 moves, and the sizing card in one line. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
-2. **How it works.** The system explained by following one real user action end to end, the C4 map, and a short glossary of terms the reader will meet. Quote code exactly, never simplified.
-3. **Findings register.** Every finding in the finding format, plus the "looks bad but is fine" list.
+1. **Decision page.** One screen, no jargon. What this is, the top risks (at most 5), what's solid, the actions the evidence justifies, and a one-line scope note. Zero recommended changes is a valid result. State what you checked so the owner can judge that conclusion. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
+2. **How it works.** The system explained by following one real user action end to end, the map or focused workflow trace, and a short glossary of terms the reader will meet. Quote code exactly, never simplified.
+3. **Findings register.** Every finding in the finding format, plus any examined concerns that proved reasonable.
 4. **Evidence appendix.** Citations, commands run, tool output, conflicts between sources, open questions, coverage note.
 
 Default home: a document (a Claude Doc where available) for layers 1, 2 and 4, and an interactive page for layer 3 when the register has more than about 20 findings. Use markdown files in the audit folder when that is all the environment offers or the reader is an engineering team. Pick what serves the reader; the four layers and their contents are fixed, the format is not.
@@ -207,7 +214,7 @@ Not every host lets a skill choose a model. If you can't, say which model the ru
 - Run the five goal checks at the top against the draft.
 - Every finding has evidence and a confidence label. Every critical or high one passed Phase 4.
 - The decision page has no jargon a non-technical owner would stop on.
-- "Looks bad but is fine", "what's solid" and the coverage note are present.
+- Coverage is explicit. Any reported strengths, dismissed concerns, and proposed actions have supporting evidence.
 - No secret values, no invented numbers.
 - In a client-safe version, none of the sensitive topics the user listed appear.
 
