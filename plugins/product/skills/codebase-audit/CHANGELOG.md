@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## 4.0 — 2026-12-03 22:30 PST
+
+The lead chooses parallel or sequential investigation by the decision and its evidence. Repository size still guides coverage. Worker handoffs carry the same revision and access boundaries, serious findings require a fresh verifier, and the coverage note records what delegation contributed. Added optional Codex and Claude Code operating guidance. On Ben's request.
+
 ## 3.0 — 2026-12-03 22:12 PST
 
 A reported problem or proposed refactor can now receive a focused audit. Refactor recommendations compare the cost of leaving working code alone with the smallest useful change and identify how to check its benefit. The report can recommend zero changes. On Ben's request.

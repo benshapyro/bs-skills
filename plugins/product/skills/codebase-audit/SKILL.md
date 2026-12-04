@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Evidence-cited codebase audit for a non-technical owner. Use for onboarding, due diligence, investigating a reported problem, or deciding whether a proposed refactor is worthwhile. Not for PR or diff review.
 metadata:
-  version: "3.0"
+  version: "4.0"
 ---
 
 # Codebase Audit
@@ -81,9 +81,9 @@ Write the **sizing card** and put it at the top of the working notes and of the 
 
 | Tier | Signal | Plan |
 | --- | --- | --- |
-| Small | under ~300 source files in total | Main agent reads most of it directly. Use a second reviewer only for Phase 4 verification of high or critical findings. |
-| Medium | ~300 to 3,000 source files | Map everything cheaply, then read deeply only hotspots and critical flows. One subagent per area. |
-| Large | over 3,000 source files, or more than 3 repos | As medium, plus area subagents write briefs and the main agent never reads raw code except to re-check critical findings. |
+| Small | under ~300 source files in total | Read most source files directly when useful. |
+| Medium | ~300 to 3,000 source files | Map the main areas, then read hotspots and critical flows in depth. |
+| Large | over 3,000 source files, or more than 3 repos | Map systems and their boundaries first. Sample within each selected area and reopen the code behind consequential claims. |
 
 Several repos add a **seams pass** at any tier: what crosses repos (API calls, shared data and schemas, auth, deploy order, shared secrets). Problems often live there.
 
@@ -144,13 +144,13 @@ While investigating, also keep:
 
 ### Phase 4. Verify
 
-For every critical and high finding, a separate agent that did not make the finding tries to disprove it. It gets only the claim and the citation, not the reasoning. It returns: holds, holds with a narrower scope, or does not hold, with evidence.
+For each high or critical finding, use a fresh reviewer who did not investigate it. Supply only the claim and its citation as evidence, along with the revision, allowed scope and read-only constraints. Start with fresh context so the reviewer can try to disprove the claim without seeing the investigation or proposed fix. It returns: holds, holds with a narrower scope, or does not hold, with evidence.
 
 - Holds: mark confirmed.
 - Narrower: rewrite the finding to the narrower claim.
 - Does not hold, or the verifier can't tell: back to Phase 3 for that finding, or downgrade to likely or unverified. Never ship it as confirmed.
 
-Re-open the evidence yourself for anything you will put on the decision page.
+If independent verification is unavailable, mark it pending, keep the finding at likely or unverified, and report the gap. The lead reopens the decisive evidence for anything on the decision page.
 
 ### Phase 5. Synthesize
 
@@ -161,7 +161,7 @@ The main agent does this alone, with everything side by side.
 - Sequence proposed changes by dependency. Give each independently reviewable change an intended outcome, the behavior to preserve, and a completion check. Include these in the findings register and surface the first moves on the decision page.
 - Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. Separately say how to verify the benefit that justified the work. For example, record what the last policy change required and check whether the next comparable change is simpler while intentional exceptions still work. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open. A claim of fewer failures also needs a comparable pre-change rate using the same definition and denominator.
 - Where sources disagree (docs vs code, owner's claim vs data, two subagents), keep both and say which you believe and why.
-- Write the coverage note: what was read deeply, skimmed or skipped; tools run; models and number of agents used; rough time taken.
+- Write the coverage note: what was read deeply, skimmed or skipped; tools run; models and number of agents used; rough time taken. If work was delegated, say briefly which check changed a decision, narrowed a claim, ruled out a concern, or left the recommendation unchanged.
 
 ### Phase 6. Deliver
 
@@ -178,22 +178,21 @@ Default home: a document (a Claude Doc where available) for layers 1, 2 and 4, a
 
 **State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, workflows and areas actually examined, known coverage gaps, and finding IDs with their status. On a re-run, compare the new scope with recorded coverage. Examine newly included areas even at the same revision. Within previously covered areas, re-check changes since the recorded commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For each production follow-up, record its status separately in the manifest and link its trigger and closure criteria. Revisit pending checks even if the code revision is unchanged.
 
-## Subagents
+## Choosing how to delegate
 
-The main agent's context is the scarce resource: it has to hold the whole picture at the end. Give it conclusions, not file dumps.
+One lead owns the scope, reconciles conflicting evidence, and writes the recommendation. Use the size tiers for coverage. Choose workers by the questions that could change the decision.
 
-Use a subagent:
+| Setup | When to use it |
+| --- | --- |
+| Lead alone | Follow a focused question directly when each next check depends on what you just learned. |
+| Parallel investigators | Split distinct questions that can be answered independently and brought together for one decision. For example, one investigator traces duplicate detection while another checks which cases the tests exercise. |
+| Sequential specialist | If a discovery raises a bounded question requiring different expertise or fresh context, hand over the question and supporting evidence. Otherwise the lead continues the trace. |
+| Independent verifier | Apply Phase 4 at every repository size. A worker who saw the investigator’s reasoning cannot provide this check. |
+| Nested investigators | Default to one level of delegation. A worker should return a new lead to the coordinator unless it can identify a distinct question, explain why a child is useful, and name who will check the result. |
 
-- **To keep the main context clean:** mapping one area or one repo, running scanners, sweeping many files for a pattern. It returns a short brief with citations.
-- **For independent work in parallel:** one per repo or area in Phase 2, one per lens in Phase 3. Launch independent agents together.
-- **For fresh eyes:** the Phase 4 verifier is always a separate agent.
-- **For writers on large outputs:** give each writer a brief with code snippets already extracted, so it never re-reads the repo.
+Only the lead receives the whole audit assignment. Give each worker a question, revision, allowed paths and evidence sources, relevant read-only rules and exclusions, and the decision its answer informs. Return observations with source locations, assumptions, and what remains unknown. For independent verification, use the narrower evidence handoff in Phase 4. Enforce scope through available host permissions as well as the brief. The lead checks decisive evidence directly, including when several agents agree.
 
-The Phase 4 requirement takes precedence at every repository size. Otherwise, handle small audits, single lookups, quick checks and synthesis directly.
-
-Every brief to a subagent states: the goal; the scope (paths or repo); what is already known or ruled out; the hard rules above; the return format (finding format with confidence labels, or a map with confirmed / likely / unverified labels); and a length limit for the reply.
-
-Every handoff loses detail, so re-open the evidence yourself for anything critical before it ships.
+For optional host controls and ways to reuse a successful run, see [Running audits in Codex and Claude Code](references/running-multi-agent-audits.md).
 
 ## Models
 
@@ -212,7 +211,7 @@ Not every host lets a skill choose a model. If you can't, say which model the ru
 ## Quality checks before delivering
 
 - Run the five goal checks at the top against the draft.
-- Every finding has evidence and a confidence label. Every critical or high one passed Phase 4.
+- Every finding has evidence and a confidence label. Every confirmed critical or high finding passed Phase 4. Pending verification is visible.
 - The decision page has no jargon a non-technical owner would stop on.
 - Coverage is explicit. Any reported strengths, dismissed concerns, and proposed actions have supporting evidence.
 - No secret values, no invented numbers.
