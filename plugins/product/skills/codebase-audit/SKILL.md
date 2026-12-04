@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Deep read of one or more unfamiliar codebases into a prioritized, evidence-cited audit a non-technical owner can act on. Use for onboarding, due diligence, or "what are we dealing with". Not for PR or diff review.
 metadata:
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Codebase Audit
@@ -76,7 +76,7 @@ Write the **sizing card** and put it at the top of the working notes and of the 
 
 | Tier | Signal | Plan |
 | --- | --- | --- |
-| Small | under ~300 source files in total | Main agent reads most of it directly. No subagents. |
+| Small | under ~300 source files in total | Main agent reads most of it directly. Use a second reviewer only for Phase 4 verification of high or critical findings. |
 | Medium | ~300 to 3,000 source files | Map everything cheaply, then read deeply only hotspots and critical flows. One subagent per area. |
 | Large | over 3,000 source files, or more than 3 repos | As medium, plus area subagents write briefs and the main agent never reads raw code except to re-check critical findings. |
 
@@ -121,7 +121,7 @@ Every finding uses the **finding format**:
 - **ID** (stable across re-runs, e.g. `SEC-03`)
 - **Title** in plain English
 - **What and why it matters**, including the business consequence
-- **Evidence**: `path/to/file.ext:LINE`, a command and its output, or a screenshot. No evidence, no finding.
+- **Evidence**: `path/to/file.ext:LINE`, a command and its output, or a screenshot. No evidence, no finding. For a consequential failure, distinguish the conditions under which it can happen, any observed production occurrence, and which people or records are known to be affected. A reproducible failure can justify prevention while historical impact remains unknown.
 - **Confidence**: confirmed, likely, unverified
 - **Severity**: critical, high, medium, low
 - **Effort**: S (hours), M (days), L (weeks)
@@ -160,7 +160,7 @@ The main agent does this alone, with everything side by side.
 
 Four layers, each for a different reader. Layers 1 and 2 are prose; layer 3 is a table people sort and filter.
 
-1. **Decision page.** One screen, no jargon. What this is, the top risks (at most 5), what's solid, the first 3 moves, and the sizing card in one line.
+1. **Decision page.** One screen, no jargon. What this is, the top risks (at most 5), what's solid, the first 3 moves, and the sizing card in one line. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
 2. **How it works.** The system explained by following one real user action end to end, the C4 map, and a short glossary of terms the reader will meet. Quote code exactly, never simplified.
 3. **Findings register.** Every finding in the finding format, plus the "looks bad but is fine" list.
 4. **Evidence appendix.** Citations, commands run, tool output, conflicts between sources, open questions, coverage note.
@@ -182,7 +182,7 @@ Use a subagent:
 - **For fresh eyes:** the Phase 4 verifier is always a separate agent.
 - **For writers on large outputs:** give each writer a brief with code snippets already extracted, so it never re-reads the repo.
 
-Don't use one for a Small tier job, a single lookup, anything you can check in a couple of tool calls, or synthesis.
+The Phase 4 requirement takes precedence at every repository size. Otherwise, handle small audits, single lookups, quick checks and synthesis directly.
 
 Every brief to a subagent states: the goal; the scope (paths or repo); what is already known or ruled out; the hard rules above; the return format (finding format with confidence labels, or a map with confirmed / likely / unverified labels); and a length limit for the reply.
 
