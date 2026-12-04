@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## 2.0 — 2026-12-03 21:27 PST
+
+Each critical workflow now states the outcome people depend on. Findings specify the evidence needed to close them, and the improvement plan names dependencies and behavior to preserve. Production verification stays open until the triggering condition has been observed. Added a plain-English companion with a worked example. On Ben's request.
+
 ## 1.1 — 2026-11-12
 
 Moved the version from the body text into the header, where the maintenance note says it lives, when the skill joined the personal-skills plugin. No change in behaviour. On Ben's request.
