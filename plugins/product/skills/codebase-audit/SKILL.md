@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Deep read of one or more unfamiliar codebases into a prioritized, evidence-cited audit a non-technical owner can act on. Use for onboarding, due diligence, or "what are we dealing with". Not for PR or diff review.
 metadata:
-  version: "1.1"
+  version: "2.0"
 ---
 
 # Codebase Audit
@@ -21,6 +21,8 @@ Check every judgment call against that sentence. A good run passes all five:
 5. It says what it did not look at.
 
 Not this skill's job: reviewing a diff or PR, fixing code, recommending a rewrite, grading the team.
+
+For the owner-facing explanation and a worked example, see the [plain-English audit guide](references/codebase-audit-method.md).
 
 ## Hard rules (never flexible)
 
@@ -91,6 +93,7 @@ Build the picture before forming opinions. Work out what the product does from t
 - External services (payments, email, auth, analytics, hosting).
 - How it is built, tested and deployed, and which environments exist.
 - Trace 2 or 3 critical flows end to end as: trigger, then validation and auth, then state change, then side effect, then who sees the result. Pick flows that touch money, personal data, or the product's core promise.
+- For each critical workflow, name who depends on it, the observable outcome they expect, the conditions under which it must hold, and the consequence if it fails. Cite the source of the expectation. If sources disagree, record the product decision needed before calling the behavior a defect.
 - Label every relationship as **confirmed** (seen in code or config), **likely** (inferred), or **unverified**.
 
 Output of this phase: a C4-style context and container map, plus the traced flows. These become layer 2.
@@ -124,6 +127,7 @@ Every finding uses the **finding format**:
 - **Effort**: S (hours), M (days), L (weeks)
 - **Who it affects**: end users, customers, the company, engineers
 - **First step**
+- **Evidence needed to close it:** specify the observation that would resolve the question or demonstrate the intended outcome. Separate what can be checked locally from what needs deployment or access.
 
 While investigating, also keep:
 
@@ -147,6 +151,8 @@ The main agent does this alone, with everything side by side.
 
 - Merge duplicates; group findings that share a root cause.
 - Rank by severity, then by how likely it is to bite, then by effort (cheap fixes for serious problems first).
+- Sequence proposed changes by dependency. Give each independently reviewable change an intended outcome, the behavior to preserve, and a completion check. Include these in the findings register and surface the first moves on the decision page.
+- Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open.
 - Where sources disagree (docs vs code, owner's claim vs data, two subagents), keep both and say which you believe and why.
 - Write the coverage note: what was read deeply, skimmed or skipped; tools run; models and number of agents used; rough time taken.
 
@@ -163,7 +169,7 @@ Default home: a document (a Claude Doc where available) for layers 1, 2 and 4, a
 
 **Client-safe version** (only when asked): a copy that leaves out what the user lists as sensitive (typically revenue and pricing, detail of personal data exposure, people and HR issues, anything about acquirers or partners). Every claim about the owner's systems stays framed as a hypothesis to confirm or correct. Never share the internal version by default.
 
-**State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, finding IDs with their status. On a re-run, read it, re-check only what changed since those commits, and mark each finding **new**, **resolved** or **still open**.
+**State for re-runs.** Write `audit-state/manifest.json` in the scratch folder (not the target repo): the date, the commit hash of each repo, finding IDs with their status. On a re-run, read it, re-check only what changed since those commits, and mark each finding **new**, **resolved** or **still open**. A local fix can be verified while its production outcome remains open. For findings with a pending production check, revisit the evidence even if the code revision is unchanged.
 
 ## Subagents
 
