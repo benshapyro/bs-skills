@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## 5.0 — 2026-12-03 22:55 PST
+
+Broad audits now pair workflow tracing with implementation samples and a read-only rehearsal of a realistic change. The coverage note identifies which areas were inspected and the findings register retains evidence beyond the owner summary. Added a two-case evaluation for detecting defects and avoiding unnecessary refactors. On Ben's request.
+
 ## 4.0 — 2026-12-03 22:30 PST
 
 The lead chooses parallel or sequential investigation by the decision and its evidence. Repository size still guides coverage. Worker handoffs carry the same revision and access boundaries, serious findings require a fresh verifier, and the coverage note records what delegation contributed. Added optional Codex and Claude Code operating guidance. On Ben's request.
