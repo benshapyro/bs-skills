@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## 6.0 — 2026-12-03 23:24 PST
+
+Recommendations account for existing work and identify who can take the remaining action. The decision page highlights independent next steps and explains what checks demonstrated or left uncertain. On Ben's request.
+
 ## 5.0 — 2026-12-03 22:55 PST
 
 Broad audits now pair workflow tracing with implementation samples and a read-only rehearsal of a realistic change. The coverage note identifies which areas were inspected and the findings register retains evidence beyond the owner summary. Added a two-case evaluation for detecting defects and avoiding unnecessary refactors. On Ben's request.
