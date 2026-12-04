@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Evidence-cited codebase audit for a non-technical owner. Use for onboarding, due diligence, investigating a reported problem, or deciding whether a proposed refactor is worthwhile. Not for PR or diff review.
 metadata:
-  version: "4.0"
+  version: "5.0"
 ---
 
 # Codebase Audit
@@ -121,6 +121,10 @@ Pick lenses from this menu. It is a menu, not a checklist: use what fits the cod
 
 For a broad audit, start with critical entry points and hotspots. For a focused request, follow the affected path and its dependencies until the evidence supports a decision or a specific missing fact blocks it.
 
+**Implementation quality in a broad audit.** Alongside the workflow trace, sample actual code across the major areas. Choose consequential units, areas where edits recur together, and at least one ordinary path for comparison. Use size, branching or duplication to select candidates. For each deep sample, read the function or type in its file, its relevant callers, and the tests. What do callers rely on? Can the interface represent a misleading state? Which assertion would fail if the rule broke? Check history where available before treating an exception as accidental. Tie any finding to an observed consequence or a credible future change. An ordinary sample may justify leaving the code alone.
+
+**Rehearse one change in a broad audit.** Pick an actual past change or a credible planned one. Without editing the target, trace the affected code, callers, stored data or interfaces, and the checks an engineer would need. For a past change, start at the revision immediately before it, trace the expected edit sites, then compare with the actual edits and available review history. If that revision is unavailable, label the reconstruction partial. For a planned change, label the predicted effort and risk as estimates. If there is no credible scenario, record the gap. For a focused audit use this exercise only when it helps answer the original question.
+
 Before recommending a refactor of working code, identify the change, failure, or recurring burden the current structure makes costly. Cite evidence such as a missed caller in an earlier edit or a committed change that touches the same rule. Compare the smallest useful refactor with leaving the code alone, including the cost and risk of each. If the benefit is speculative, say what would justify revisiting it.
 
 Every finding uses the **finding format**:
@@ -161,7 +165,7 @@ The main agent does this alone, with everything side by side.
 - Sequence proposed changes by dependency. Give each independently reviewable change an intended outcome, the behavior to preserve, and a completion check. Include these in the findings register and surface the first moves on the decision page.
 - Match the check to the claim. For a bug, specify the same case to run before and after. For a refactor, compare observable behavior across representative callers. Separately say how to verify the benefit that justified the work. For example, record what the last policy change required and check whether the next comparable change is simpler while intentional exceptions still work. For speed, specify a baseline and comparable workload. For a production outcome, identify the version, population, observation window, and evidence that the triggering condition occurred. If it was never observed, keep production verification open. A claim of fewer failures also needs a comparable pre-change rate using the same definition and denominator.
 - Where sources disagree (docs vs code, owner's claim vs data, two subagents), keep both and say which you believe and why.
-- Write the coverage note: what was read deeply, skimmed or skipped; tools run; models and number of agents used; rough time taken. If work was delegated, say briefly which check changed a decision, narrowed a claim, ruled out a concern, or left the recommendation unchanged.
+- Write the coverage note: for each major in-scope area, identify what was only inventoried, sampled deeply, or skipped and why. Cite the implementation samples and put all material findings in the register, including those omitted from the short decision page. Record tools run; models and number of agents used; rough time taken. If work was delegated, say briefly which check changed a decision, narrowed a claim, ruled out a concern, or left the recommendation unchanged.
 
 ### Phase 6. Deliver
 
@@ -216,6 +220,8 @@ Not every host lets a skill choose a model. If you can't, say which model the ru
 - Coverage is explicit. Any reported strengths, dismissed concerns, and proposed actions have supporting evidence.
 - No secret values, no invented numbers.
 - In a client-safe version, none of the sensitive topics the user listed appear.
+
+To compare revisions of the audit method, use the optional [two-case evaluation](references/evaluating-audit-quality.md). Run it when evaluating the skill itself.
 
 ## Keeping this skill up to date
 
