@@ -8,7 +8,7 @@ In the desktop model picker, select **Ultra** if available for a broad audit wit
 
 ## Claude Code
 
-For one interactive audit, type “use a small workflow” with the skill and scope. Open `/workflows` to inspect stages, agent results and usage. “Small” guides planning and does not enforce a spending limit. If the sequence proves useful with different inputs, select the run and press `s` to save it as a reusable command. For a session where repeated workflow planning is desirable, `/effort ultracode` enables it on supported configurations. [Dynamic workflows](https://code.claude.com/docs/en/workflows)
+For one interactive audit, type “use a small workflow” with the skill and scope. Open `/workflows` to inspect stages, agent results and usage. “Small” guides planning and does not enforce a spending limit. If the sequence proves useful with different inputs, select the run and press `s` and choose the personal location to save it outside the audited repository. A project-level save writes into the project and requires a separate, authorized change. For a session where repeated workflow planning is desirable, `/effort ultracode` enables it on supported configurations. [Dynamic workflows](https://code.claude.com/docs/en/workflows)
 
 ## Example assignment
 
