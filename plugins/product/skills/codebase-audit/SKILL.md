@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Evidence-cited codebase audit for a non-technical owner. Use for onboarding, due diligence, investigating a reported problem, or deciding whether a proposed refactor is worthwhile. Not for PR or diff review.
 metadata:
-  version: "5.1"
+  version: "6.0"
 ---
 
 # Codebase Audit
@@ -172,7 +172,7 @@ The main agent does this alone, with everything side by side.
 
 Four layers, each for a different reader. Layers 1 and 2 are prose; layer 3 is a table people sort and filter.
 
-1. **Decision page.** One screen, no jargon. Lead with the next decision or action, who can take it, and any priority work that can proceed independently. Include the top risks (at most 5), what's solid, and a one-line note on the system and scope. Zero recommended changes is a valid result. In a sentence or two, explain what the checks showed. Identify failures reproduced, safeguards that held, and consequential checks skipped or blocked, as applicable. Say why a missing check matters. Include counts only when they help interpret the result. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
+1. **Decision page.** One screen, no jargon. Lead with the next decision or action, who can take it, and any priority work that can proceed independently. Include the top risks (at most 5), what's solid, and a one-line note on the system and scope. Zero recommended changes is a valid result. In a sentence or two, name the decisive checks, distinguish code inspection from behavior actually exercised, and explain what each showed. Identify failures reproduced, safeguards that held, and consequential checks skipped or blocked, as applicable. Say why a missing check matters. Include counts only when they help interpret the result. When an uncertainty could change the order of work, identify the first question to investigate separately from the first change worth making on current evidence. Give the smallest check that could change the decision and say what to do if it confirms the concern, rules it out under the tested conditions, or leaves it unresolved.
 2. **How it works.** The system explained by following one real user action end to end, the map or focused workflow trace, and a short glossary of terms the reader will meet. Quote code exactly, never simplified.
 3. **Findings register.** Every finding in the finding format, plus any examined concerns that proved reasonable.
 4. **Evidence appendix.** Citations, commands run, tool output, conflicts between sources, open questions, coverage note.

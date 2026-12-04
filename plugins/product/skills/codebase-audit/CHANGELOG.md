@@ -2,7 +2,7 @@
 
 A record of every change to this skill, most recent first.
 
-## 5.1 — 2026-12-03 23:24 PST
+## 6.0 — 2026-12-03 23:24 PST
 
 Recommendations account for existing work and identify who can take the remaining action. The decision page highlights independent next steps and explains what checks demonstrated or left uncertain. On Ben's request.
 
