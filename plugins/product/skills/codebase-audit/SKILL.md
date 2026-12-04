@@ -2,7 +2,7 @@
 name: codebase-audit
 description: Evidence-cited codebase audit for a non-technical owner. Use for onboarding, due diligence, investigating a reported problem, or deciding whether a proposed refactor is worthwhile. Not for PR or diff review.
 metadata:
-  version: "6.0"
+  version: "7.0"
 ---
 
 # Codebase Audit
@@ -137,7 +137,7 @@ Every finding uses the **finding format**:
 - **Severity**: critical, high, medium, low
 - **Effort**: S (hours), M (days), L (weeks)
 - **Who it affects**: end users, customers, the company, engineers
-- **First step** and the role able to take it. Name a specific assignee only when supported by evidence.
+- **First step** and the role able to take it. Name an assignee only with evidence of current responsibility. A previous author may be a useful reviewer.
 - **Evidence needed to close it:** specify the observation that would resolve the question or demonstrate the intended outcome. Separate what can be checked locally from what needs deployment or access.
 
 While investigating, also keep:
@@ -177,7 +177,11 @@ Four layers, each for a different reader. Layers 1 and 2 are prose; layer 3 is a
 3. **Findings register.** Every finding in the finding format, plus any examined concerns that proved reasonable.
 4. **Evidence appendix.** Citations, commands run, tool output, conflicts between sources, open questions, coverage note.
 
-Default home: a document (a Claude Doc where available) for layers 1, 2 and 4, and an interactive page for layer 3 when the register has more than about 20 findings. Use markdown files in the audit folder when that is all the environment offers or the reader is an engineering team. Pick what serves the reader; the four layers and their contents are fixed, the format is not.
+For a full audit written for an owner, deliver a self-contained HTML report and keep the full Markdown findings register alongside it in the audit output folder. Link the two and use the same finding IDs, evidence, revision and confidence in both. Honor a requested format. For a focused investigation or a text-only environment, use the simplest supported format that delivers the four layers.
+
+Lead the owner report with what can happen to a person or their work, the decision it supports, and the strength of the evidence. Make the primary link open the finding or supporting evidence behind that decision, including a decision to leave something alone. Give the full register a secondary link. Give the decisive observation more visual weight than a test total. Open each finding with a short, concrete example in everyday language before the technical explanation, response, verification and citations.
+
+Use the project's visual style when useful. Choose diagrams and controls that help the reader answer a question. Render the HTML at desktop and phone widths and follow the main link to its evidence. Check that the reader can also reach every finding. If rendering is unavailable, state which checks remain open.
 
 **Client-safe version** (only when asked): a copy that leaves out what the user lists as sensitive (typically revenue and pricing, detail of personal data exposure, people and HR issues, anything about acquirers or partners). Every claim about the owner's systems stays framed as a hypothesis to confirm or correct. Never share the internal version by default.
 

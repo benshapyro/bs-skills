@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## 7.0 — 2026-12-04 00:12 PST
+
+Full owner audits default to an HTML report paired with a Markdown register. The main decision links directly to its evidence, and each finding opens with a concrete consequence. Prior authorship can identify a reviewer. Assigning work requires evidence of current responsibility. On Ben's request.
+
 ## 6.0 — 2026-12-03 23:24 PST
 
 Recommendations account for existing work and identify who can take the remaining action. The decision page highlights independent next steps and explains what checks demonstrated or left uncertain. On Ben's request.
