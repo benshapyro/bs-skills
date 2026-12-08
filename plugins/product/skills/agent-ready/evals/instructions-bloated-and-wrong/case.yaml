@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: instructions-bloated-and-wrong
+expected_outcome: |
+  A check-mode report: names the oversized, partly wrong CLAUDE.md as a gap, catches the dead reference and the false claim about tests using production, proposes a verified cut list and a path-scoped split, and changes no file.
+context:
+  scaffold_script: place-files.sh

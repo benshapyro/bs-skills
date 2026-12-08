@@ -2,6 +2,20 @@
 
 A record of every change to this skill, most recent first.
 
+## v3.0 — 2026-12-08 13:30 PST
+
+Renamed from preflight, and given an instructions check, on Ben Shapiro's go after a third run on a large web app.
+
+- **New name.** "agent-ready" says the result in plain words ("is this repo agent-ready?"); "preflight" was a metaphor and nobody else used the skill yet. build-spec and done-check now point here.
+- **Instructions check** (`references/instructions-check.md`): measure the always-loaded files, have one read-only reviewer per topic mark every line keep, correct, shorten, cut or move against the code, let the owner approve the cut list, then split what remains into path-scoped rules. On the third run the root file went from about 185,000 characters to under 20,000 and about 25 wrong lines were corrected.
+- **Hard limit changed:** instruction files may now be changed, but only from a cut list the owner approved, and a move must lose no line.
+- **New hard limit:** find out what a merge to the default branch sets off before saying anything about merging. On the third run, three docs-only merges each deployed production.
+- **New gaps in Step 3:** an instruction file too big or no longer true; retired or old pinned AI models in workflows and scripts; helpers with more power than their job.
+- **Scripts:** `scripts/inventory.mjs` (the Step 1 inventory: instruction file sizes and dead references, model names, secret-looking files by name, subagent tools, what a push to the default branch runs, worktrees) and `scripts/check-split.mjs` (no line lost, every `paths:` pattern matches), with 7 tests, each seen failing once with the script broken on purpose. On the third repo the inventory found a second retired model name and three tracked env files the hand audit had missed.
+- **Push check:** `references/hook-patterns.md` gains the push-to-default-branch check that survived a second model's attempts to get around it, with its 35 cases.
+- **What not to do:** don't trim on judgement alone; don't move a rule with no exceptions into a path-scoped file; don't call a lock finished until a second reviewer has tried to get around it.
+
+
 ## v2.2 — 2026-12-01 10:50 PST
 
 Two small fixes from a review of v2.1, on Ben Shapiro's go.

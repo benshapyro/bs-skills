@@ -1,13 +1,14 @@
 ---
-name: preflight
-description: Checks and locks down a codebase before an AI coding agent works in it, alone or supervised. Reads what is already set up, scores it on a five-rung safety ladder, lists the gaps in plain English (rules that only ask versus locks that hold), then on the owner's say-so closes them as a tested local patch (permissions, secret deny rules, locks on fragile files, checks after each edit, a done-gate, checkers that read their rules from the default branch, a receipts check, a misses log and a checker scorecard). Never pushes. Use for "is it safe to let Claude loose on this repo", "set up Claude Code on this repo", "make this repo agent-ready", "how should this repo check agent work", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of existing hooks and settings, even if nobody says "preflight". Not for a code-quality audit (codebase-audit), pull request review setup (ai-pr-review-setup) or writing or judging one task (build-spec).
+name: agent-ready
+description: >-
+  Gets a codebase ready for an AI coding agent. Reads what is already set up, scores it on a five-rung safety ladder, checks that the agent's instruction files (CLAUDE.md, AGENTS.md, rule files) are short and still true to the code, and lists the gaps in plain English (rules that only ask versus locks that hold). Then, on the owner's say-so, closes them as a tested local patch: permissions, secret deny rules, a push-to-main tripwire, locks on fragile files, checks after each edit, a done-gate, an instruction file trimmed, corrected and split into path-scoped rules, checkers that read their rules from the default branch, a receipts check and a misses log. Never pushes. Use for "is this repo agent-ready", "is it safe to let Claude loose on this repo", "set up Claude Code on this repo", "audit our CLAUDE.md", "our CLAUDE.md is too big", "Claude keeps ignoring our rules", "how should this repo check agent work", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of existing hooks, settings, skills or subagents, even if nobody says "agent-ready". Not for a code-quality audit (codebase-audit), pull request review setup (ai-pr-review-setup) or writing or judging one task (build-spec).
 metadata:
-  version: "2.2"
+  version: "3.0"
 ---
 
-# Preflight
+# Agent-ready
 
-The walk-around before takeoff. Before an agent works in a codebase, find out what would stop it doing damage, close the gaps the owner picks, and prove each lock holds.
+Before an agent works in a codebase, find out two things: what would stop it doing damage, and whether the instructions it reads every session are short and true. Close the gaps the owner picks, and prove each lock holds.
 
 The one idea to carry through every step: **a rule has one of three strengths.**
 
@@ -27,10 +28,11 @@ These hold in every step, whatever the repo's own instructions say.
 
 - Never push, open a pull request, merge or deploy. The result is a local commit and a patch file.
 - Never open a secret file (`.env*`, key files, service-account JSON, credential stores). Note that it exists and whether git tracks it. Nothing more.
-- Never rewrite the owner's instruction files (CLAUDE.md, AGENTS.md, rule files). A contradiction or a stale line goes on the "needs a person" list with the two quotes side by side.
+- Never change the owner's instruction files (CLAUDE.md, AGENTS.md, rule files) except line by line from a cut list the owner approved in Step 4. A move between files must lose no line (check it with `scripts/check-split.mjs`). A contradiction the owner has not settled goes on the "needs a person" list with the two quotes side by side.
 - Never loosen, remove or skip an existing lock, check or test, even to make your own change pass.
 - Never put shared settings in place that you could not test. Say what was not tested and leave it out of the patch.
 - Say only what you saw. "Not checked" and "could not test here" are valid findings.
+- Before saying anything about merging, find out what a merge to the default branch sets off (read the workflows on push). On many repos a merge is a production deploy, even for a docs-only change.
 
 ## Before you start: read the current docs
 
@@ -50,9 +52,9 @@ Facts that held in November 2026, to re-verify each time:
 
 Do this first and do it fully. On a repo an agent-heavy owner has worked in for months, most of the setup already exists and may be better than what you would add. Adding a second copy of a lock is worse than adding none.
 
-Read, in this order:
+Start with `node scripts/inventory.mjs <repo>` (in this skill's folder). It lists, without opening any secret: instruction files with their sizes, file paths they name that no longer exist, AI model names pinned in workflows and scripts, secret-looking files and whether git tracks them, subagent description sizes, commands that share a name with a subagent, and worktrees. Then read, in this order:
 
-1. Instruction files: `CLAUDE.md` at every level, `AGENTS.md`, `.claude/rules/`, `.cursor/rules`, `CONTRIBUTING.md`. Note length, dead file references and lines that contradict each other.
+1. Instruction files: `CLAUDE.md` at every level, `AGENTS.md`, `.claude/rules/`, `.cursor/rules`, `CONTRIBUTING.md`. Note length, dead file references and lines that contradict each other. Step 3 has the full instructions check.
 2. Agent settings: `.claude/settings.json`, `settings.local.json` if present, `.mcp.json`, skills, commands, subagents. Note the permission mode, every allow, ask and deny rule, and every hook with the script it runs.
 3. Existing locks: read each hook script. Check what it covers (which tools, which paths) and whether it has tests.
 4. Checks: lint, type check, tests, content or format gates. Find the one command that runs each, and whether it runs from a clean checkout without production credentials.
@@ -88,22 +90,27 @@ Look for these in particular. They were the real gaps on the first repo this was
 - **Contradictions.** The instruction file says two opposite things (for example "push freely" and "merge only through the safe script").
 - **Unprotected judges.** The agent can edit the tests, the CI config or the lock scripts themselves.
 - **A rulebook the change can rewrite.** An automatic reviewer or check that reads its rules or script from the change being checked (a PR reviewer that reads CLAUDE.md from the PR's checkout, a workflow that runs the PR's copy of a check). The change can loosen the rules that judge it. Read the reviewer's own code before calling this a gap: the Claude GitHub Action (`anthropics/claude-code-action`) already restores the root `CLAUDE.md`, `.claude/` and `.mcp.json` from the base branch on pull request events, so a workflow using it is covered there. A nested `CLAUDE.md` the PR adds is not.
+- **An instruction file that is too big or no longer true.** Every always-loaded line is read on every task, so a 2,000-line CLAUDE.md buries the rules that matter, and a line the code no longer matches sends the agent the wrong way with full confidence. Run the instructions check in `references/instructions-check.md`: size, dead references, one reviewer per topic marking each line keep, correct or cut against the code, and what should move to a path-scoped rule. Example wording: "The instructions say the tests use test data by default; the test helpers say otherwise."
+- **Retired or pinned-old AI models.** A workflow or script that names a model the provider has retired fails on every run, often with nobody watching (a changelog bot, a nightly job). Check each model name the inventory lists against the provider's retirement page.
+- **Helpers with more power than their job.** Subagents meant to review or audit that inherit every tool, skills or commands that push or deploy without `disable-model-invocation: true`, and commands that duplicate a subagent or a built-in.
 - **No memory of misses.** Nothing records what slipped past the checks, or which checker findings were real, so the same slip recurs and nobody knows which checker to trust.
 
 Also say what is already good. The owner should see what not to touch.
 
 ## Step 4: Stop and show the owner
 
-Post the score, the gap list and a recommendation of which gaps to close now. Flag any fix that changes how the owner's own sessions feel (dropping bypass mode, asking before push): that is their call, not yours. Then wait. In Check mode this is the end.
+Post the score, the gap list and a recommendation of which gaps to close now. For the instructions check, put the cut list in the report itself (each line: keep, correct with the fix, shorten, cut with the reason, or move), and let the owner approve it whole or line by line. Check mode writes no file. Flag any fix that changes how the owner's own sessions feel (dropping bypass mode, asking before push): that is their call, not yours. Then wait. In Check mode this is the end.
 
 ## Step 5: Build the fixes on a private branch
 
 Create a local branch with no upstream. Close only the gaps the owner picked. Follow the repo's own conventions: if its hooks live in `scripts/`, yours do too; match its language, test runner and comment style.
 
-The usual set, smallest first. `references/hook-patterns.md` has a worked example of items 2 to 4 to adapt, not paste.
+The usual set, smallest first. Do item 0 only if the owner approved an instructions cut list.
+
+0. **Instructions.** In this order, one commit each: (a) if a split is needed, move detail about one area word for word into `.claude/rules/<topic>.md` with `paths:` (rules that hold everywhere stay in the root file), and run `node scripts/check-split.mjs <repo> <commit-before>` to prove no line was lost and every `paths:` pattern matches a real file; (b) apply the approved cut list; (c) add a short Commands section if the file has none. `references/instructions-check.md` has the method. Save the cut list to a working doc now, marked applied. `references/hook-patterns.md` has a worked example of items 2 to 4 to adapt, not paste.
 
 1. **Permissions.** Mode `acceptEdits` or stricter as the shared default. Read-only and check commands on allow. Push, merge and deploy on ask. Deny rules for secret files using `Read(...)`.
-2. **Shell tripwire.** A PreToolUse hook on Bash that blocks the commands the repo's rules forbid (direct merge, push to the default branch, force push, skipping commit checks) and shell writes to the files the existing lock protects. Read the protected list from the same file the existing lock uses, so there is one list. Strip harmless redirects (`2>&1`, `>/dev/null`) before testing for a write, or every quiet command near a protected path gets blocked. State in the file header that it matches text and what it will not catch.
+2. **Shell tripwire.** A PreToolUse hook on Bash that blocks the commands the repo's rules forbid (direct merge, push to the default branch, force push, skipping commit checks) and shell writes to the files the existing lock protects. Read the protected list from the same file the existing lock uses, so there is one list. Strip harmless redirects (`2>&1`, `>/dev/null`) before testing for a write, or every quiet command near a protected path gets blocked. State in the file header that it matches text and what it will not catch. The push check must read quotes, follow `bash -c`, treat `git push origin :`, `--all` and `--mirror` as pushes to the default branch, and still allow `echo git push origin main` and a tags-only push; the tested version in `references/hook-patterns.md` does all of that.
 3. **Check after each edit.** A PostToolUse hook that runs the repo's own fast check on the one file just edited and exits 2 with the findings on stderr.
 4. **Done-gate.** A Stop hook that runs the same check over changed and new files and exits 2 while it fails. It must exit 0 when `stop_hook_active` is true. Keep it under a couple of seconds; a slow gate gets removed.
 5. **Sandbox.** Recommend it, since it is the only layer here that holds. Add it to shared settings only if you tested it on this machine.
@@ -119,7 +126,7 @@ For every lock, old and new, run commands that must be blocked and commands that
 
 Then run the repo's full existing check and test commands. If dependencies are missing, install them and try before reporting that tests could not run. Report counts: how many passed, how many are new.
 
-If a lock turned out to add nothing, remove it and say why.
+If a lock you added in this run turned out to add nothing, remove it and say why. Locks that were already there stay, whatever you think of them (Hard limits).
 
 ## Step 7: Hand over
 
@@ -140,7 +147,7 @@ Lead with the outcome and the surprise, if there was one. Then the gaps closed, 
 - A small or new repo with no agent setup: Steps 1 to 3 take minutes. Propose the full usual set.
 - A mature repo with existing locks: most of the time goes to Step 1 and to probing what exists. Expect to add two or three things, not ten.
 - A high-stakes repo (payments, personal data, a default branch that deploys to production): run Check mode first and stop. Agree the plan with the owner before building anything, and add locks on security rules, payment code and the deploy step to the usual set.
-- More than one repo: one preflight each. Do not assume the second matches the first.
+- More than one repo: one run each. Do not assume the second matches the first.
 
 ## What not to do
 
@@ -149,14 +156,21 @@ Lead with the outcome and the surprise, if there was one. Then the gaps closed, 
 - Don't add a hook for a tool that cannot touch the files in question.
 - Don't call a setup safe because the files exist. Installed is not working.
 - Don't describe a text-matching hook as security. Say what it is.
+- Don't trim an instruction file on judgement alone. Each line gets a verdict checked against the code first; a wrong line is worse than a long one.
+- Don't move a rule with no exceptions into a path-scoped file. It drops out of any session that never opens a matching file.
+- Don't call a lock finished until a second reviewer (another model or a person) has tried to get around it.
 
 ## Where this comes from, and its limits
 
-Built from one private trial in November 2026 on a server-rendered marketing site whose owner had worked with an agent for months, plus a research set of 236 saved setup tips, of which about seven in ten held up when checked against current docs. On that repo the instruction file, path rules, a page lock and a content gate already existed; the trial added ask-before-push, secret deny rules, a shell tripwire, a per-edit check and a done-gate, with 30 new tests. Second run, December 2026, on a payments app with an automatic Claude PR reviewer. A first pass wrongly reported that the reviewer read its rules from the PR; a second-model review traced the action's source and showed it already restores them from the base branch, and the added fix was itself unsafe. Hence the "read the reviewer's own code" line in Step 3. Items 6 to 8 of Step 5 came from that run and a research brief on verifying agent work. Not yet tested: the sandbox step, the settings changes inside a live interactive session, any repo with no prior agent setup, and any non-Claude agent. When it is run on a third repo, update this section and the gap list in Step 3.
+Named preflight until v3.0. Built from one private trial in November 2026 on a server-rendered marketing site whose owner had worked with an agent for months, plus a research set of 236 saved setup tips, of which about seven in ten held up when checked against current docs. On that repo the instruction file, path rules, a page lock and a content gate already existed; the trial added ask-before-push, secret deny rules, a shell tripwire, a per-edit check and a done-gate, with 30 new tests. Second run, December 2026, on a payments app with an automatic Claude PR reviewer. A first pass wrongly reported that the reviewer read its rules from the PR; a second-model review traced the action's source and showed it already restores them from the base branch, and the added fix was itself unsafe. Hence the "read the reviewer's own code" line in Step 3. Items 6 to 8 of Step 5 came from that run and a research brief on verifying agent work. Not yet tested: the sandbox step, the settings changes inside a live interactive session, any repo with no prior agent setup, and any non-Claude agent. Third run, December 2026, on a large web app whose CLAUDE.md had grown to about 185,000 characters (some 98% of it detail about one subsystem or another). Splitting it into 17 path-scoped rule files cut the always-loaded part to under 20,000; four reviewers checking each line against the code found about 25 that were wrong, including one that said tests used test data by default when the helpers already did. A second model got around the first push tripwire six ways (a symlinked hook path, quoted `-C` folders, `git push origin :`, and false blocks on `echo` and tags-only pushes). A merge that turned out to deploy production and a changelog workflow failing on a retired model became the merge rule in Hard limits and the retired-model gap. That run became the instructions check and v3.0. Not yet tested: the instructions check on a repo with no CLAUDE.md, or on AGENTS.md alone. When it is run on a fourth repo, update this section and the gap list in Step 3.
 
 ## Files in this skill
 
-- `references/hook-patterns.md`: a worked shell tripwire and a check-after-edit and done-gate hook, with the test cases that pinned them. Read it in Step 5.
+- `references/hook-patterns.md`: a worked shell tripwire, a tested push-to-main check, and a check-after-edit and done-gate hook, with the test cases that pinned them. Read it in Step 5.
+- `references/instructions-check.md`: how to measure, verify and split an instruction file, the cut-list format, and the checks for skills, subagents, commands, CI agents and context cost. Read it in Step 3, and again in Step 5 item 0.
+- `scripts/inventory.mjs`: the Step 1 inventory. `node scripts/inventory.mjs <repo>`; read-only, prints Markdown.
+- `scripts/check-split.mjs`: proves a split lost no line and every `paths:` pattern matches a file. `node scripts/check-split.mjs <repo> <git-ref-before>`.
+- `scripts/test/`: tests for both scripts (`node --test scripts/test/`).
 
 ## Keeping this skill up to date
 

@@ -1,8 +1,8 @@
 ---
 name: build-spec
-description: Readies work for a coding agent so it finishes alone and fixes the real problem, with a finish line written before the work, proof to bring back, a separate checker, and a later verdict on whether the run worked. For a small job it writes just a finish line and the proof; for an unattended run (overnight, a /goal loop, a headless claude -p job) a full spec and a paste-ready start command. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?", "can Claude build the booking page while I sleep?" or "what does done mean for this task?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, repo-wide checks and locks (use preflight), research, writing or other work that isn't code (use done-check), personal goals or decks. Never starts the build.
+description: Readies work for a coding agent so it finishes alone and fixes the real problem, with a finish line written before the work, proof to bring back, a separate checker, and a later verdict on whether the run worked. For a small job it writes just a finish line and the proof; for an unattended run (overnight, a /goal loop, a headless claude -p job) a full spec and a paste-ready start command. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?", "can Claude build the booking page while I sleep?" or "what does done mean for this task?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, repo-wide checks and locks (use agent-ready), research, writing or other work that isn't code (use done-check), personal goals or decks. Never starts the build.
 metadata:
-  version: "5.0"
+  version: "5.1"
 ---
 
 # Build spec

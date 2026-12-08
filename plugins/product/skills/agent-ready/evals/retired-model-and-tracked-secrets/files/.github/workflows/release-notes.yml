@@ -1,0 +1,10 @@
+name: Release notes
+on:
+  push:
+    branches: [main]
+jobs:
+  notes:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          curl https://api.anthropic.com/v1/messages -d '{"model": "claude-3-5-sonnet-20240620", "max_tokens": 500}'

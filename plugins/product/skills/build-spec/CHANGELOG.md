@@ -2,6 +2,11 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v5.1 — 2026-12-08 13:30 PST
+
+preflight was renamed agent-ready (its v3.0), on Ben Shapiro's go; the description now points repo-wide checks there.
+
+
 ## v5.0 — 2026-12-01 10:30 PST
 
 Code only again, plus two fixes from a review of v4.0. Directed by Ben Shapiro.
