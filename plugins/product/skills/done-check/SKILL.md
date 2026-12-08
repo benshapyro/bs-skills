@@ -1,8 +1,8 @@
 ---
 name: done-check
-description: Sets what "done" means for work that isn't code before it starts (a finish line and the evidence to bring back), then checks the finished work against that evidence, claim by claim. Use for research briefs, reports, memos, AI answers with sources, an agent's "done" or status report, a handoff between agents, or grading a study run against its log, even if nobody says "check". Not for code (use build-spec for one coding task, preflight for a whole repo).
+description: Sets what "done" means for work that isn't code before it starts (a finish line and the evidence to bring back), then checks the finished work against that evidence, claim by claim. Use for research briefs, reports, memos, AI answers with sources, an agent's "done" or status report, a handoff between agents, or grading a study run against its log, even if nobody says "check". Not for code (use build-spec for one coding task, agent-ready for a whole repo).
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Done check

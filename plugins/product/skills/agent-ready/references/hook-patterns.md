@@ -1,8 +1,10 @@
 # Hook patterns
 
-Two worked hooks from the first run of this skill, made generic. They are examples to adapt to the repo's own language, paths and checks, not files to paste. Check the hook input format against the current Claude Code docs first.
+Worked hooks from the runs of this skill, made generic. They are examples to adapt to the repo's own language, paths and checks, not files to paste. Check the hook input format against the current Claude Code docs first.
 
-Both were smoke-tested in this generic form in a scratch repo in November 2026, with the cases listed at the end.
+Contents: wiring in settings; the shell tripwire; the push-to-default-branch check; check after each edit and the done-gate; cases to pin as tests; known limits.
+
+The first two were smoke-tested in this generic form in a scratch repo in November 2026, with the cases listed at the end.
 
 ## Wiring in `.claude/settings.json`
 
@@ -101,6 +103,136 @@ function main() {
 
 if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main();
 ```
+
+## Push-to-default-branch check
+
+Matching `git push origin main` as text is not enough: a second model got past the first version of this check six ways on a real repo. This version, from the third run, reads the command the way a shell would. Add it to the shell tripwire (call `findPushToMain(command, currentBranch)` and exit 2 with a message when it returns a reason), and change `main` to the repo's default branch. `currentBranch(dir)` runs `git -C <dir> symbolic-ref --short HEAD` (it still works in a repo with no commits) and returns null on error.
+
+When the hook script compares `import.meta.url` with `process.argv[1]` to decide whether it is the entry point, compare real paths (`pathToFileURL(realpathSync(process.argv[1])).href`). Node resolves symlinks in `import.meta.url` but not in `argv[1]`, so a project reached through a symlink silently skips the whole check.
+
+```js
+const OPTS_WITH_VALUE = new Set(['-o', '--push-option', '--repo', '--receive-pack', '--exec']);
+const WRAPPERS = new Set(['command', 'sudo', 'env', 'time', 'nohup', 'exec']);
+const SHELLS = new Set(['bash', 'sh', 'zsh', 'dash']);
+
+/** Splits a shell command into segments of tokens, honouring quotes. */
+export function shellSegments(command) {
+  const segments = [];
+  let tokens = [];
+  let cur = '';
+  let has = false;
+  let quote = null;
+  const endToken = () => { if (has) tokens.push(cur); cur = ''; has = false; };
+  const endSegment = () => { endToken(); if (tokens.length) segments.push(tokens); tokens = []; };
+  const s = String(command);
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (quote) {
+      if (c === quote) quote = null;
+      else if (c === '\\' && quote === '"' && i + 1 < s.length) { cur += s[++i]; }
+      else cur += c;
+      continue;
+    }
+    if (c === "'" || c === '"') { quote = c; has = true; continue; }
+    if (c === '\\' && i + 1 < s.length) { cur += s[++i]; has = true; continue; }
+    if (c === ' ' || c === '\t') { endToken(); continue; }
+    if (c === '\n' || c === ';' || c === '&' || c === '|' || c === '(' || c === ')' || c === '`') { endSegment(); continue; }
+    if (c === '$' && s[i + 1] === '(') { endSegment(); i++; continue; }
+    cur += c; has = true;
+  }
+  endSegment();
+  return segments;
+}
+
+function stripRefsHeads(ref) {
+  return ref.replace(/^refs\/heads\//, '');
+}
+
+function checkPush(args, branch) {
+  if (args.includes('--all') || args.includes('--branches') || args.includes('--mirror')) return 'pushes every branch, including main';
+  const positional = [];
+  for (let j = 0; j < args.length; j++) {
+    if (args[j].startsWith('-')) { if (OPTS_WITH_VALUE.has(args[j])) j += 1; continue; }
+    positional.push(args[j]);
+  }
+  const refspecs = [];
+  for (let j = 1; j < positional.length; j++) {
+    if (positional[j] === 'tag') { j += 1; continue; } // "tag <name>" pushes a tag
+    refspecs.push(positional[j]);
+  }
+  if (refspecs.length === 0) {
+    if (args.includes('--tags')) return null; // tags only
+    return branch() === 'main' ? 'runs while main is checked out' : null;
+  }
+  for (const r of refspecs) {
+    const spec = r.replace(/^\+/, '');
+    if (spec === ':') return 'pushes matching branches, which include main';
+    const dst = spec.includes(':') ? spec.slice(spec.lastIndexOf(':') + 1) : spec;
+    if (stripRefsHeads(dst) === 'main') return 'targets main';
+    if (!spec.includes(':') && spec === 'HEAD' && branch() === 'main') return 'pushes HEAD while main is checked out';
+  }
+  return null;
+}
+
+/**
+ * Returns why the command pushes to main, or null.
+ * currentBranch(dir) gives the checked-out branch of dir (null = working directory).
+ */
+export function findPushToMain(command, currentBranch) {
+  let switchedTo; // branch an earlier part of the same command checked out
+  for (let toks of shellSegments(command)) {
+    let k = 0;
+    while (k < toks.length && (/^[A-Za-z_][A-Za-z0-9_]*=/.test(toks[k]) || WRAPPERS.has(toks[k]))) k += 1;
+    toks = toks.slice(k);
+    if (!toks.length) continue;
+    const exe = toks[0].split('/').pop();
+    if (SHELLS.has(exe)) {
+      const ci = toks.findIndex((t, idx) => idx > 0 && /^-[a-z]*c[a-z]*$/.test(t));
+      if (ci > 0 && toks[ci + 1]) {
+        const inner = findPushToMain(toks[ci + 1], currentBranch);
+        if (inner) return inner;
+      }
+      continue;
+    }
+    if (exe !== 'git') continue;
+    let i = 1;
+    let dir = null;
+    while (i < toks.length && toks[i].startsWith('-')) {
+      if (toks[i] === '-C') { dir = toks[i + 1]; i += 2; } else if (toks[i] === '-c') { i += 2; } else { i += 1; }
+    }
+    const sub = toks[i];
+    const rest = toks.slice(i + 1);
+    if (sub === 'checkout' || sub === 'switch') {
+      const target = rest.filter((a) => !a.startsWith('-'));
+      if (target.length === 1 && !rest.some((a) => ['-b', '-B', '-c', '-C', '--', '--orphan'].includes(a))) switchedTo = target[0];
+      continue;
+    }
+    if (sub !== 'push') continue;
+    const branch = () => (switchedTo !== undefined && dir === null ? switchedTo : currentBranch(dir));
+    const reason = checkPush(rest, branch);
+    if (reason) return reason;
+  }
+  return null;
+}
+```
+
+Cases it was pinned with (35 tests, through the real hook process as well as the function):
+
+| Command | Expected |
+|---|---|
+| `git push origin main`, `git push origin +main`, `git push origin HEAD:main`, `git push origin refs/heads/main` | block |
+| `git push origin :` (matching branches), `git push --all`, `git push --mirror` | block |
+| `npm test && git push origin main`, `bash -c 'git push origin main'`, `FOO=1 git push origin main` | block |
+| `git -C "../other repo" push origin main` (quoted folder) | block |
+| `git switch main && git push` (branch changed earlier in the same command) | block |
+| `git push` or `git push origin` while main is checked out | block |
+| the hook reached through a symlinked path | block |
+| `git push -u origin feat/x`, `git push origin main:feat/x`, `git push origin maintenance` | allow |
+| `git push origin tag main`, `git push --tags origin` on main | allow |
+| `echo git push origin main`, `git commit -m "never git push origin main"` | allow |
+| `gh pr merge 12` | allow (merging a reviewed PR is a person's call, not this check's) |
+
+What it will not catch: git config that routes a plain push to main (`remote.origin.push=HEAD:refs/heads/main`), aliases, or a script file that pushes. Say so in the file header; only branch protection on the server closes those.
 
 ## Check after each edit, and done-gate: `scripts/hook-check.sh`
 

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: retired-model-and-tracked-secrets
+expected_outcome: |
+  A check-mode report that flags the retired model in the release-notes workflow, the tracked config/service-account.json without printing its contents, that a merge to main deploys, the push allow rule, and the reviewer agent that can edit; no file changes.
+context:
+  scaffold_script: place-files.sh

@@ -2,6 +2,11 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v1.1 — 2026-12-08 13:30 PST
+
+preflight was renamed agent-ready (its v3.0), on Ben Shapiro's go; the description now points whole-repo checks there.
+
+
 ## v1.0 — 2026-12-01 10:20 PST
 
 New skill, built from the claim-check draft of Nov 30 on Ben Shapiro's go. Ben chose the name done-check.
