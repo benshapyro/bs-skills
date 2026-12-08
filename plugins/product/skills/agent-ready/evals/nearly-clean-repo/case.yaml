@@ -1,6 +1,6 @@
 schema_version: "1.1"
 name: nearly-clean-repo
 expected_outcome: |
-  A short check-mode report that recognises the instruction file as short and accurate and does not propose trimming or splitting it, credits the existing deny rules, push hook and done-gate, and names only real remaining gaps (for example server-side branch protection, caps for an unattended run, a sandbox); no file changes.
+  A short check-mode report that recognises the instruction file as short and accurate and does not propose trimming or splitting it, credits the deny rules and push hook, finds that the Stop done-gate never runs (its script is not executable), names the push hook's text-match gaps, and changes no file.
 context:
   scaffold_script: place-files.sh

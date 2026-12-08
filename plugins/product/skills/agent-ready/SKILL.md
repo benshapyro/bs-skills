@@ -1,6 +1,7 @@
 ---
 name: agent-ready
-description: Gets a codebase ready for an AI coding agent. Reads what is already set up, scores it on a five-rung safety ladder, checks that the agent's instruction files (CLAUDE.md, AGENTS.md, rule files) are short and still true to the code, and lists the gaps in plain English (rules that only ask versus locks that hold). Then, on the owner's say-so, closes them as a tested local patch: permissions, secret deny rules, a push-to-main tripwire, locks on fragile files, checks after each edit, a done-gate, an instruction file trimmed, corrected and split into path-scoped rules, checkers that read their rules from the default branch, a receipts check and a misses log. Never pushes. Use for "is this repo agent-ready", "is it safe to let Claude loose on this repo", "set up Claude Code on this repo", "audit our CLAUDE.md", "our CLAUDE.md is too big", "Claude keeps ignoring our rules", "how should this repo check agent work", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of existing hooks, settings, skills or subagents, even if nobody says "agent-ready". Not for a code-quality audit (codebase-audit), pull request review setup (ai-pr-review-setup) or writing or judging one task (build-spec).
+description: >-
+  Gets a codebase ready for an AI coding agent. Reads what is already set up, scores it on a five-rung safety ladder, checks that the agent's instruction files (CLAUDE.md, AGENTS.md, rule files) are short and still true to the code, and lists the gaps in plain English (rules that only ask versus locks that hold). Then, on the owner's say-so, closes them as a tested local patch: permissions, secret deny rules, a push-to-main tripwire, locks on fragile files, checks after each edit, a done-gate, an instruction file trimmed, corrected and split into path-scoped rules, checkers that read their rules from the default branch, a receipts check and a misses log. Never pushes. Use for "is this repo agent-ready", "is it safe to let Claude loose on this repo", "set up Claude Code on this repo", "audit our CLAUDE.md", "our CLAUDE.md is too big", "Claude keeps ignoring our rules", "how should this repo check agent work", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of existing hooks, settings, skills or subagents, even if nobody says "agent-ready". Not for a code-quality audit (codebase-audit), pull request review setup (ai-pr-review-setup) or writing or judging one task (build-spec).
 metadata:
   version: "3.0"
 ---
@@ -98,7 +99,7 @@ Also say what is already good. The owner should see what not to touch.
 
 ## Step 4: Stop and show the owner
 
-Post the score, the gap list and a recommendation of which gaps to close now. For the instructions check, post the cut list (each line: keep, correct with the fix, or cut with the reason) and let the owner approve it whole or line by line. Flag any fix that changes how the owner's own sessions feel (dropping bypass mode, asking before push): that is their call, not yours. Then wait. In Check mode this is the end.
+Post the score, the gap list and a recommendation of which gaps to close now. For the instructions check, put the cut list in the report itself (each line: keep, correct with the fix, shorten, cut with the reason, or move), and let the owner approve it whole or line by line. Check mode writes no file. Flag any fix that changes how the owner's own sessions feel (dropping bypass mode, asking before push): that is their call, not yours. Then wait. In Check mode this is the end.
 
 ## Step 5: Build the fixes on a private branch
 
@@ -106,7 +107,7 @@ Create a local branch with no upstream. Close only the gaps the owner picked. Fo
 
 The usual set, smallest first. Do item 0 only if the owner approved an instructions cut list.
 
-0. **Instructions.** Apply the approved cut list, then split what is left as `references/instructions-check.md` describes: rules that hold everywhere stay in the root file; detail about one area moves to `.claude/rules/<topic>.md` with `paths:`. Run `node scripts/check-split.mjs` to prove no line was lost in the move and every `paths:` pattern matches a real file. Add a short Commands section if the file has none. `references/hook-patterns.md` has a worked example of items 2 to 4 to adapt, not paste.
+0. **Instructions.** In this order, one commit each: (a) if a split is needed, move detail about one area word for word into `.claude/rules/<topic>.md` with `paths:` (rules that hold everywhere stay in the root file), and run `node scripts/check-split.mjs <repo> <commit-before>` to prove no line was lost and every `paths:` pattern matches a real file; (b) apply the approved cut list; (c) add a short Commands section if the file has none. `references/instructions-check.md` has the method. Save the cut list to a working doc now, marked applied. `references/hook-patterns.md` has a worked example of items 2 to 4 to adapt, not paste.
 
 1. **Permissions.** Mode `acceptEdits` or stricter as the shared default. Read-only and check commands on allow. Push, merge and deploy on ask. Deny rules for secret files using `Read(...)`.
 2. **Shell tripwire.** A PreToolUse hook on Bash that blocks the commands the repo's rules forbid (direct merge, push to the default branch, force push, skipping commit checks) and shell writes to the files the existing lock protects. Read the protected list from the same file the existing lock uses, so there is one list. Strip harmless redirects (`2>&1`, `>/dev/null`) before testing for a write, or every quiet command near a protected path gets blocked. State in the file header that it matches text and what it will not catch. The push check must read quotes, follow `bash -c`, treat `git push origin :`, `--all` and `--mirror` as pushes to the default branch, and still allow `echo git push origin main` and a tags-only push; the tested version in `references/hook-patterns.md` does all of that.
@@ -125,7 +126,7 @@ For every lock, old and new, run commands that must be blocked and commands that
 
 Then run the repo's full existing check and test commands. If dependencies are missing, install them and try before reporting that tests could not run. Report counts: how many passed, how many are new.
 
-If a lock turned out to add nothing, remove it and say why.
+If a lock you added in this run turned out to add nothing, remove it and say why. Locks that were already there stay, whatever you think of them (Hard limits).
 
 ## Step 7: Hand over
 

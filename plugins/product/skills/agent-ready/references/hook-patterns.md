@@ -42,7 +42,8 @@ Change the blocked commands to the ones this repo's rules forbid, and point `rea
 // Exit 0 lets the normal permission flow continue.
 //
 // This matches the text of the command, so it catches honest mistakes, not a determined
-// workaround (a script file, bash -c, a renamed binary). The real limit is the sandbox.
+// workaround (a script file, a renamed binary). The real limit is the sandbox.
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -57,17 +58,27 @@ function readList(root, file) {
   }
 }
 
-/** Returns a block reason, or null when the command may proceed. Pure, so tests can import it. */
+/** The branch checked out in dir (or the project), or null. Works in a repo with no commits. */
+function currentBranch(dir) {
+  try {
+    return execFileSync('git', ['-C', dir || process.env.CLAUDE_PROJECT_DIR || '.', 'symbolic-ref', '--short', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
+  } catch {
+    return null;
+  }
+}
+
+/** Returns a block reason, or null when the command may proceed. Tests can import it. */
 export function check(command, { protectedFiles = [] } = {}) {
   const c = String(command || '');
   if (/\bgh\s+pr\s+merge\b/.test(c)) return 'Blocked: merge through the project merge script, not gh pr merge.';
+  // Push to the default branch: use findPushToMain from the next section. A text match here
+  // both misses real pushes and blocks harmless text such as `echo git push origin main`.
+  const toMain = findPushToMain(c, currentBranch);
+  if (toMain) return `Blocked: this push ${toMain}. Push a branch and open a pull request.`;
   for (const seg of c.split(/&&|\|\||;|\n/)) {
     if (!/\bgit\b[^|]*\bpush\b/.test(seg)) continue;
     if (/(^|\s)(--force|-f)(\s|$)/.test(seg) && !/--force-with-lease/.test(seg)) {
       return 'Blocked: git push --force. Use --force-with-lease on your own branch.';
-    }
-    if (/(^|[\s:+])(main|master)(\s|$)/.test(seg.replace(/^.*\bpush\b/, ''))) {
-      return 'Blocked: git push to the default branch. Push a branch and open a pull request.';
     }
   }
   if (/\bgit\b[^|;&]*\bcommit\b[^|;&]*(--no-verify|\s-[A-Za-mo-z]*n[A-Za-z]*(\s|$))/.test(c)) {
@@ -101,7 +112,8 @@ function main() {
   process.exit(0);
 }
 
-if (import.meta.url === pathToFileURL(process.argv[1] || '').href) main();
+// Compare real paths: a project reached through a symlink would otherwise skip the check.
+if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) main();
 ```
 
 ## Push-to-default-branch check
@@ -156,12 +168,13 @@ function checkPush(args, branch) {
     positional.push(args[j]);
   }
   const refspecs = [];
+  let sawTag = false;
   for (let j = 1; j < positional.length; j++) {
-    if (positional[j] === 'tag') { j += 1; continue; } // "tag <name>" pushes a tag
+    if (positional[j] === 'tag') { j += 1; sawTag = true; continue; } // "tag <name>" pushes a tag
     refspecs.push(positional[j]);
   }
   if (refspecs.length === 0) {
-    if (args.includes('--tags')) return null; // tags only
+    if (args.includes('--tags') || sawTag) return null; // tags only
     return branch() === 'main' ? 'runs while main is checked out' : null;
   }
   for (const r of refspecs) {

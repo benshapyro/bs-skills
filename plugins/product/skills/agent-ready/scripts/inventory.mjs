@@ -2,7 +2,7 @@
 // Step 1 inventory for the agent-ready skill. Read-only: never opens a secret file,
 // never writes. Usage: node inventory.mjs <repo>   (prints Markdown)
 import { execFileSync } from 'node:child_process';
-import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve } from 'node:path';
 
 const SECRET_NAME = /(^|\/)(\.env(\..+)?|.*\.(pem|key|p12|pfx)|id_rsa.*|.*service-?account.*\.json|.*credentials.*\.json|.*secrets?\.(json|ya?ml))$/i;
@@ -45,6 +45,51 @@ function lines(text) {
   return text.split('\n').length;
 }
 
+/** Reads a file unless it looks like a secret, is a symlink, or is missing. Never throws. */
+export function safeRead(repo, f) {
+  if (SECRET_NAME.test(f)) return null;
+  try {
+    const p = join(repo, f);
+    if (lstatSync(p).isSymbolicLink()) return null;
+    return readFileSync(p, 'utf8');
+  } catch {
+    return null;
+  }
+}
+
+/** Files Claude Code loads at startup from the repo root: root CLAUDE.md files and rules without paths:. */
+export function loadsAtStartup(f, text) {
+  if (['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md'].includes(f)) return true;
+  return f.startsWith('.claude/rules/') && !/\bpaths:/.test(frontmatter(text || ''));
+}
+
+function defaultBranch(repo) {
+  const head = git(repo, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']).trim();
+  if (head) return { name: head.replace(/^origin\//, ''), how: 'from origin/HEAD' };
+  const cur = git(repo, ['branch', '--show-current']).trim();
+  return cur ? { name: cur, how: 'no origin/HEAD; assumed from the current branch' } : null;
+}
+
+/** Does this workflow run on a push to branch? true, false, or null when unsure. */
+export function runsOnPushTo(text, branch) {
+  const on = (text.split(/^jobs:/m)[0].match(/^(?:on|"on"|'on'):([\s\S]*)$/m) || [, ''])[1];
+  if (!/\bpush\b/.test(on)) return false;
+  const push = on.match(/^\s+push:\s*\n((?:\s{4,}.*\n?)*)/m);
+  if (!push) return true; // on: push / on: [push] / push: with no filters
+  const body = push[1];
+  const list = (key) => {
+    const m = body.match(new RegExp(`${key}:\\s*\\[([^\\]]*)\\]`)) || body.match(new RegExp(`${key}:\\s*\\n((?:\\s+-\\s.*\\n?)*)`));
+    if (!m) return null;
+    return m[1].split(/[\n,]/).map((s) => s.replace(/^\s*-\s*/, '').trim().replace(/^["']|["']$/g, '')).filter(Boolean);
+  };
+  const branches = list('branches');
+  const ignored = list('branches-ignore');
+  if (branches) return branch ? branches.some((b) => b === branch || b === '**' || b === '*') : null;
+  if (ignored) return branch ? !ignored.includes(branch) : null;
+  if (list('tags') && !branches) return false;
+  return true;
+}
+
 function main() {
   const repo = resolve(process.argv[2] || '.');
   const tracked = git(repo, ['ls-files']).split('\n').filter(Boolean);
@@ -58,16 +103,16 @@ function main() {
   out.push('## Instruction files', '', 'Dead references are candidates: a shorthand path, a sibling repo or a local-only file also shows here. Check each before calling it stale.', '', '| File | Lines | Chars | paths: | Dead references |', '|---|---|---|---|---|');
   const instr = tracked.filter(isInstructionFile);
   for (const f of instr) {
-    const text = readFileSync(join(repo, f), 'utf8');
+    const text = safeRead(repo, f);
+    if (text === null) { out.push(`| \`${f}\` | missing or unreadable | | | |`); continue; }
     const fm = frontmatter(text);
     const dead = deadReferences(repo, f, text);
     const scoped = f.startsWith('.claude/rules/') ? (/\bpaths:/.test(fm) ? 'yes' : 'no (loads always)') : '';
     out.push(`| \`${f}\` | ${lines(text)} | ${text.length} | ${scoped} | ${dead.length ? dead.map((d) => `\`${d}\``).join(', ') : 'none'} |`);
   }
   if (!instr.length) out.push('| (none) | | | | |');
-  const always = instr.filter((f) => !f.startsWith('.claude/rules/') || !/\bpaths:/.test(frontmatter(readFileSync(join(repo, f), 'utf8'))));
-  const alwaysChars = always.reduce((n, f) => n + readFileSync(join(repo, f), 'utf8').length, 0);
-  out.push('', `Always-loaded total (root files and rules without paths:): ${alwaysChars} chars. Claude Code warns per file over 40,000.`, '');
+  const alwaysChars = instr.reduce((n, f) => { const t = safeRead(repo, f); return t !== null && loadsAtStartup(f, t) ? n + t.length : n; }, 0);
+  out.push('', `Loaded at startup from the repo root (root CLAUDE.md files and rules without paths:): ${alwaysChars} chars. Nested CLAUDE.md files load when work reaches their folder; AGENTS.md loads only if CLAUDE.md imports it. Claude Code warns per file over 40,000.`, '');
 
   // 2. Helpers
   const agents = tracked.filter((f) => /^\.claude\/agents\/.+\.md$/.test(f));
@@ -76,7 +121,7 @@ function main() {
   else {
     out.push('| Agent | Description chars | tools: line |', '|---|---|---|');
     for (const f of agents) {
-      const fm = frontmatter(readFileSync(join(repo, f), 'utf8'));
+      const fm = frontmatter(safeRead(repo, f) || '');
       const d = (fm.match(/^description:\s*([\s\S]*?)(?=\n[a-z_-]+:|$)/m) || [, ''])[1];
       const tools = (fm.match(/^tools:\s*(.*)$/m) || [, ''])[1];
       out.push(`| ${basename(f, '.md')} | ${d.length} | ${tools || 'none (inherits every tool)'} |`);
@@ -87,7 +132,7 @@ function main() {
   const skills = tracked.filter((f) => /^\.claude\/skills\/[^/]+\/SKILL\.md$/.test(f));
   out.push('', '## Commands and skills', '');
   for (const f of [...commands, ...skills]) {
-    const text = readFileSync(join(repo, f), 'utf8');
+    const text = safeRead(repo, f) || '';
     const fm = frontmatter(text);
     const name = f.includes('/skills/') ? basename(dirname(f)) : basename(f, '.md');
     const notes = [];
@@ -120,7 +165,7 @@ function main() {
 
   // 4. Secret-looking files (names only, never opened)
   out.push('', '## Secret-looking files (names only; contents not read)', '');
-  const others = git(repo, ['ls-files', '--others', '--ignored', '--exclude-standard']).split('\n').filter(Boolean)
+  const others = [...git(repo, ['ls-files', '--others', '--ignored', '--exclude-standard']).split('\n'), ...git(repo, ['ls-files', '--others', '--exclude-standard']).split('\n')].filter(Boolean)
     .filter((f) => !/(^|\/)(node_modules|\.git|dist|build|\.output|\.next)\//.test(f));
   const secretish = [...tracked.map((f) => [f, true]), ...others.map((f) => [f, false])].filter(([f]) => SECRET_NAME.test(f) && !/\.(example|sample|template)$/.test(f));
   if (!secretish.length) out.push('None found by name.');
@@ -133,7 +178,9 @@ function main() {
   const hits = new Map();
   for (const f of scan) {
     let text;
-    try { if (statSync(join(repo, f)).size > 2_000_000) continue; text = readFileSync(join(repo, f), 'utf8'); } catch { continue; }
+    try { if (statSync(join(repo, f)).size > 2_000_000) continue; } catch { continue; }
+    text = safeRead(repo, f);
+    if (text === null) continue;
     text.split('\n').forEach((line, i) => {
       for (const m of line.matchAll(MODEL)) {
         const k = m[1].toLowerCase();
@@ -146,14 +193,18 @@ function main() {
   for (const [k, where] of [...hits].sort()) out.push(`- \`${k}\`: ${where.join(', ')}`);
 
   // 6. What a push to the default branch sets off
-  out.push('', '## Workflows that run on a push to the default branch', '');
+  const db = defaultBranch(repo);
+  const branch = db?.name || null;
+  out.push('', `## Workflows that run on a push to the default branch (${db ? `\`${db.name}\`, ${db.how}` : 'default branch unknown'})`, '');
   const wfs = tracked.filter((f) => /^\.github\/workflows\/.+\.ya?ml$/.test(f));
   let any = false;
   for (const f of wfs) {
-    const text = readFileSync(join(repo, f), 'utf8');
-    const onPush = /^\s*push:/m.test(text) && /(main|master)/.test(text.split(/^jobs:/m)[0]);
-    if (!onPush) continue;
+    const text = safeRead(repo, f);
+    if (text === null) continue;
+    const verdict = runsOnPushTo(text, branch);
+    if (verdict === false) continue;
     any = true;
+    if (verdict === null) { out.push(`- \`${f}\`: runs on push with a branch filter; could not tell if it includes the default branch, read it`); continue; }
     const deploy = /deploy|gcloud run|vercel|netlify|wrangler|fly deploy|firebase deploy|kubectl|terraform apply/i.test(text);
     out.push(`- \`${f}\`${deploy ? ': mentions a deploy tool: read it, a merge may ship to production' : ''}`);
   }

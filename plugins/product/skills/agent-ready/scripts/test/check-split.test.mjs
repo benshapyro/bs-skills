@@ -25,7 +25,7 @@ test('reads paths from frontmatter', () => {
 });
 
 test('lost lines ignore whitespace changes and blank lines', () => {
-  assert.deepEqual(lostLines('- one\n\n- two  words\n- three', ['- one', 'x - two words y']), ['- three']);
+  assert.deepEqual(lostLines('- one\n\n- two  words\n- three', ['- one', '  - two words', 'x - three y']).map((l) => l.line), [4]);
 });
 
 function run(dir) {
@@ -50,7 +50,9 @@ test('end to end: passes a clean move, fails a lost line and a dead pattern', ()
     execFileSync('git', ['-C', dir, 'add', '-A']);
     const bad = run(dir);
     assert.equal(bad.status, 1);
-    assert.match(bad.stdout, /missing now: 1\n {2}- - Refunds are cumulative\./);
+    assert.match(bad.stdout, /missing now: 1\n {2}- line 6\n/);
+    assert.doesNotMatch(bad.stdout, /Refunds/);
+    assert.match(spawnSync('node', [script, dir, 'HEAD', '--show'], { encoding: 'utf8' }).stdout, /line 6: - Refunds are cumulative\./);
     assert.match(bad.stdout, /payments\.md: billing\/\*\*/);
   } finally {
     rmSync(dir, { recursive: true, force: true });

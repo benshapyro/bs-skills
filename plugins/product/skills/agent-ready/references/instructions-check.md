@@ -54,7 +54,7 @@ If a reviewer is blocked from editing by a permission check, that is working as 
 
 ## The cut list
 
-Combine the reviewers' rows into one file, `docs/work/<topic>/<date>-cut-list.md` (or wherever the repo keeps working docs), grouped by file and topic. Top of the file: totals per verdict, the expected size before and after, and the rows where reviewers were unsure. The owner approves it whole, or line by line. Mark the file "applied" with the date once done.
+Combine the reviewers' rows into one list, grouped by file and topic. In Check mode it goes in the report and nowhere else (Check mode writes no file). Once the owner approves it, Set up saves it to `docs/work/<topic>/<date>-cut-list.md` (or wherever the repo keeps working docs). Top of the file: totals per verdict, the expected size before and after, and the rows where reviewers were unsure. The owner approves it whole, or line by line. Mark the file "applied" with the date once done.
 
 ## Split into path-scoped rules
 
