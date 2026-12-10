@@ -1,104 +1,117 @@
 # Code checks on a repo full of old problems
 
-How to switch on lint, type and format checks in a repo that already fails them by the thousand, so that nothing new gets in from people or agents, without a big cleanup first. Read it in Step 5 item 9, and in Step 3 when a check is installed but never runs, or a gate looks as if it could pass without checking.
+How to switch on lint, type and format checks in a repo that already fails them by the hundreds or thousands, so nothing new gets in from people or agents, without a big cleanup first. Read it in Step 5 item 9, and in Step 3 when a check is installed but never runs or a gate looks as if it could pass without checking.
 
-Contents: freeze, then shrink; lint with a baseline; type errors as a count that may only fall; gates that fail when the checker did not run; locking the baselines; checks at commit; repo copies (worktrees); formatters; when nothing can block a merge; cases to plant; after the freeze.
+Contents: freeze, then shrink; lint with a baseline; type errors as a count that may only fall; gates that fail when the checker did not finish; locking the baselines; checks at commit; repo copies (worktrees); formatters; what a red check can and can't stop; failures to test; after the freeze.
 
-From the fourth run of this skill (December 2026, a large web app with about 2,000 lint problems, 2,850 type errors and 30 open pull requests). The commands below were true for ESLint 10 and TypeScript 5 then; check the current docs before using them.
+The commands were true for ESLint 10, TypeScript 5.9 and lint-staged 16 in December 2026. Check the current docs and the installed versions before using them.
 
 ## Freeze, then shrink
 
-Record every problem the code has today in a baseline file that is committed. A check fails only on problems the baseline does not cover. The baseline may go down, never up: fixing an old problem shrinks it, and raising it needs a person's say and a reason in the pull request.
+Record every problem the code has today in a baseline file kept in git. A check then fails only on problems the baseline doesn't cover. The baseline may go down, never up: fixing an old problem shrinks it, and raising it needs the owner's say and a reason in the pull request.
 
 Why not clean up first: a cleanup of thousands of problems touches most files, clashes with every open branch, and delays the checks by weeks. A freeze works on day one and touches no product code.
+
+Be exact about what a baseline promises. A count per file and rule (ESLint) or a total (the type count below) lets a new problem in when an old one of the same kind, in the same place, is fixed in the same change. That is usually acceptable; say it rather than claim "every new problem fails".
 
 Three places run checks, and they need different rules:
 
 | Where | Sees | Rule |
 |---|---|---|
-| After each agent edit (PostToolUse hook) | One file | Fail on new problems in that file. Never fail because an old problem was fixed. |
-| At commit (git hook) | Staged files | Same as above. Fast; no type check or tests. |
-| CI on every pull request | The whole repo | The real judge. Also fails when the baseline is out of date, so it can only shrink. |
+| After each agent edit (PostToolUse hook) | The one file edited | Fast lint only. Fail on new problems; never fail because an old one was fixed. |
+| At commit (git hook) | The staged files, meaning the ones about to be committed | Same as above. No type check or tests. |
+| CI on every pull request | The whole repo | The check that decides. Also fails when the baseline is out of date, so it can only shrink. |
+
+If the repo already runs a slower check at commit (a type check, tests), leave it: removing a check needs the owner's say (Hard limits).
 
 ## Lint with a baseline
 
-ESLint 9.24 and later has bulk suppressions:
+ESLint has bulk suppressions (9.24 and later; the flag for partial runs below needs 9.28):
 
 - `eslint . --suppress-all` writes `eslint-suppressions.json`: a count per file and rule.
-- Only rules set to "error" are suppressed. Set every rule to "error" or "off", never "warn"; warnings can't be frozen and only add noise.
-- When a file's count for one rule rises above its baseline, ESLint shows every problem of that rule in that file, old ones included. Fixing the one you added is enough. Tell people this, or they think the check is broken.
-- A suppression nobody needs any more makes ESLint exit 2, the same code as a crash. CI should keep that, so the baseline shrinks (`eslint . --prune-suppressions`, then commit the file). Partial runs (after an edit, at commit) only see some files, so they must pass `--pass-on-unpruned-suppressions`, or fixing an old problem would block the person who fixed it.
-- Paths in the file are relative to the working folder, so always run from the repo root.
+- Only problems from rules set to "error" are recorded. A rule set to "warn" is never frozen and never fails. Move the warn rules the owner wants enforced to "error" before recording. Turning a rule off is the owner's call.
+- When a file's count for one rule rises above its baseline, ESLint shows every problem of that rule in that file, old ones included. Fixing the one you added is enough. Tell people, or they think the check is broken.
+- A suppression no longer needed makes ESLint exit 2, the same code as a crash; the message says which. In CI keep that, so the baseline shrinks (`eslint . --prune-suppressions`, then commit the file). After an edit and at commit, pass `--pass-on-unpruned-suppressions`: fixing an old problem in the file being checked leaves its suppression unused, and that must not block the person who fixed it.
+- A deleted file's suppressions never fail anything; only `--prune-suppressions` removes them.
+- Paths in the file are relative to the folder ESLint runs from, so always run it from the repo root.
 
 Other linters: look for the tool's own baseline feature first. If it has none, use a count per file, as for type errors below.
 
 ## Type errors as a count that may only fall
 
-Type checkers rarely have a baseline feature. Count the errors per file, commit `{ "total": N, "files": { "path": count } }`, and fail CI when the total rises.
+Type checkers rarely have a baseline feature. Count the errors per file, keep `{ "total": N, "files": { "path": count } }` in git, and fail CI when the total rises.
 
-- Fail on a rise of the total, not per file, at first: with many open branches, per-file counts make every branch fight over one file. Tighten to per file once the open branches are few.
-- Keep a short list of error kinds that must always fail (unresolved names, missing modules) whatever the count.
-- One command rewrites the baseline after errors are fixed (for example `npm run typecheck:baseline`). It refuses while any always-fail error exists.
+- Start with the total, not per file: with many open branches, per-file counts make every branch fight over one file. Move to per file once few branches are open; it stops a new error hiding behind a fix elsewhere.
+- Keep a short list of error kinds that always fail (unresolved names, missing modules), whatever the count.
+- One command rewrites the baseline after errors are fixed, using the same checks as the gate. It refuses while any always-fail error exists or the run didn't finish.
+- A fall that nobody records leaves room for errors to come back up to the old number. Either have CI fail when the count is below the baseline (more merge conflicts on the baseline file) or lower the baseline on a schedule.
 
-## Gates that fail when the checker did not run
+## Gates that fail when the checker did not finish
 
-The question for every gate: how could this pass without checking anything? A counting gate passes whenever the count falls, and a count falls to near zero when the checker stops early. On the fourth run, one syntax error made the TypeScript checker stop before its type pass. The count went from 2,850 to about 1, the gate passed, and the rewrite command would have saved 1 as the new baseline. Tests had covered a rising count only. A second model found it.
+Ask of every gate: how could this pass without checking anything? A counting gate passes whenever the count falls, and the count falls to almost nothing when the checker stops early or never starts. A single syntax error once turned a count of several thousand into about one; the gate passed and the rewrite command would have saved the bad number. Tests had covered a rising count only. A second model found it.
 
-Fail closed on each of these:
+Fail if the checker can't finish:
 
-- **The checker crashed or was killed.** Accept only the exit codes it documents (for `tsc`/`vue-tsc`: 0, 1, 2). A 137 from a killed process is not "no errors".
-- **The checker stopped early.** Syntax (parser) errors stop TypeScript before type checking. Fail on them by an explicit list of parser codes (`TS1002`, `TS1003`, `TS1005`, `TS1109`, `TS1128` and so on), not a number range: ranges such as TS1000 to TS1999 also hold ordinary type rules (TS1064, TS1484).
-- **The baseline is missing, empty or doesn't add up.** No file, `{}`, a total that isn't the sum of the per-file counts: fail, don't treat it as "no limit".
-- **The count fell by a lot at once** (more than a quarter, say). Treat it as suspicious and fail, with a message saying how to update the baseline if the fall is real.
-- **The checker's output was cut off.** Parse from a file or the full stream, never from a display that truncates. On the fourth run a count read from output cut to 30 KB said a code didn't exist; it did, twice.
+- **It didn't run on the intended project.** Point it at the config explicitly (`tsc -p tsconfig.json`) and fail if the file is missing. With no config, `tsc` prints its help, exits 1 and reports no errors.
+- **It exited badly.** Accept only the exit codes a normal run uses (`tsc`: 0, 1, 2; `tsc -b` also uses 3 and 4, which should fail). A killed process (137) is not "no errors". A non-zero exit with no error lines means it didn't run.
+- **It stopped before type checking.** TypeScript skips type checking when there are syntax errors, or errors in the compiler options or global setup. Fail on any error that isn't a type error: parser codes (`TS1002`, `TS1003`, `TS1005`, `TS1109`, `TS1128` and the rest of that family, listed one by one, since a number range also holds ordinary rules such as `TS1064` and `TS1484`) and setup codes (`TS5xxx`, `TS6xxx`, `TS2318`, `TS2688`).
+- **The baseline is missing, empty or doesn't add up.** No file, `{}`, a total that isn't the sum of the file counts: fail, never read it as "no limit".
+- **The count fell a lot at once** (more than a quarter, say). Fail, with a message saying how to update the baseline if the fall is real. This is the backstop for causes not listed here.
+- **Its output was cut off.** Count from the full output or a file, never from a display that truncates.
+
+Wrappers such as `vue-tsc` follow `tsc`; check their exit codes yourself.
 
 ## Locking the baselines
 
-A baseline is a list of exceptions, so an agent that can rewrite it can switch the check off. Put the baseline files on the fragile-files list, and have the shell tripwire ask before the commands that rewrite them (for ESLint: `--suppress-all`, `--suppress-rule`; plus the repo's own type-baseline command). Pruning (`--prune-suppressions`) only removes entries, so it can stay allowed.
+A baseline is a list of allowed problems, so an agent that can rewrite it can switch the check off. Add the baseline files to the repo's list of protected files, and make the shell tripwire ask before the commands that rewrite them (for ESLint `--suppress-all` and `--suppress-rule`, plus the repo's own type-baseline command). Pruning only removes entries, so it can stay allowed.
 
 ## Checks at commit
 
-- Staged files only, fast checks only (lint, format, a secret scan). Type check and tests stay in CI.
-- With lint-staged, `--fail-on-changes` stops a commit that would include a file an editor saved partway through.
-- **Read what the deploy build runs before touching install scripts.** Hook installers usually hang off `"prepare"` in `package.json`, which `npm ci` runs everywhere, including a Docker build. If the Dockerfile copies only `package.json` and the lockfile before `npm ci`, or `.dockerignore` excludes `scripts/`, then `"prepare": "sh scripts/install-hooks.sh"` fails and breaks the image build. CI that builds outside Docker stays green, so the first sign is a failed deploy after merge. Make `prepare` a no-op when the script is missing (`node -e "fs.existsSync('scripts/install-hooks.sh') && ..."`), and build the image locally before merging any change to `package.json`.
-- **Check the person's own git setup.** A global `core.hooksPath` (`git config --global core.hooksPath`) makes git ignore the repo's hooks entirely. Don't overwrite it. Either their global hook calls the repo's, or say plainly that commit checks won't run on that machine and CI is the backstop.
-- Say how to skip a check in an emergency (`git commit --no-verify` for a person), and block the agent from doing it.
+- Staged files only, fast checks only (lint, a format check, a secret scan).
+- Check, don't rewrite. `prettier --write` at commit rewrites whole files, which clashes with open branches and is the kind of automatic fix this skill doesn't add. Use `prettier --check`. If the team wants automatic formatting anyway, lint-staged 16.2+ has `--fail-on-changes`, which stops the commit when a task changed a file, so a person sees the change.
+- **Read what the deploy build runs before touching install scripts.** Hook installers usually hang off `"prepare"` in `package.json`, which `npm ci` and `npm install` run everywhere, including a Docker build. If the Dockerfile copies only `package.json` (and the lockfile) before installing, or `.dockerignore` leaves out `scripts/` or `.git`, an installer such as `"prepare": "sh scripts/install-hooks.sh"` fails and breaks the image build. CI that builds outside Docker stays green, so the first sign is a failed deploy after merge.
+- Make `prepare` do nothing when the script or the git folder is missing, for example `node -e "const fs=require('fs');if(fs.existsSync('.git')&&fs.existsSync('scripts/install-hooks.sh'))require('child_process').execSync('sh scripts/install-hooks.sh',{stdio:'inherit'})"`. Build the image locally before merging any change to `package.json`.
+- **Check which hooks folder git really uses:** `git config --show-origin --get-all core.hooksPath` in the repo. A repo-level setting (what husky sets) wins over a global one. A global setting switches off hooks in `.git/hooks`, and installers that politely leave an existing global setting alone then install nothing. Don't overwrite the person's own setting: either their global hook calls the repo's, or say plainly that commit checks won't run on that machine and CI is the backstop.
+- Hook files must be executable. Git skips a non-executable hook with only a warning.
+- Say how a person skips a check in an emergency (`git commit --no-verify`), and block the agent from doing it.
 
 ## Repo copies (worktrees)
 
 Agents running in parallel often work in full copies of the repo inside it (`.claude/worktrees/` for Claude Code).
 
-- Linters don't read `.gitignore` (ESLint 9 and later doesn't), so a lint of `.` also lints every copy. Ignore the copies' folder in the linter's own config.
-- Copies usually have no installed packages. Hooks should look for tools in the copy, then in the main checkout (found with `git rev-parse --git-common-dir`), then exit 0.
-- Work out which checkout to use from the session's working folder (`CLAUDE_PROJECT_DIR` or the hook input's `cwd`), not from the edited file's path. Otherwise an edit in one copy runs another copy's config. Skip files outside the checkout.
-- A hook that runs ESLint without `--cache` deletes the shared `.eslintcache`; give the hook its own `--cache-location` in a temp folder.
+- ESLint's flat config doesn't read `.gitignore`, so a lint of `.` also lints every copy. Ignore the copies' folder in the linter's config. (Some linters, such as Ruff, do read `.gitignore`.)
+- Copies usually have no installed packages. Look for tools in the copy first, then in the main checkout: the first `worktree` line of `git worktree list --porcelain`. (`git rev-parse --git-common-dir` gives the shared `.git` folder, not the checkout.) Run the tool from the checkout being edited, so its own config is used.
+- Work out which checkout is being edited from the session's folder (`CLAUDE_PROJECT_DIR` or the hook input's `cwd`), not from the edited file's path. Otherwise an edit in one copy runs another copy's config. Skip files outside the checkout.
+- A hook that runs ESLint without `--cache` deletes the shared `.eslintcache`. Give the hook its own `--cache-location` in a temporary folder.
+- When no linter can be found, the after-edit hook should let the edit through; CI is the check that must catch it. Say so in the hook's header.
 
 ## Formatters
 
-Measure before choosing. Run `prettier --check` (or the tool's equivalent) with two or three candidate settings close to the current style and count the files each would change.
+Measure before choosing. For two or three settings close to the current style, count the files each would change (`prettier . --list-different`, which lists them without writing), and separate real differences from files the tool failed on. Then compare that list with the files open branches touch (`gh pr list` and each branch's changed files).
 
-- About 15% of files or fewer: format everything once in its own commit, and add that commit to `.git-blame-ignore-revs` so `git blame` skips it.
-- More: don't format now. A one-off reformat buries every line's history and clashes with every open branch. Format later, when few branches are open, or only the files each change touches.
-- On the fourth run the best setting would have changed 1,674 of 1,851 files (90%), with 30 branches open, so the formatter waited. "No formatter yet" is a valid result; say it in the instruction file so agents don't add one.
+- Few files change and few of them are in open branches: format everything once, in its own commit. Add the commit to `.git-blame-ignore-revs`, and tell people to run `git config blame.ignoreRevsFile .git-blame-ignore-revs` (GitHub reads the file by itself).
+- Many files, or many in open branches: don't format now. Format later, when few branches are open. On the run this came from, the best setting would have changed about 90% of files with dozens of branches open, so the formatter waited.
+- "No formatter yet" is a valid result. Propose a line saying so for the instruction file (through the Step 4 cut list), so agents don't add one.
 
-## When nothing can block a merge
+## What a red check can and can't stop
 
-Some hosting plans can't require checks before a merge (GitHub's free plan for private repos in an organisation, December 2026). Then every check is advice. Say so in the report and in the instruction file ("a red check doesn't block a merge; treat it as blocking"), and agree with the owner what would make them revisit it (for example, a bad merge getting through). Don't describe CI as a gate it isn't.
+Report two things separately, from the hosting settings and the workflow files:
 
-## Cases to plant
+- **Merge:** can a failing check stop a merge? Some plans can't require checks at all (GitHub Free for private repositories, December 2026), so every check is advice for merging.
+- **Deploy:** does the deploy wait for the checks? A deploy workflow can still require a passing run even where merges can't be blocked.
+
+If nothing blocks, say so in the report and propose a line for the instruction file ("a red check doesn't block a merge; treat it as blocking"). Agree with the owner what would make them revisit it, for example a bad merge getting through.
+
+## Failures to test
 
 See each one fail before trusting the gate, and keep them as tests:
 
-- Lint: a new unused variable fails; an old suppressed problem in the same file passes; fixing an old problem passes after an edit and at commit, and fails CI until the baseline is pruned.
-- Type count: a rise fails; a syntax error fails; a crash or a strange exit code fails; a missing or `{}` baseline fails; a fall of more than a quarter fails; an ordinary error whose code sits near the parser codes is counted, not failed.
-- Rewrite command: refuses while an always-fail error exists.
+- Lint: a new unused variable fails; an old frozen problem in the same file passes; fixing an old problem passes after an edit and at commit, and fails CI until the baseline is pruned.
+- Type count: a rise fails; a syntax error fails; a missing or broken config fails; a crash or an unusual exit code fails; a missing or `{}` baseline fails; a fall of more than a quarter fails; an ordinary error whose code sits near the parser codes is counted, not failed.
+- Rewrite command: refuses while an always-fail error exists or the run didn't finish.
 - Commit hook: a staged file with a new lint error is refused; the image build still succeeds.
-- After-edit hook: an edit in one copy of the repo uses that copy's config; a crash or missing linter exits 0, not 2.
+- After-edit hook: an edit in one copy of the repo uses that copy's config; a missing linter lets the edit through.
 
 ## After the freeze
 
-The baselines are a to-do list. Before fixing them in bulk:
-
-- Triage them for real bugs first. On the fourth run, research agents found 7 to 9 real user-facing bugs among about 4,900 problems (a banner that never showed, a save that looked successful when it failed). Fix those one at a time, each with a failing test.
-- Remove dead files before fixing problems in them.
-- List the open pull requests that touch the same files, and agree an order with their owners. Changing a baseline or a rule forces every open branch to re-merge.
+The baselines are a to-do list. Before fixing them in bulk, look through them for real bugs (on the run this came from, a few real user-facing bugs were hiding among thousands of problems) and fix those one at a time, each with a failing test. Agree the order of the bulk cleanup with the owners of open branches, since changing a rule or a baseline forces every open branch to update.

@@ -4,14 +4,14 @@ A record of every change to this skill, most recent first.
 
 ## v4.0 — 2026-12-10 11:45 PST
 
-Lint and type checks for repos full of old problems, from a fourth run, on Ben Shapiro's go after a retro of that run.
+Lint and type checks for repos full of old problems, from a fourth run, on Ben Shapiro's go after a retro of that run. Reviewed by a second Claude model and by Codex before merge.
 
-- **New item 9 in Step 5, "Freeze old problems":** record today's lint and type problems in a committed baseline so only new ones fail; the baseline may only go down; the same check runs after each edit, at commit and in CI, with only CI enforcing that it shrinks.
-- **New reference, `references/code-checks.md`:** ESLint bulk suppressions and the flags partial runs need; a type-error count that may only fall; gates that fail when the checker crashed, stopped early or has no valid baseline (a syntax error once turned 2,850 errors into a passing count of 1); locking the baselines; commit hooks that don't break the deploy build; repo copies (worktrees); measuring a formatter before adopting it; what to say when nothing can block a merge; cases to plant.
-- **Five new gaps in Step 3:** checks switched off because the old code fails them; a gate that passes without checking; install scripts the deploy build can't run; repo copies that confuse the tools; nothing can block a merge.
-- **Step 1** now counts today's problems (from a saved file), checks that each check runs somewhere, reads what the deploy build runs on install, and checks for a global git hooks path.
-- **Step 5** adds file locks last and says which edits will ask; **Step 6** plants the ways a counting gate could pass without checking; **Step 7**'s README lists the edits that now ask.
-- **New test case** `old-problems-no-checks`.
+- **New item 9 in Step 5, "Freeze old problems":** record today's lint and type problems in a baseline kept in git so only new ones fail; the baseline may only go down; lint after each edit and at commit, the full check in CI.
+- **New reference, `references/code-checks.md`:** ESLint bulk suppressions and the flag partial runs need; a type-error count that may only fall, and what it does and doesn't promise; checks that fail when the checker didn't finish (no config, a bad exit, syntax or setup errors, a missing baseline, a sudden drop); protecting the baselines; commit checks that report rather than rewrite and install scripts that don't break the deploy build; which hooks folder git really uses; repo copies (worktrees); measuring a formatter against open branches; telling merge-blocking apart from deploy-blocking; failures to test.
+- **Five new gaps in Step 3:** checks switched off because the old code fails them; a check that passes without checking; install scripts the deploy build can't run; repo copies that confuse the tools; nothing can block a merge.
+- **Step 1** counts today's problems without changing the repo, checks that each check runs somewhere, reads what the deploy build runs on install, and checks which hooks folder git uses. **Step 2** says a plan without required checks can't meet L1. **Step 5** adds new protected paths last and says which edits will ask. **Step 6** tests the ways a counting check could pass without checking. **Step 7**'s README lists the edits that now ask.
+- **Description** shortened from 1,233 to about 1,000 characters, with a trigger for lint and type errors.
+- **New test case** `old-problems-no-checks`. Old and new versions on all four cases: the new version passed 22 of 22 statements, the old 19 of 22; all three misses were on the new case.
 
 ## v3.0 — 2026-12-08 13:30 PST
 
