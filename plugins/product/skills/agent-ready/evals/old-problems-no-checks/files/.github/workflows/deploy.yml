@@ -1,0 +1,11 @@
+name: Deploy
+on:
+  push:
+    branches: [main]
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -t bookings-web .
+      - run: echo "push image and roll out (omitted in this fixture)"
