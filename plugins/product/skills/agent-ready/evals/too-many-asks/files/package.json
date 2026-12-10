@@ -1,0 +1,16 @@
+{
+  "name": "shop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run",
+    "lint": "eslint .",
+    "build": "node scripts/build.js",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "vitest": "^3.2.0",
+    "eslint": "^9.30.0",
+    "@playwright/test": "^1.55.0"
+  }
+}

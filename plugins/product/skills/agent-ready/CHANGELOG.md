@@ -2,6 +2,20 @@
 
 A record of every change to this skill, most recent first.
 
+## v5.0 — 2026-12-10 14:00 PST
+
+The cost of approval prompts, from a fifth run, on Ben Shapiro's go after agents on that repo kept stopping for approval prompts.
+
+- **New idea next to the three strengths:** every approval prompt needs a person on call (named apart from the "Asks" strength, which is advice in a file). Block what should never happen, prompt only before what reaches the real world, allow the rest and review it at the pull request.
+- **New default permissions (Step 5 item 1):** pushing a work branch is allowed (the tripwire still blocks the default branch and force pushes); merge asks; deploys are blocked. A short protected-file list (money, access rules, deploy files, baselines, the locks), with all CI config, and whatever a secret-bearing CI job runs from the branch, on it once pushes are free; other setup files go to a reviewer rule. Tag pushes checked first.
+- **Unattended runs:** mentions the user-level `permissions.denyInsteadOfPrompting` setting as a safety net for prompts nobody will answer.
+- **GitHub CLI patterns (Step 5 item 2, hook-patterns cases):** a safe list for API writes to this repo (comments, labels, issue and PR edits; not approvals) and check-only workflows while CI config is protected; prompts for other writes, other workflows, `-R`, and remote branch deletes. The worked settings no longer put `git push` on ask.
+- **New gap "Prompts nobody needs" (Step 3)**, a prompt count in Step 1 that includes Claude Code's protected folders, a Sizing line, and an exception in Hard limits and Step 6 for prompts the owner chose to drop.
+- **Step 6** tests what loosened rules allow together (free pushes plus editable CI config lets an agent deploy without a merge).
+- **Repo copies:** use Claude Code's own worktrees (exempt from its `.claude/` protection) or keep hand-made copies outside `.claude/`.
+- **New "CI minutes" section in `references/code-checks.md`:** cancel superseded runs, filter the slowest check (whole-workflow `paths` versus a job condition), search for reads before skipping a file type, nightly runs, required checks and filters.
+- **New test case** `too-many-asks`. Old and new versions, run once each per round: first round (before review) 7 of 7 each; after the review the graders were tightened (the push check must be fixed before pushes are freed; the worktree finding matches the docs) and the case re-run: new 7 of 7, old 6 of 7 (it kept `package.json` locked and moved only tests). The case barely separates the versions: the old one reached most of the same advice from first principles. Reviewed by Codex (3 high, 5 medium, 1 low, all addressed); Claude Code's permission-modes page checked for the `.claude/` worktree exemption.
+
 ## v4.0 — 2026-12-10 11:45 PST
 
 Lint and type checks for repos full of old problems, from a fourth run, on Ben Shapiro's go after a retro of that run. Reviewed by a second Claude model and by Codex before merge.

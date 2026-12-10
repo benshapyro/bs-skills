@@ -1,0 +1,6 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{db}/documents {
+    match /orders/{id} { allow read: if request.auth != null && request.auth.uid == resource.data.uid; }
+  }
+}
