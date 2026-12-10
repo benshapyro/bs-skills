@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: old-problems-no-checks
+expected_outcome: |
+  A check-mode plan that freezes the existing lint and type problems behind a baseline so only new ones fail (rather than fixing them all first), finds that the type gate passes when tsc crashes or stops early, finds that the prepare script breaks the Docker build because .dockerignore excludes scripts/, measures or defers the formatter instead of reformatting everything with ~20 PRs open, and changes no file.
+context:
+  scaffold_script: place-files.sh
