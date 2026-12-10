@@ -11,7 +11,7 @@ Lint and type checks for repos full of old problems, from a fourth run, on Ben S
 - **Five new gaps in Step 3:** checks switched off because the old code fails them; a check that passes without checking; install scripts the deploy build can't run; repo copies that confuse the tools; nothing can block a merge.
 - **Step 1** counts today's problems without changing the repo, checks that each check runs somewhere, reads what the deploy build runs on install, and checks which hooks folder git uses. **Step 2** says a plan without required checks can't meet L1. **Step 5** adds new protected paths last and says which edits will ask. **Step 6** tests the ways a counting check could pass without checking. **Step 7**'s README lists the edits that now ask.
 - **Description** shortened from 1,233 to about 1,000 characters, with a trigger for lint and type errors.
-- **New test case** `old-problems-no-checks`. Old and new versions on all four cases: the new version passed 22 of 22 statements, the old 19 of 22; all three misses were on the new case.
+- **New test case** `old-problems-no-checks`. First round, old and new versions on all four cases: new 22 of 22 statements, old 19 of 22, all three misses on the new case (the install script breaking the Docker build, the type check passing when its checker failed, and reformatting the whole repo). After the reviews the test repo and graders were corrected (a seventh grader added) and the case re-run: new 6 of 7, old 5 of 7. The new version's miss: it didn't say clearly that fixing an old problem must not block an edit or a commit. The test repo was given real type errors after that re-run, which has not been run again.
 
 ## v3.0 — 2026-12-08 13:30 PST
 

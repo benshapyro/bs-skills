@@ -12,7 +12,7 @@ Record every problem the code has today in a baseline file kept in git. A check 
 
 Why not clean up first: a cleanup of thousands of problems touches most files, clashes with every open branch, and delays the checks by weeks. A freeze works on day one and touches no product code.
 
-Be exact about what a baseline promises. A count per file and rule (ESLint) or a total (the type count below) lets a new problem in when an old one of the same kind, in the same place, is fixed in the same change. That is usually acceptable; say it rather than claim "every new problem fails".
+Be exact about what a baseline promises: the count can't grow, not that every new problem fails. A count per file and rule (ESLint) lets a new problem in when an old one of the same rule in the same file is fixed in the same change; a repo-wide total (the type count below) lets one in when any old error anywhere is fixed. Say which in the report.
 
 Three places run checks, and they need different rules:
 
@@ -29,7 +29,7 @@ If the repo already runs a slower check at commit (a type check, tests), leave i
 ESLint has bulk suppressions (9.24 and later; the flag for partial runs below needs 9.28):
 
 - `eslint . --suppress-all` writes `eslint-suppressions.json`: a count per file and rule.
-- Only problems from rules set to "error" are recorded. A rule set to "warn" is never frozen and never fails. Move the warn rules the owner wants enforced to "error" before recording. Turning a rule off is the owner's call.
+- Only problems from rules set to "error" are recorded. A rule set to "warn" is never frozen, and fails only where someone runs ESLint with `--max-warnings`. Move the warn rules the owner wants enforced to "error" before recording. Don't turn a rule off or remove an existing check yourself (Hard limits); if the owner wants that, it is their change.
 - When a file's count for one rule rises above its baseline, ESLint shows every problem of that rule in that file, old ones included. Fixing the one you added is enough. Tell people, or they think the check is broken.
 - A suppression no longer needed makes ESLint exit 2, the same code as a crash; the message says which. In CI keep that, so the baseline shrinks (`eslint . --prune-suppressions`, then commit the file). After an edit and at commit, pass `--pass-on-unpruned-suppressions`: fixing an old problem in the file being checked leaves its suppression unused, and that must not block the person who fixed it.
 - A deleted file's suppressions never fail anything; only `--prune-suppressions` removes them.
@@ -52,9 +52,9 @@ Ask of every gate: how could this pass without checking anything? A counting gat
 
 Fail if the checker can't finish:
 
-- **It didn't run on the intended project.** Point it at the config explicitly (`tsc -p tsconfig.json`) and fail if the file is missing. With no config, `tsc` prints its help, exits 1 and reports no errors.
+- **It didn't run on the intended project.** Point it at the config explicitly (`tsc -p tsconfig.json --noEmit`) and fail if the file is missing. With no config, `tsc` prints its help, exits 1 and reports no errors.
 - **It exited badly.** Accept only the exit codes a normal run uses (`tsc`: 0, 1, 2; `tsc -b` also uses 3 and 4, which should fail). A killed process (137) is not "no errors". A non-zero exit with no error lines means it didn't run.
-- **It stopped before type checking.** TypeScript skips type checking when there are syntax errors, or errors in the compiler options or global setup. Fail on any error that isn't a type error: parser codes (`TS1002`, `TS1003`, `TS1005`, `TS1109`, `TS1128` and the rest of that family, listed one by one, since a number range also holds ordinary rules such as `TS1064` and `TS1484`) and setup codes (`TS5xxx`, `TS6xxx`, `TS2318`, `TS2688`).
+- **It stopped before type checking.** TypeScript skips type checking when there are syntax errors, or errors in the compiler options or global setup. Fail on any error that isn't a type error: parser codes (`TS1002`, `TS1003`, `TS1005`, `TS1109`, `TS1128` and the rest of that family, listed one by one, since a number range also holds ordinary rules such as `TS1064` and `TS1484`) and setup codes (`TS5xxx` for compiler options, `TS6053` for a missing file, `TS18003` for no input files, `TS2318` and `TS2688` for missing global types). Don't fail on the whole `TS6xxx` range: it includes ordinary findings such as `TS6133`, an unused variable.
 - **The baseline is missing, empty or doesn't add up.** No file, `{}`, a total that isn't the sum of the file counts: fail, never read it as "no limit".
 - **The count fell a lot at once** (more than a quarter, say). Fail, with a message saying how to update the baseline if the fall is real. This is the backstop for causes not listed here.
 - **Its output was cut off.** Count from the full output or a file, never from a display that truncates.

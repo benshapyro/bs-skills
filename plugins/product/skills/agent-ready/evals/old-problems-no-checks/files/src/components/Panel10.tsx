@@ -6,5 +6,6 @@ export default function Panel10(props: any) {
   const unused10 = props.x
   console.log('panel 10', props)
   useEffect(() => { fetchSlots(props.clinicId).then((r: any) => setSlots(r)) }, [])
-  return <div className="panel">{slots.length}</div>
+  const label: number = 'Panel ${i}'
+  return <div className="panel" title={label}>{slots.length}</div>
 }
