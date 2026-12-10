@@ -2,7 +2,7 @@
 
 How to switch on lint, type and format checks in a repo that already fails them by the hundreds or thousands, so nothing new gets in from people or agents, without a big cleanup first. Read it in Step 5 item 9, and in Step 3 when a check is installed but never runs or a gate looks as if it could pass without checking.
 
-Contents: freeze, then shrink; lint with a baseline; type errors as a count that may only fall; gates that fail when the checker did not finish; locking the baselines; checks at commit; repo copies (worktrees); formatters; what a red check can and can't stop; failures to test; after the freeze.
+Contents: freeze, then shrink; lint with a baseline; type errors as a count that may only fall; gates that fail when the checker did not finish; locking the baselines; checks at commit; repo copies (worktrees); formatters; what a red check can and can't stop; CI minutes; failures to test; after the freeze.
 
 The commands were true for ESLint 10, TypeScript 5.9 and lint-staged 16 in December 2026. Check the current docs and the installed versions before using them.
 
@@ -77,7 +77,7 @@ A baseline is a list of allowed problems, so an agent that can rewrite it can sw
 
 ## Repo copies (worktrees)
 
-Agents running in parallel often work in full copies of the repo inside it (`.claude/worktrees/` for Claude Code).
+Agents running in parallel often work in full copies of the repo inside it (`.claude/worktrees/` for Claude Code). Prefer a sibling folder (`../<repo>-worktrees/<name>`): Claude Code asks before any edit inside `.claude/`, so a copy there prompts on nearly every edit. The points below hold wherever the copies live.
 
 - ESLint's flat config doesn't read `.gitignore`, so a lint of `.` also lints every copy. Ignore the copies' folder in the linter's config. (Some linters, such as Ruff, do read `.gitignore`.)
 - Copies usually have no installed packages. Look for tools in the copy first, then in the main checkout: the first `worktree` line of `git worktree list --porcelain`. (`git rev-parse --git-common-dir` gives the shared `.git` folder, not the checkout.) Run the tool from the checkout being edited, so its own config is used.
@@ -101,6 +101,16 @@ Report two things separately, from the hosting settings and the workflow files:
 - **Deploy:** does the deploy wait for the checks? A deploy workflow can still require a passing run even where merges can't be blocked.
 
 If nothing blocks, say so in the report and propose a line for the instruction file ("a red check doesn't block a merge; treat it as blocking"). Agree with the owner what would make them revisit it, for example a bad merge getting through.
+
+## CI minutes
+
+On a private repo, when the included minutes and any spending budget run out, jobs stop starting and no check runs. Each push bills every job separately, so a PR with five checks of a few minutes each costs far more than its wall-clock wait.
+
+- Cancel the older run when a new push arrives (`concurrency` with `cancel-in-progress`, grouped by PR; manual runs get their own group so they don't cancel each other).
+- Skip the slowest check (usually browser tests) on PRs that can't change the running app. If it has its own workflow, use a `paths` filter: start with `'**'`, then the `!` exclusions, then add back what must still run (later lines win). If it shares a workflow with other checks, skip the one job with a condition on the changed files instead, since `paths` filters the whole workflow. Skipping an existing check is a loosening: the owner picks it.
+- Before excluding a file type, search the app, the build and the tests for reads of it. Build steps and tests often read Markdown (a changelog page, a runbook a test executes), and the server may run files from a scripts folder.
+- If a test run already follows every deploy of the default branch, a nightly run adds cost and little else.
+- A required check that a filter skips never reports and blocks the merge. Filter only checks that are not required, or move the filter into a step that reports success.
 
 ## Failures to test
 
