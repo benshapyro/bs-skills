@@ -4,7 +4,7 @@ Run once, before the first sweep, or when the user asks to change how the sweep 
 
 ## Questions (five at most)
 
-1. **Sources.** Show the connected tools sorted into roles (mail, chat, calendar, tracker, docs, meeting notes, agent work, time). Ask which tracker or task tool is the system of record, if any; "none" is fine. Ask whether to include direct messages and private channels (default: no). Only what the user keeps here is read.
+1. **Sources.** Show the connected tools sorted into roles (mail, chat, calendar, tracker, docs, meeting notes, agent work, time). Ask which tracker or task tool is the system of record, if any; "none" is fine. Ask whether to include direct messages and private channels (default: no), and channels shared with clients or other outside people (default: no; say these often hold the asks that matter most). Ask whether any agent posts or sends mail from their account, so its messages aren't read as theirs. Only what the user keeps here is read.
 2. **Mapping.** Show guessed pairs of agent workspaces (a Claude project, a repo, a channel) and tracker projects or teams, and ask the user to confirm or fix them. In a shared tracker, mark which projects are the user's own.
 3. **When.** Propose a light sweep each weekday and a deep sweep once a week. The user's own scheduler runs it (a Claude routine, cron, or by hand); help set that up only if they ask.
 4. **Permissions.** Show the table from SKILL.md and ask if the defaults are fine.
@@ -34,6 +34,8 @@ Updated: 2026-12-10
 - Meeting notes: Granola
 - Agent work: Claude projects, GitHub PRs
 - Direct messages and private channels: off
+- Channels shared with outside people: off
+- Agents that post as me: a cleanup agent in Slack (its posts end "Sent using Claude")
 
 ## Mapping
 - Claude project "Website" <-> Linear project "Website" (mine)
