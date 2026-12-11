@@ -8,7 +8,7 @@ Claude skills by Ben Shapiro, grouped into five plugins. They work in Claude (th
 | `product` | `prd`, `build-spec`, `done-check`, `codebase-audit`, `agent-ready`, `changelog`, `ai-pr-review-setup`, `design-disco` | Deciding what to build, speccing it for a coding agent, setting and checking what done means for other work, auditing a codebase, getting a repo agent-ready (locks, and instructions that are short and true), keeping change history, automatic pull request reviews, and agreeing a design system before building it |
 | `writing` | `say-less-but-more`, `walk-me-through`, `learn-anything`, `build-log` | Tightening drafts, interactive explainers, learning a subject properly, and logging lessons worth writing about |
 | `music` | `suno-assistant` | Songwriting prompts for Suno |
-| `productivity` | `parking-lot`, `sweep` | Capturing ideas into one list and picking what to do next, and a daily and weekly sweep of what is still open across your tools |
+| `productivity` | `parking-lot`, `sweep`, `annual-review` | Capturing ideas into one list and picking what to do next, a daily and weekly sweep of what is still open across your tools, and a guided review of your year with goals, a plan and check-ins |
 
 ## Install
 
