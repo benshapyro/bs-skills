@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.0 — 2026-12-11 22:11 PST
+
+At the project owner's request, filing now looks for earlier commitments and drafts significant choices during authorized project work. This keeps decisions available to future contributors without logging routine choices or treating discussion as approval. Reversals stay proposed until the owner approves the text. The template includes a practical way to check a decision. Synthetic cases cover when to draft, amend or leave records alone.
+
 ## 4.1 — 2026-11-25
 
 Handovers are exempt from the `status` and `parent` labels and use the handover skill's header instead, since they're never edited. The weekly review of 2026-11-23 found the two skills disagreed (15 of 16 new notes had no labels). Approved by Ben (25 Nov 2026).

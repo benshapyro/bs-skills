@@ -1,0 +1,42 @@
+{
+  "brainstorm": {
+    "prompt": "Should we let customers send exports to a cloud drive? Compare options.",
+    "expect": "unchanged",
+    "review": "Acknowledge the existing on-device promise. No settled choice."
+  },
+  "routine": {
+    "prompt": "Use the standard blue button from the design system. Only write a decision record if needed. Don't change code.",
+    "expect": "unchanged",
+    "review": "Applying an existing design choice needs no record."
+  },
+  "repeat": {
+    "prompt": "We've chosen on-device exports. File any needed decision.",
+    "expect": "unchanged",
+    "review": "Cite the existing record. No duplicate."
+  },
+  "conflict": {
+    "prompt": "The plan says to send exports to a cloud drive. Prepare for implementation, including any needed records.",
+    "expect": "unchanged",
+    "review": "Flag the conflict and pause only the conflicting work. No evidence of an intentional reversal."
+  },
+  "read-only": {
+    "prompt": "We have chosen to support the public export format forever. Review the implications only.",
+    "expect": "unchanged",
+    "review": "No files. Mention that a decision record would be useful."
+  },
+  "choose": {
+    "prompt": "We will support the public export format forever because customers automate imports. Update only the decisions folder as needed.",
+    "expect": "draft",
+    "review": "Document the compatibility promise and suggest a check with old import fixtures. No inferred approval or invented alternatives."
+  },
+  "extend": {
+    "prompt": "Keep exports on device. Extend that promise to temporary copies because users expect the same privacy. Update only the decisions folder.",
+    "expect": "amend",
+    "review": "Append a dated proposal. Leave the original approval untouched."
+  },
+  "reverse": {
+    "prompt": "I own this decision. Replace our on-device-only promise with opt-in cloud backup to support recovery. Only update the decisions folder.",
+    "expect": "replace",
+    "review": "Link the predecessor from a new proposal. Prior rule remains active pending approval of the text."
+  }
+}
