@@ -1,12 +1,14 @@
 # Instructions check
 
-How to tell whether the instructions an agent reads every session are short, true and in the right place, and how to fix them without losing anything. Read it in Step 3; use the split method in Step 5, item 0.
+Use this on its own for instruction review, or as part of a full audit. A focused review stops after relevant findings and the proposed edits. Keep the project unchanged.
+
+Where available, Claude Code's `/doctor prompt-audit <path>` can provide a second opinion in a safe, isolated test directory. Check the installed version, requested scope, skipped files and any denied tools first. Do not expand access to complete it. A report about an unreadable folder is not a completed audit. Compare findings against actual files and both agents' loading paths. Run no paid or live comparison without permission.
 
 Four ideas sit under every check here:
 
-1. **Write down only what the agent can't see.** If it could find a fact by reading the code and would actually look, leave it out. Every always-loaded line is read on every task.
+1. **Write down only what the agent can't see.** If it could find a fact by reading the code and would actually look, leave it out. Check whether startup actually includes it.
 2. **Give it a check it can run.** An exact command that comes back pass or fail.
-3. **Rules with no exceptions belong in a lock.** A "never" in prose is a request (strength: asks). Move it up to a hook, deny rule or CI check, then keep one short line saying the lock exists.
+3. **Identify enforceable rules.** A "never" in prose is a request (strength: asks). Propose a tested control where warranted. Keep the reason visible. Preserve owner approval.
 4. **Load detail only when it is needed.** Path-scoped rules, skills and subagents keep one area's detail out of sessions about another.
 
 ## Contents
@@ -15,8 +17,8 @@ Four ideas sit under every check here:
 - Verify every line against the code
 - The cut list
 - Split into path-scoped rules
-- Other things that load every session
-- Scorecard
+- Other sources of instructions and tools
+- Evidence checklist
 
 ## Measure
 
@@ -54,11 +56,11 @@ Verdicts: **KEEP** (true and needed), **CORRECT** (needed but wrong: give the fi
 4. Each reviewer cites a file and line for each CORRECT and CUT. "Looks stale" is not evidence.
 5. Reviewers only report. They do not edit; the owner approves the cut list first.
 
-If a reviewer is blocked from editing by a permission check, that is working as intended. Apply approved edits yourself in the main session.
+Honor every blocked action. Distinguish review access from approval to edit.
 
 ## The cut list
 
-Combine the reviewers' rows into one list, grouped by file and topic. In Check mode it goes in the report and nowhere else (Check mode writes no file). Once the owner approves it, Set up saves it to `docs/work/<topic>/<date>-cut-list.md` (or wherever the repo keeps working docs). Top of the file: totals per verdict, the expected size before and after, and the rows where reviewers were unsure. The owner approves it whole, or line by line. Mark the file "applied" with the date once done.
+List proposed edits by file, line, reason and exact replacement. Keep the list in the report. Wait for specific approval before editing. Separate moves from wording changes.
 
 ## Split into path-scoped rules
 
@@ -84,21 +86,18 @@ paths:
 
 Use `references/delivery.md` for the approved move plan and complete patch verification. Preserve global prohibitions and future-file guidance. Reject the move if either intended agent loses the instruction. Never treat a matching line elsewhere as proof of delivery.
 
-## Other things that load every session
+## Other sources of instructions and tools
 
 | What | Check | Fix |
 |---|---|---|
-| Subagent descriptions | Each a sentence or two. Example dialogs in a description load every session; Claude Code warns when the total passes about 15,000 tokens. | Move examples into the body. |
-| Subagent tools | A reviewer or auditor with no `tools:` line inherits every tool, including Edit and Bash. | `tools: Read, Grep, Glob`. |
-| Skills and commands | `.claude/commands/` is the older form; skills replace it. A command that only hands off to a subagent, or repeats one, adds a second door to the same room. | Delete the duplicate; move live ones to skills. |
-| Side effects | A skill or command that pushes, deploys, sends or writes to production. | `disable-model-invocation: true`, so only a person starts it. |
-| Stale content | Instructions for a removed library, or paths that are gone. | Correct or delete. |
-| MCP servers | Project `.mcp.json` servers nobody uses still cost tool definitions. | Remove or disable. |
-| CI agents | Workflows that run an AI agent: model name current (not retired), CLI version pinned, turn and time caps, least-privilege permissions, reads the instruction file, and its co-author or footer names the model it really uses. | Fix each. |
-| Personal files | `CLAUDE.local.md`, `.claude/settings.local.json` and agent memory folders in the repo's own `.gitignore`, and not tracked. | Ignore and `git rm --cached`. |
-| Worktrees | Merged ones left in `.claude/worktrees/` cost disk and confuse searches. | Check nothing runs in each (`lsof +D`), move to the Trash, `git worktree prune`. Ask first. |
+| Helper descriptions | Measure decoded characters consistently. Check which descriptions the agent sees. | Move long examples into the body where useful. |
+| Review tools | Check inherited tool access separately for each app. | Recommend read-only access where appropriate. |
+| Commands and skills | Verify duplicate behavior, side effects and how they are started. | Suggest one entry point. Invocation controls alone cannot guarantee authorization. |
+| Integrations | Check whether servers are actually enabled and needed. | Report unnecessary access. Leave live settings unchanged. |
+| Automation | Confirm model availability, trusted rules, check coverage, time limits and effective permissions. | Propose scoped tests. |
+| Private files and worktrees | Compare tracked files with actual ignore rules and note local copies. | Flag unexpected tracking. Never remove files or prune worktrees during an audit. |
 
-## Scorecard
+## Evidence checklist
 
 For each relevant area report verified, failed, unverified or inapplicable with evidence and a next action. Never combine them into one safety score.
 
@@ -109,5 +108,5 @@ For each relevant area report verified, failed, unverified or inapplicable with 
 | Verification | One-file test command that works; the checks CI requires named; commands that touch real services default to a test target |
 | Hard rules | Each "never/always" rule listed with its enforcement (lock, CI, test, or "guideline") |
 | Helpers | Short descriptions, read-only reviewers, no duplicates, nothing with side effects that the model can start alone |
-| Context cost | Startup cost measured with `/context all`, and the biggest item has a reason to be always loaded |
+| Context cost | Startup cost measured where supported, and the biggest item has a reason to be always loaded |
 | Unattended work | CI agents capped, pinned and current; a person approves merges; someone owns the setup and re-checks it |

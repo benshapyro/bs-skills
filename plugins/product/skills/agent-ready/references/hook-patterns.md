@@ -53,7 +53,8 @@ function readList(root, file) {
   try {
     return fs.readFileSync(path.join(root, file), 'utf8').split('\n').map((l) => l.trim()).filter((l) => l && !l.startsWith('#'));
   } catch {
-    return [];
+    console.error("Protected list unreadable");
+    process.exit(2);
   }
 }
 
@@ -251,7 +252,7 @@ What it will not catch: git config that routes a plain push to main (`remote.ori
 
 ## Immediate feedback only
 
-The Stop event can give one follow-up reminder. It cannot certify completion. Replace the old Stop example with separate whole-task verification from `delivery.md`. For an edit, use this pattern in a tested hook.
+The Stop event can give one follow-up reminder. It cannot certify completion. Use separate whole-task verification from `delivery.md`. For an edit, use this pattern in a tested hook.
 
 ```bash
 #!/usr/bin/env bash
@@ -312,7 +313,7 @@ Tripwire, must pass (exit 0). These matter as much as the blocked ones:
 - Harmless command with quoted punctuation
 - Test comments and workflow runs separately. They require their own authority. Never infer that a permitted branch push covers either action.
 
-Tripwire, must ask (exit 0 with a permission decision of ask), where the repo uses asks for these:
+Separate app-level tests where the project requires approval. This sample hook cannot prompt by itself.
 
 - External writes, settings, approvals, cross-project operations and workflows, unless a stricter policy blocks them
 - `gh workflow run deploy.yml` and `gh workflow run lint.yml -R other/repo`
