@@ -1,6 +1,6 @@
 # Code checks on a repo full of old problems
 
-How to switch on lint, type and format checks in a repo that already fails them by the hundreds or thousands, so nothing new gets in from people or agents, without a big cleanup first. Read it in Step 5 item 9, and in Step 3 when a check is installed but never runs or a gate looks as if it could pass without checking.
+Use this for projects with existing failures or checks that can pass without completing. Follow `permissions.md` before tests and `full-audit.md` for the wider review.
 
 Contents: freeze, then shrink; lint with a baseline; type errors as a count that may only fall; gates that fail when the checker did not finish; locking the baselines; checks at commit; repo copies (worktrees); formatters; what a red check can and can't stop; CI minutes; failures to test; after the freeze.
 
@@ -22,14 +22,14 @@ Three places run checks, and they need different rules:
 | At commit (git hook) | The staged files, meaning the ones about to be committed | Same as above. No type check or tests. |
 | CI on every pull request | The whole repo | The check that decides. Also fails when the baseline is out of date, so it can only shrink. |
 
-If the repo already runs a slower check at commit (a type check, tests), leave it: removing a check needs the owner's say (Hard limits).
+Preserve existing checks and follow `permissions.md`.
 
 ## Lint with a baseline
 
 ESLint has bulk suppressions (9.24 and later; the flag for partial runs below needs 9.28):
 
 - `eslint . --suppress-all` writes `eslint-suppressions.json`: a count per file and rule.
-- Only problems from rules set to "error" are recorded. A rule set to "warn" is never frozen, and fails only where someone runs ESLint with `--max-warnings`. Move the warn rules the owner wants enforced to "error" before recording. Don't turn a rule off or remove an existing check yourself (Hard limits); if the owner wants that, it is their change.
+- Only problems from rules set to "error" are recorded. A rule set to "warn" is never frozen, and fails only where someone runs ESLint with `--max-warnings`. Move the warn rules the owner wants enforced to "error" before recording. Don't turn a rule off or remove an existing check yourself; if the owner wants that, it is their change.
 - When a file's count for one rule rises above its baseline, ESLint shows every problem of that rule in that file, old ones included. Fixing the one you added is enough. Tell people, or they think the check is broken.
 - A suppression no longer needed makes ESLint exit 2, the same code as a crash; the message says which. In CI keep that, so the baseline shrinks (`eslint . --prune-suppressions`, then commit the file). After an edit and at commit, pass `--pass-on-unpruned-suppressions`: fixing an old problem in the file being checked leaves its suppression unused, and that must not block the person who fixed it.
 - A deleted file's suppressions never fail anything; only `--prune-suppressions` removes them.
@@ -91,7 +91,7 @@ Measure before choosing. For two or three settings close to the current style, c
 
 - Few files change and few of them are in open branches: format everything once, in its own commit. Add the commit to `.git-blame-ignore-revs`, and tell people to run `git config blame.ignoreRevsFile .git-blame-ignore-revs` (GitHub reads the file by itself).
 - Many files, or many in open branches: don't format now. Format later, when few branches are open. On the run this came from, the best setting would have changed about 90% of files with dozens of branches open, so the formatter waited.
-- "No formatter yet" is a valid result. Propose a line saying so for the instruction file (through the Step 4 cut list), so agents don't add one.
+- "No formatter yet" is a valid result. Propose a line saying so for the instruction file (through the approved edits in `instructions-check.md`), so agents don't add one.
 
 ## What a red check can and can't stop
 
