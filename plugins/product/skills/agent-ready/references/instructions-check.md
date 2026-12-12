@@ -20,13 +20,17 @@ Four ideas sit under every check here:
 
 ## Measure
 
-Files that load every session: `CLAUDE.md` and `.claude/CLAUDE.md`, `CLAUDE.local.md`, `AGENTS.md` (only if CLAUDE.md imports it with `@AGENTS.md`, or no CLAUDE.md exists), rule files with no `paths:`, the user's own `~/.claude/CLAUDE.md`, and auto-memory `MEMORY.md`.
+Report two separate lists for the working directory. Distinguish **present, expected to load, observed loading and actually enforced**. Deduplicate repeated text for review while recording each route. Check startup and later path-specific loads separately.
+
+- Claude Code. Check the installed version, managed and user settings, project and local files, ancestors, exclusions, imports and scoped rules. For versions supporting `claude-md-or-agents-md`, the default fallback depends on the absence of Claude files along the search path. A local or ancestor Claude file can matter. Check explicit imports even when both exist. See [Claude memory](https://code.claude.com/docs/en/memory).
+- Codex. Check global instructions and each directory from project root to working directory. Check the first applicable nonempty `AGENTS.override.md`, `AGENTS.md` or configured fallback there, in that order. Account for the cumulative project byte budget. Claude-only rules are not a shared delivery mechanism. See [Codex instructions](https://developers.openai.com/codex/guides/agents-md/).
+- Use `node scripts/inventory.mjs <repo> --cwd src --fallback TEAM.md --max-bytes 32768 --claude-mode claude-md-or-agents-md` with actual settings. Omit unset options. Repeat `--fallback` in order. Confirm unknowns independently. Compare tracked, ignored and local-only files. Count decoded description characters consistently. These sizes are not billed tokens.
 
 `scripts/inventory.mjs` gives sizes and dead references. Rough targets, to re-check against the current docs:
 
-- The root file under about 200 lines. Claude Code warns at startup when one file passes 40,000 characters.
+- Use 200 lines as a review cue only. Correctness, reach and measured cost matter more.
 - A path-scoped rule file can be longer, since it loads only for its area, but one topic per file.
-- In a session in the repo, the owner can run `/context all` to see the real startup cost, and `/doctor` for a quick health check. You can't run these from a script; ask for the output and record it.
+- If authorized, compare a fresh isolated session with known safe markers for each agent. Include a negative control outside the target scope. Record unobserved loading as unverified.
 
 Signs of a file that has grown past use: a directory tour, lists of components or endpoints the agent could read itself, incident write-ups longer than the rule they taught, the same rule in three places, many IMPORTANT and NEVER lines (repeated emphasis usually means the rule wants a lock), and file paths that no longer exist.
 
@@ -34,15 +38,15 @@ Signs of a file that has grown past use: a directory tour, lists of components o
 
 Trimming without checking is how a wrong line survives and a right one goes. Every line gets a verdict from the code first.
 
-1. Split the file by topic (its own headings usually do). For a long file, hand each topic to its own read-only reviewer: a subagent with `Read, Grep, Glob` only, or a second model. Five topics per reviewer is plenty.
-2. Each reviewer checks every line of its topic against the code and returns one row per line or bullet:
+1. Review by topic. Trace contradictions across files, including rules hidden by an override.
+2. For each instruction record a verdict, evidence and the proposed edit. Keep uncertain lines pending.
 
 | Line (short quote) | Verdict | Evidence | Change |
 |---|---|---|---|
 | "Tests use the prod database by default" | CORRECT | `tests/helpers/db.ts:12` falls back to the dev project | "Helpers default to dev; a personal env file can point them at prod" |
 | "Directory tour of `components/`" | CUT | discoverable by listing the folder | delete |
 | "Never write `undefined` to the database" | KEEP | the SDK throws on it; incident in `docs/...` | none |
-| "`AddWidget.vue` may be dead, unverified" | CORRECT | no file imports or mounts it | "dead, delete it" |
+| "Delete this component" | VERIFY | No static imports found. Dynamic routes unchecked. | hold |
 
 Verdicts: **KEEP** (true and needed), **CORRECT** (needed but wrong: give the fix), **SHORTEN** (true, too long: give the shorter text), **CUT** (discoverable, duplicated, or about code that no longer exists: give the reason), **MOVE** (true but belongs elsewhere: say where).
 
@@ -58,7 +62,7 @@ Combine the reviewers' rows into one list, grouped by file and topic. In Check m
 
 ## Split into path-scoped rules
 
-Rule files in `.claude/rules/` load only when the agent touches a file matching their `paths:` patterns.
+Claude rules with valid `paths:` target matching files. Rules without that restriction may load everywhere. Check both in the actual app before recommending a move.
 
 ```markdown
 ---
@@ -78,7 +82,7 @@ paths:
 - **Order of work:** first a move with every line kept word for word, committed on its own, proved with `check-split.mjs`. Then the approved cut list as a separate commit. Reviewers can then see what moved apart from what changed.
 - **If CI runs an automatic reviewer** that reads the root instruction file, tell it the rule files exist too.
 
-`node scripts/check-split.mjs <repo> <ref-before>` compares the root file at `<ref-before>` with the root file plus every rule file now. It lists any non-empty line that exists in neither, and any `paths:` pattern that matches no tracked file. It is meant for the word-for-word move; after the cut list is applied, lines are meant to be missing.
+Use `references/delivery.md` for the approved move plan and complete patch verification. Preserve global prohibitions and future-file guidance. Reject the move if either intended agent loses the instruction. Never treat a matching line elsewhere as proof of delivery.
 
 ## Other things that load every session
 
@@ -96,9 +100,9 @@ paths:
 
 ## Scorecard
 
-Score each area 0 to 3 with evidence (a file and line, a command and its output, or a doc link): 0 missing, 1 present but noisy, stale or contradictory, 2 sound, 3 sound and backed by a lock or a measurement. Use it alongside the ladder in Step 2: the L2 rung's "short, accurate instruction file" needs this area at 2 or better.
+For each relevant area report verified, failed, unverified or inapplicable with evidence and a next action. Never combine them into one safety score.
 
-| Area | Level 2 looks like |
+| Area | Evidence to seek |
 |---|---|
 | Always-loaded instructions | Under the size targets; only facts the agent can't see; exact commands present; no dead references; no contradictions between files; few emphasis lines |
 | Scoped instructions | One area's detail in path-scoped rules or docs the root file points to; each topic written once; patterns match real files |

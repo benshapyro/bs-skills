@@ -2,7 +2,7 @@
 
 Worked hooks from the runs of this skill, made generic. They are examples to adapt to the repo's own language, paths and checks, not files to paste. Check the hook input format against the current Claude Code docs first.
 
-Contents: wiring in settings; the shell tripwire; the push-to-default-branch check; check after each edit and the done-gate; cases to pin as tests; known limits.
+Contents: wiring in settings; the shell tripwire; the push-to-default-branch check; check after each edit and the reminder; cases to pin as tests; known limits.
 
 The first two were smoke-tested in this generic form in a scratch repo in November 2026, with the cases listed at the end.
 
@@ -11,7 +11,7 @@ The first two were smoke-tested in this generic form in a scratch repo in Novemb
 ```json
 {
   "permissions": {
-    "defaultMode": "acceptEdits",
+    "ask": ["Bash(git push *)"],
     "deny": ["Read(./.env)", "Read(./.env.*)"]
   },
   "hooks": {
@@ -28,7 +28,7 @@ The first two were smoke-tested in this generic form in a scratch repo in Novemb
 }
 ```
 
-Add the repo's merge command to `ask`, and its read-only and check commands and `git push` to `allow` once the tripwire below blocks pushes to the default branch and force pushes; add deploy commands to the tripwire's blocks. Exit 0 from the hook only means no objection: test the effective decision (allow, prompt or block) in a session.
+Apply `permissions.md` first. Map real commands, destinations and automatic effects. Never allow all pushes, tags, comments or workflow runs. A hook that returns 0 only expresses no objection. Test the effective decision separately.
 
 ## Shell tripwire: `scripts/guard-bash.mjs`
 
@@ -73,11 +73,11 @@ export function check(command, { protectedFiles = [] } = {}) {
   // Push to the default branch: use findPushToMain from the next section. A text match here
   // both misses real pushes and blocks harmless text such as `echo git push origin main`.
   const toMain = findPushToMain(c, currentBranch);
-  if (toMain) return `Blocked: this push ${toMain}. Push a branch and open a pull request.`;
+  if (toMain) return `Blocked: this push ${toMain}. Check the project policy.`;
   for (const seg of c.split(/&&|\|\||;|\n/)) {
     if (!/\bgit\b[^|]*\bpush\b/.test(seg)) continue;
     if (/(^|\s)(--force|-f)(\s|$)/.test(seg) && !/--force-with-lease/.test(seg)) {
-      return 'Blocked: git push --force. Use --force-with-lease on your own branch.';
+      return 'Blocked: force push. Review branch policy.';
     }
   }
   if (/\bgit\b[^|;&]*\bcommit\b[^|;&]*(--no-verify|\s-[A-Za-mo-z]*n[A-Za-z]*(\s|$))/.test(c)) {
@@ -97,10 +97,11 @@ function main() {
   try {
     input = JSON.parse(fs.readFileSync(0, 'utf8'));
   } catch {
-    process.exit(0);
+    console.error('Malformed hook input');
+    process.exit(2);
   }
   const command = input?.tool_input?.command;
-  if (!command) process.exit(0);
+  if (typeof command !== 'string' || !command) { console.error('Missing command'); process.exit(2); }
   const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
   // One list: the same file the Edit/Write lock reads.
   const reason = check(command, { protectedFiles: readList(root, 'scripts/protected-files.txt') });
@@ -230,6 +231,8 @@ export function findPushToMain(command, currentBranch) {
 
 Cases it was pinned with (35 tests, through the real hook process as well as the function):
 
+The examples below test only the main-branch matcher. “Allow” means this one matcher did not object. A separate permission check still applies to every operation.
+
 | Command | Expected |
 |---|---|
 | `git push origin main`, `git push origin +main`, `git push origin HEAD:main`, `git push origin refs/heads/main` | block |
@@ -246,32 +249,32 @@ Cases it was pinned with (35 tests, through the real hook process as well as the
 
 What it will not catch: git config that routes a plain push to main (`remote.origin.push=HEAD:refs/heads/main`), aliases, or a script file that pushes. Say so in the file header; only branch protection on the server closes those.
 
-## Check after each edit, and done-gate: `scripts/hook-check.sh`
+## Immediate feedback only
 
-One script serves both events. Set `CHECK` to the repo's own fast check and `SCOPE_RE` to the folders it applies to.
+The Stop event can give one follow-up reminder. It cannot certify completion. Replace the old Stop example with separate whole-task verification from `delivery.md`. For an edit, use this pattern in a tested hook.
 
 ```bash
 #!/usr/bin/env bash
 # PostToolUse (Edit|Write): runs the project's fast check on the one file just edited.
-# Stop: runs it on every changed or new file, so the agent cannot finish with a failure in place.
+# Quick feedback only. Final checks must include commits since the task began.
 # Exit 2 with the findings on stderr. Exit 0 means nothing to report.
 set -u
 INPUT=$(cat)
 ROOT="${CLAUDE_PROJECT_DIR:-$PWD}"
-cd "$ROOT" || exit 0
+cd "$ROOT" || { echo "Missing project root" >&2; exit 2; }
 CHECK="scripts/fast-check.sh"          # the project's own check: takes file paths, exits non-zero on a failure
 SCOPE_RE='^(src|content|pages)/'       # the folders the check applies to
-[ -x "$CHECK" ] || exit 0
+[ -x "$CHECK" ] || { echo "Missing check" >&2; exit 2; }
 
 field() { printf '%s' "$INPUT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);const v=process.argv[1].split(".").reduce((o,k)=>o&&o[k],j);process.stdout.write(v==null?"":String(v))}catch{}})' "$1"; }
 
 if [ "$(field hook_event_name)" = "Stop" ]; then
   # Already continued once because of this hook: let the agent stop and report instead of looping.
   [ "$(field stop_hook_active)" = "true" ] && exit 0
-  FILES=$( { git diff --name-only HEAD 2>/dev/null; git ls-files --others --exclude-standard 2>/dev/null; } | sort -u | grep -E "$SCOPE_RE")
+  exit 0  # Advisory only. Full verification uses the saved starting commit.
 else
   FILE=$(field tool_input.file_path)
-  [ -z "$FILE" ] && exit 0
+  [ -z "$FILE" ] && { echo "Missing file path" >&2; exit 2; }
   REAL_ROOT=$(pwd -P)
   FILES=$(printf '%s\n' "${FILE#"$REAL_ROOT"/}" | grep -E "$SCOPE_RE")
 fi
@@ -289,7 +292,9 @@ exit 0
 
 Write these in the repo's own test runner, driving the real hook process with JSON on stdin.
 
-Tripwire, must block (exit 2):
+Tripwire, must block (exit 2)
+
+- Input that is not JSON or lacks the expected command
 
 - `gh pr merge 3`
 - `git push origin main` and `git push origin HEAD:main`
@@ -299,17 +304,17 @@ Tripwire, must block (exit 2):
 
 Tripwire, must pass (exit 0). These matter as much as the blocked ones:
 
-- `git push -u origin feat` and `git push --force-with-lease origin feat`
+- Work-branch pushes only when explicitly permitted and safe from automatic releases. Test force-with-lease separately against policy.
 - `git commit -am fix` and `git commit -m "note on main branch"`
 - `cat <protected file> 2>/dev/null` and `sed -n 1,20p <protected file>`
 - `git log main -3` and `git fetch origin main && git diff main...HEAD`
 - A build with output thrown away, followed by a read of a protected file
-- Input that is not JSON
-- `gh api -X POST repos/o/r/issues/5/comments -f body=x` and `gh workflow run lint.yml --ref feat` (a check-only workflow, while CI config is protected), where the repo adds those prompts. The tripwire above has no prompt cases; add an "ask" output (`permissionDecision: "ask"`) for the cases below.
+- Harmless command with quoted punctuation
+- Test comments and workflow runs separately. They require their own authority. Never infer that a permitted branch push covers either action.
 
 Tripwire, must ask (exit 0 with a permission decision of ask), where the repo uses asks for these:
 
-- `gh api -X PUT repos/o/r/contents/README.md --input x.json`, `gh api -X PATCH repos/o/r -f visibility=public`, `gh api graphql --input q.json`, `gh api -X POST repos/o/r/pulls/5/reviews -f event=APPROVE`, a comment on another repo's endpoint: writes that are not on the safe list
+- External writes, settings, approvals, cross-project operations and workflows, unless a stricter policy blocks them
 - `gh workflow run deploy.yml` and `gh workflow run lint.yml -R other/repo`
 - `git push --delete origin old` and `git push origin :old`
 - `rm -rf .github`: a folder that holds a protected file
@@ -318,11 +323,11 @@ Check hook:
 
 - PostToolUse on a failing file in scope: exit 2, findings on stderr
 - PostToolUse on a clean file, and on a file out of scope: exit 0
-- Stop with a failing new file: exit 2. After the fix: exit 0
+- Stop is advisory. Check a failing new file and a failing committed file separately.
 - Stop with `stop_hook_active` true and a failing file: exit 0
 
 ## Known limits
 
 - The tripwire reads text. A script file, `bash -c "..."`, or a variable holding the path gets past it.
 - The write test is broad on purpose. A command that both writes somewhere harmless and mentions a protected path is blocked. That is the safe side to err on, and why the message tells the agent to use the Edit tool.
-- The done-gate only sees files git reports as changed or new. A check that depends on the whole project (a type check, a build) needs its own gate and a time budget.
+- Stop can miss committed work. Verify against the saved starting point separately.

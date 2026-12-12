@@ -2,6 +2,14 @@
 
 A record of every change to this skill, most recent first.
 
+## v6.0 — 2026-12-11 22:16 PST
+
+At the owner's request, establish permission boundaries before suggesting fewer interruptions. Review is read-only. Put behavioral tests in a separate environment with synthetic inputs. This prevents a check from exercising a real deployment or recommending unapproved external writes.
+
+- List all workflows, follow local calls, expose unresolved triggers, measure descriptions consistently, query Git ignore rules and separate estimated Claude and Codex startup files.
+- Check approved moves against the delivered files and scope. Track the whole task across commits. Replay each patch and reverse it in a temporary Git index.
+- Add negative tests, revisit the overnight prompt scenario and include the licensed offline YAML parser. Run `node --test scripts/test/*.test.mjs`. A passing structural check cannot certify live enforcement.
+
 ## v5.0 — 2026-12-10 14:00 PST
 
 The cost of approval prompts, from a fifth run, on Ben Shapiro's go after agents on that repo kept stopping for approval prompts.

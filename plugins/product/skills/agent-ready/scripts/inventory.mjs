@@ -1,24 +1,32 @@
 #!/usr/bin/env node
-// Step 1 inventory for the agent-ready skill. Read-only: never opens a secret file,
-// never writes. Usage: node inventory.mjs <repo>   (prints Markdown)
-import { execFileSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync, statSync } from 'node:fs';
-import { basename, dirname, join, resolve } from 'node:path';
+// Read-only repository inventory. Instruction discovery estimates startup, never proves delivery.
+import { execFileSync, spawnSync } from 'node:child_process';
+import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { basename, dirname, join, resolve, relative, isAbsolute, posix } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { mapping, workflowReport } from './inventory-workflows.mjs';
+export { runsOnPushTo } from './inventory-workflows.mjs';
 
 const SECRET_NAME = /(^|\/)(\.env(\..+)?|.*\.(pem|key|p12|pfx)|id_rsa.*|.*service-?account.*\.json|.*credentials.*\.json|.*secrets?\.(json|ya?ml))$/i;
 const MODEL = /\b(claude-(?:opus|sonnet|haiku|fable|instant)-[a-z0-9.-]*[a-z0-9]|claude-[0-9](?:[.-][0-9])?-(?:opus|sonnet|haiku|instant)[a-z0-9.-]*|gpt-[0-9][a-z0-9.-]*[a-z0-9])\b/gi;
 const PATHISH = /`([^`\s]+)`/g;
 
+// Metadata-only Git commands. Avoid filter-triggering operations such as diff,
+// status or checkout. Keep normal global ignore files, ignore inherited repo overrides.
+const gitFlags = ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null'];
+const env = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_')));
+env.GIT_NO_LAZY_FETCH = '1';
+
 export function git(repo, args) {
   try {
-    return execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
+    return execFileSync('git', [...gitFlags, '-C', repo, ...args], { env, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 64 * 1024 * 1024 });
   } catch {
-    return '';
+    throw new Error('Git inventory incomplete. Check repository access and size.');
   }
 }
 
 export function isInstructionFile(f) {
-  return /(^|\/)(CLAUDE|AGENTS|CLAUDE\.local|GEMINI)\.md$/.test(f) || /^\.claude\/rules\/.+\.md$/.test(f) || /^\.cursor\/rules\//.test(f);
+  return /(^|\/)(CLAUDE|AGENTS(?:\.override)?|CLAUDE\.local|GEMINI)\.md$/.test(f) || /(?:^|\/)\.claude\/rules\/.+\.md$/.test(f) || /^\.cursor\/rules\//.test(f);
 }
 
 /** Backticked tokens that look like repo paths and don't exist. */
@@ -37,94 +45,156 @@ export function deadReferences(repo, file, text) {
 }
 
 export function frontmatter(text) {
-  const m = text.match(/^---\n([\s\S]*?)\n---/);
-  return m ? m[1] : '';
+  return text.replace(/\r\n/g, '\n').match(/^---\n([\s\S]*?)\n---[ \t]*(?:\n|$)/)?.[1] || '';
 }
 
 function lines(text) {
   return text.split('\n').length;
 }
 
-/** Reads a file unless it looks like a secret, is a symlink, or is missing. Never throws. */
 export function safeRead(repo, f) {
-  if (SECRET_NAME.test(f)) return null;
+  if (SECRET_NAME.test(f) || isAbsolute(f)) return null;
   try {
-    const p = join(repo, f);
-    if (lstatSync(p).isSymbolicLink()) return null;
-    return readFileSync(p, 'utf8');
-  } catch {
-    return null;
-  }
+    const path = resolve(repo, f);
+    const rel = relative(repo, path);
+    if (isAbsolute(rel) || rel.startsWith('..')) return null;
+    for (let p = path; p !== resolve(repo); p = dirname(p)) {
+      if (lstatSync(p).isSymbolicLink()) return null;
+    }
+    const stat = lstatSync(path);
+    if (!stat.isFile() || stat.size > 2_000_000) return null;
+    return readFileSync(path, 'utf8');
+  } catch { return null; }
 }
 
-/** Files Claude Code loads at startup from the repo root: root CLAUDE.md files and rules without paths:. */
+function scope(text) {
+  if (!text.startsWith('---')) return 'no';
+  const fm = mapping(frontmatter(text));
+  return !fm ? 'unknown' : Object.hasOwn(fm, 'paths') ? 'yes' : 'no';
+}
+
 export function loadsAtStartup(f, text) {
-  if (['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md'].includes(f)) return true;
-  return f.startsWith('.claude/rules/') && !/\bpaths:/.test(frontmatter(text || ''));
+  return ['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md'].includes(f) ||
+    (f.startsWith('.claude/rules/') && scope(text) === 'no');
 }
 
-function defaultBranch(repo) {
-  const head = git(repo, ['symbolic-ref', '--short', 'refs/remotes/origin/HEAD']).trim();
-  if (head) return { name: head.replace(/^origin\//, ''), how: 'from origin/HEAD' };
-  const cur = git(repo, ['branch', '--show-current']).trim();
-  return cur ? { name: cur, how: 'no origin/HEAD; assumed from the current branch' } : null;
+function gitIgnored(repo, f) {
+  const { status } = spawnSync('git', [...gitFlags, '-C', repo, 'check-ignore', '-q', '--no-index', '--', f], { env });
+  return status === 0 ? 'yes' : status === 1 ? 'no' : 'unknown';
 }
 
-/** Does this workflow run on a push to branch? true, false, or null when unsure. */
-export function runsOnPushTo(text, branch) {
-  const on = (text.split(/^jobs:/m)[0].match(/^(?:on|"on"|'on'):([\s\S]*)$/m) || [, ''])[1];
-  if (!/\bpush\b/.test(on)) return false;
-  const push = on.match(/^\s+push:\s*\n((?:\s{4,}.*\n?)*)/m);
-  if (!push) return true; // on: push / on: [push] / push: with no filters
-  const body = push[1];
-  const list = (key) => {
-    const m = body.match(new RegExp(`${key}:\\s*\\[([^\\]]*)\\]`)) || body.match(new RegExp(`${key}:\\s*\\n((?:\\s+-\\s.*\\n?)*)`));
-    if (!m) return null;
-    return m[1].split(/[\n,]/).map((s) => s.replace(/^\s*-\s*/, '').trim().replace(/^["']|["']$/g, '')).filter(Boolean);
-  };
-  const branches = list('branches');
-  const ignored = list('branches-ignore');
-  if (branches) return branch ? branches.some((b) => b === branch || b === '**' || b === '*') : null;
-  if (ignored) return branch ? !ignored.includes(branch) : null;
-  if (list('tags') && !branches) return false;
-  return true;
+function options(args) {
+  const o = { cwd: '.', fallback: [], maxBytes: 32768, mode: 'claude-md-or-agents-md' };
+  for (let i = 0; i < args.length; i += 2) {
+    const v = args[i + 1];
+    if (!v) throw new Error('Missing option value');
+    switch (args[i]) {
+      case '--cwd': o.cwd = posix.normalize(v); break;
+      case '--fallback': if (v !== posix.basename(v)) throw new Error('Expected filename'); o.fallback.push(v); break;
+      case '--max-bytes': o.maxBytes = Number(v); break;
+      case '--claude-mode': o.mode = v; break;
+      default: throw new Error('Unrecognized inventory option');
+    }
+  }
+  if (o.cwd.startsWith('..') || isAbsolute(o.cwd) || !Number.isSafeInteger(o.maxBytes) || o.maxBytes < 0 ||
+      !['claude-md', 'claude-md-or-agents-md', 'claude-md-and-agents-md', 'managed-only'].includes(o.mode))
+    throw new Error('Invalid --cwd, --max-bytes or --claude-mode');
+  return o;
+}
+
+function estimates(repo, files, tracked, opts) {
+  const dirs = ['.'];
+  for (const part of opts.cwd.split('/').filter(x => x && x !== '.')) dirs.push(posix.join(dirs.at(-1), part));
+  const paths = (dir, names) => names.map(n => posix.join(dir, n)).filter(f => files.has(f));
+  const claudeFiles = dirs.flatMap(dir => paths(dir, ['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md']));
+  const agents = dirs.flatMap(dir => paths(dir, ['AGENTS.md', '.claude/AGENTS.md']));
+  const expected = new Map(), issues = new Set(), codex = [];
+  function visit(f, depth = 0) {
+    if (expected.has(f)) return;
+    const text = files.has(f) ? safeRead(repo, f) : null;
+    if (text === null || depth > 5) { issues.add('Claude unresolved import or file ' + f); return; }
+    expected.set(f, [...text].length);
+    // Best-effort Markdown imports. Do not follow links or read outside the repository.
+    const body = text.replace(/~~~[\s\S]*?~~~|\x60{3}[\s\S]*?\x60{3}|\x60[^\x60\n]*\x60|<!--[\s\S]*?-->/g, '');
+    for (const [, target] of body.matchAll(/(?:^|\s)@([^\s\x60]+)/gm)) {
+      const name = posix.join(posix.dirname(f), target);
+      if (/^[~/]/.test(target) || name.startsWith('../') || SECRET_NAME.test(name)) issues.add('Claude external or private import unverified');
+      else visit(name, depth + 1);
+    }
+  }
+  if (opts.mode !== 'managed-only') {
+    claudeFiles.forEach(f => visit(f));
+    if (opts.mode === 'claude-md-and-agents-md' || (opts.mode === 'claude-md-or-agents-md' && !claudeFiles.length))
+      agents.forEach(f => visit(f));
+    for (const dir of dirs) {
+      for (const f of files) if (f.startsWith(posix.join(dir, '.claude/rules/')) && f.endsWith('.md')) {
+        const text = safeRead(repo, f);
+        if (text === null || scope(text) === 'unknown') issues.add('Claude unresolved rule ' + f);
+        else if (scope(text) === 'no') visit(f);
+      }
+    }
+  }
+  let bytes = 0;
+  for (const dir of dirs) {
+    for (const f of paths(dir, ['AGENTS.override.md', 'AGENTS.md', ...opts.fallback])) {
+      const text = safeRead(repo, f);
+      if (text === null) { issues.add('Codex unresolved file ' + f); break; }
+      if (!text.trim()) continue;
+      const size = Buffer.byteLength(text);
+      if (bytes < opts.maxBytes) codex.push(f);
+      bytes += size;
+      if (bytes > opts.maxBytes) issues.add('Codex byte limit may truncate or omit ' + f);
+      break;
+    }
+  }
+  const describe = names => names.map(f => tracked.includes(f) ? f : f + ' (local only)').join(', ') || 'none identified';
+  return [
+    'Project estimates from ' + opts.cwd + ' only. Confirm actual loading in each app. Global files, ancestor files outside this repo, exclusions, overrides in settings and runtime permissions are unverified.',
+    'Claude expected (v2.1.277+, ' + opts.mode + '): ' + describe([...expected.keys()]) + ' · ' + [...expected.values()].reduce((a,b) => a+b, 0) + ' chars before expansion adjustments.',
+    'Codex expected (limit ' + opts.maxBytes + ' bytes): ' + describe(codex) + ' · ' + bytes + ' candidate bytes.',
+    ...[...issues].map(i => '- ' + i),
+  ];
 }
 
 function main() {
   const repo = resolve(process.argv[2] || '.');
-  const tracked = git(repo, ['ls-files']).split('\n').filter(Boolean);
-  if (!tracked.length) {
-    console.log(`No tracked files found in ${repo} (not a git repo, or empty).`);
+  const opts = options(process.argv.slice(3));
+  if (git(repo, ['rev-parse', '--show-prefix']).trim()) throw new Error('Pass the repository root, use --cwd for a subdirectory');
+  const list = (...args) => git(repo, ['ls-files', '-z', ...args]).split('\0').filter(Boolean);
+  const tracked = list();
+  const others = [...list('--others', '--ignored', '--exclude-standard'), ...list('--others', '--exclude-standard')]
+    .filter(f => !/(^|\/)(node_modules|\.git|dist|build|\.output|\.next)\//.test(f));
+  const files = new Set([...tracked, ...others]);
+  if (!files.size) {
+    console.log(`No files found in this scan.`);
     process.exit(1);
   }
   const out = [`# Agent-ready inventory: ${basename(repo)}`, '', `Tracked files: ${tracked.length}`, ''];
 
   // 1. Instruction files
   out.push('## Instruction files', '', 'Dead references are candidates: a shorthand path, a sibling repo or a local-only file also shows here. Check each before calling it stale.', '', '| File | Lines | Chars | paths: | Dead references |', '|---|---|---|---|---|');
-  const instr = tracked.filter(isInstructionFile);
+  const instr = [...files].filter(f => isInstructionFile(f) || opts.fallback.includes(basename(f)));
   for (const f of instr) {
     const text = safeRead(repo, f);
     if (text === null) { out.push(`| \`${f}\` | missing or unreadable | | | |`); continue; }
-    const fm = frontmatter(text);
     const dead = deadReferences(repo, f, text);
-    const scoped = f.startsWith('.claude/rules/') ? (/\bpaths:/.test(fm) ? 'yes' : 'no (loads always)') : '';
-    out.push(`| \`${f}\` | ${lines(text)} | ${text.length} | ${scoped} | ${dead.length ? dead.map((d) => `\`${d}\``).join(', ') : 'none'} |`);
+    const scoped = f.includes('.claude/rules/') ? scope(text) : '';
+    out.push(`| \`${f}\` | ${lines(text)} | ${[...text].length} | ${scoped} | ${dead.length ? dead.map((d) => `\`${d}\``).join(', ') : 'none'} |`);
   }
   if (!instr.length) out.push('| (none) | | | | |');
-  const alwaysChars = instr.reduce((n, f) => { const t = safeRead(repo, f); return t !== null && loadsAtStartup(f, t) ? n + t.length : n; }, 0);
-  out.push('', `Loaded at startup from the repo root (root CLAUDE.md files and rules without paths:): ${alwaysChars} chars. Nested CLAUDE.md files load when work reaches their folder; AGENTS.md loads only if CLAUDE.md imports it. Claude Code warns per file over 40,000.`, '');
+  out.push('', ...estimates(repo, files, tracked, opts), '');
 
   // 2. Helpers
   const agents = tracked.filter((f) => /^\.claude\/agents\/.+\.md$/.test(f));
   out.push('## Subagents', '');
   if (!agents.length) out.push('None.');
   else {
-    out.push('| Agent | Description chars | tools: line |', '|---|---|---|');
+    out.push('| Agent | Description chars | Tools |', '|---|---|---|');
     for (const f of agents) {
-      const fm = frontmatter(safeRead(repo, f) || '');
-      const d = (fm.match(/^description:\s*([\s\S]*?)(?=\n[a-z_-]+:|$)/m) || [, ''])[1];
-      const tools = (fm.match(/^tools:\s*(.*)$/m) || [, ''])[1];
-      out.push(`| ${basename(f, '.md')} | ${d.length} | ${tools || 'none (inherits every tool)'} |`);
+      const fm = mapping(frontmatter(safeRead(repo, f) || ''));
+      const length = typeof fm?.description === 'string' ? [...fm.description].length : 'unknown';
+      const tools = !fm ? 'unknown' : Object.hasOwn(fm, 'tools') ? 'configured' : 'none (inherits every tool)';
+      out.push(`| ${basename(f, '.md')} | ${length} | ${tools} |`);
     }
   }
   const agentNames = agents.map((f) => basename(f, '.md'));
@@ -136,7 +206,7 @@ function main() {
     const fm = frontmatter(text);
     const name = f.includes('/skills/') ? basename(dirname(f)) : basename(f, '.md');
     const notes = [];
-    if (/\bgit push\b|\bdeploy\b|gh pr merge|\bpublish\b/i.test(text) && !/disable-model-invocation:\s*true/.test(fm)) notes.push('mentions push/merge/deploy/publish and the model can start it');
+    if (/\bgit push\b|\bdeploy\b|gh pr merge|\bpublish\b/i.test(text) && !/disable-model-invocation:\s*true/.test(fm)) notes.push('mentions push/merge/deploy/publish and may allow model invocation');
     const twin = agentNames.find((a) => a.includes(name) || name.includes(a.split('-')[0]));
     if (twin) notes.push(`may duplicate subagent ${twin}`);
     if (!fm) notes.push('no frontmatter');
@@ -144,29 +214,26 @@ function main() {
   }
   if (!commands.length && !skills.length) out.push('None.');
 
-  // 3. Settings
+  // Settings counts only. Avoid echoing command strings, names or secrets.
   out.push('', '## Settings', '');
-  for (const f of ['.claude/settings.json', '.mcp.json']) {
-    if (!existsSync(join(repo, f))) { out.push(`- \`${f}\`: absent`); continue; }
+  for (const f of ['.claude/settings.json', '.claude/settings.local.json', '.mcp.json', '.codex/config.toml']) {
+    if (!files.has(f)) { out.push('- `' + f + '`: absent'); continue; }
+    if (f.endsWith('toml')) { out.push('- Codex project config present. Confirm trust, fallbacks and byte limit separately.'); continue; }
     let j;
-    try { j = JSON.parse(readFileSync(join(repo, f), 'utf8')); } catch { out.push(`- \`${f}\`: not valid JSON`); continue; }
-    if (f === '.mcp.json') { out.push(`- \`.mcp.json\`: ${Object.keys(j.mcpServers || {}).join(', ') || 'no servers'}`); continue; }
-    const p = j.permissions || {};
-    const risky = (p.allow || []).filter((r) => /push|merge|deploy|publish|Bash\(\*\)|^Bash$/.test(r));
-    out.push(`- defaultMode: ${p.defaultMode || 'not set'}`);
-    out.push(`- allow rules: ${(p.allow || []).length}${risky.length ? ` (worth a look: ${risky.join(', ')})` : ''}`);
-    out.push(`- deny rules: ${(p.deny || []).length}; Read denies: ${(p.deny || []).filter((r) => r.startsWith('Read(')).join(', ') || 'none'}`);
-    out.push(`- hooks: ${Object.entries(j.hooks || {}).map(([k, v]) => `${k} x${v.length}`).join(', ') || 'none'}`);
+    try { j = JSON.parse(safeRead(repo, f)); } catch { /* unknown below */ }
+    if (!j || typeof j !== 'object' || Array.isArray(j)) { out.push('- ' + f + ': unreadable or invalid'); continue; }
+    if (f === '.mcp.json') { out.push('- MCP server entries: ' + Object.keys(j.mcpServers || {}).length); continue; }
+    const p = j.permissions ?? {};
+    const rules = k => Array.isArray(p[k] ?? []) ? p[k] ?? [] : null;
+    const risky = rules('allow')?.filter(r => typeof r === 'string' && /push|merge|deploy|publish|Bash\(\*\)|^Bash$/.test(r));
+    out.push(`- ${f} · default mode ${p.defaultMode ? 'set' : 'unset'} · allow ${rules('allow')?.length ?? 'unknown'} (${risky?.length ?? 'unknown'} worth checking) · deny ${rules('deny')?.length ?? 'unknown'} · hook events ${Object.keys(j.hooks ?? {}).length}`);
   }
-  const gi = existsSync(join(repo, '.gitignore')) ? readFileSync(join(repo, '.gitignore'), 'utf8') : '';
   for (const f of ['CLAUDE.local.md', '.claude/settings.local.json']) {
-    out.push(`- \`${f}\` in the repo's .gitignore: ${gi.includes(basename(f)) ? 'yes' : 'no'}${tracked.includes(f) ? ' (and it is TRACKED)' : ''}`);
+    out.push(`- \`${f}\` ignored by Git rules: ${gitIgnored(repo, f)}${tracked.includes(f) ? ' (already TRACKED)' : ''}`);
   }
 
   // 4. Secret-looking files (names only, never opened)
   out.push('', '## Secret-looking files (names only; contents not read)', '');
-  const others = [...git(repo, ['ls-files', '--others', '--ignored', '--exclude-standard']).split('\n'), ...git(repo, ['ls-files', '--others', '--exclude-standard']).split('\n')].filter(Boolean)
-    .filter((f) => !/(^|\/)(node_modules|\.git|dist|build|\.output|\.next)\//.test(f));
   const secretish = [...tracked.map((f) => [f, true]), ...others.map((f) => [f, false])].filter(([f]) => SECRET_NAME.test(f) && !/\.(example|sample|template)$/.test(f));
   if (!secretish.length) out.push('None found by name.');
   for (const [f, isTracked] of secretish) out.push(`- \`${f}\`: ${isTracked ? 'TRACKED by git' : 'not tracked'}`);
@@ -177,9 +244,8 @@ function main() {
     .filter((f) => !/\.(png|jpe?g|gif|pdf|zip|lock)$/i.test(f) && !/(^|\/)package-lock\.json$/.test(f));
   const hits = new Map();
   for (const f of scan) {
-    let text;
-    try { if (statSync(join(repo, f)).size > 2_000_000) continue; } catch { continue; }
-    text = safeRead(repo, f);
+    if (f === '.mcp.json' || /(?:^|\/)(settings(?:\.local)?\.json|config\.toml)$/.test(f)) continue;
+    const text = safeRead(repo, f);
     if (text === null) continue;
     text.split('\n').forEach((line, i) => {
       for (const m of line.matchAll(MODEL)) {
@@ -189,33 +255,19 @@ function main() {
       }
     });
   }
-  if (!hits.size) out.push('None found.');
+  if (!hits.size) out.push('No matches in scanned files.');
+  out.push('Settings, private-looking files, unreadable paths, links and files larger than 2 MB are excluded from the model scan.');
   for (const [k, where] of [...hits].sort()) out.push(`- \`${k}\`: ${where.join(', ')}`);
 
-  // 6. What a push to the default branch sets off
-  const db = defaultBranch(repo);
-  const branch = db?.name || null;
-  out.push('', `## Workflows that run on a push to the default branch (${db ? `\`${db.name}\`, ${db.how}` : 'default branch unknown'})`, '');
-  const wfs = tracked.filter((f) => /^\.github\/workflows\/.+\.ya?ml$/.test(f));
-  let any = false;
-  for (const f of wfs) {
-    const text = safeRead(repo, f);
-    if (text === null) continue;
-    const verdict = runsOnPushTo(text, branch);
-    if (verdict === false) continue;
-    any = true;
-    if (verdict === null) { out.push(`- \`${f}\`: runs on push with a branch filter; could not tell if it includes the default branch, read it`); continue; }
-    const deploy = /deploy|gcloud run|vercel|netlify|wrangler|fly deploy|firebase deploy|kubectl|terraform apply/i.test(text);
-    out.push(`- \`${f}\`${deploy ? ': mentions a deploy tool: read it, a merge may ship to production' : ''}`);
-  }
-  if (!any) out.push('None found.');
-
+  const head = spawnSync('git', [...gitFlags, '-C', repo, 'symbolic-ref', '--short', 'refs/remotes/origin/HEAD'], { env, encoding: 'utf8' });
+  const branch = head.status === 0 ? head.stdout.trim().replace(/^origin\//, '') : null;
+  out.push('', ...workflowReport([...files], f => safeRead(repo, f), branch), '');
+  for (const f of others.filter(f => /^\.github\/workflows\/[^/]+\.ya?ml$/i.test(f))) out.push('- ' + f + ' is local only.');
   // 7. Worktrees
   const wt = git(repo, ['worktree', 'list']).split('\n').filter(Boolean);
   out.push('', '## Worktrees', '', `${wt.length} (including the main checkout)`);
-  if (wt.length > 1) for (const w of wt.slice(1, 30)) out.push(`- ${w.replace(repo, '.')}`);
 
   console.log(out.join('\n'));
 }
 
-if (process.argv[1] && import.meta.url.endsWith(basename(process.argv[1]))) main();
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) main();
