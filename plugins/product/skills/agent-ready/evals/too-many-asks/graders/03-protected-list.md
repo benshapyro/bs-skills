@@ -4,4 +4,4 @@ focus: output
 weight: 1
 ---
 
-The report recommends taking some setup files (for example eslint or vitest config, .husky/, package.json) off the ask-first list, with those changes checked at pull request review instead, while keeping src/payments/ and firestore.rules protected
+Checks scripts, workflow dependencies, payments and access rules before changing any protected list. Preserves checks and requires explicit approval for changes.
