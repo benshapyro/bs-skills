@@ -2,7 +2,7 @@
 name: ai-pr-review-setup
 description: Sets up, tunes and proves automatic Claude reviews on a GitHub repository's pull requests, for any project (tiny or huge, web, mobile, desktop, library, clean or messy code). Covers choosing between the managed Code Review product and the Claude GitHub Action, tuning what the installer leaves (triggers, model, caps, pinning, permissions, house rules), adding a short diff-only review for later pushes, and a planted-fault test that shows the reviewer actually catches things. Use whenever someone asks for automated or AI code review on PRs, has just run /install-github-app, asks whether their Claude review workflow is any good or how to tune it, wonders why a later push got no review, or wants a second reviewer before running unattended agents, even if they never say "skill" or "workflow".
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
 # AI PR review setup
@@ -64,6 +64,15 @@ Read the installed workflows line by line. The defaults are written to work ever
 9. **Forks and secrets.** Pull requests from forks get no secrets on `pull_request`, so a review run on one only fails. Add a job-level condition that skips them (head repo equals this repo). Don't fix this by switching to `pull_request_target` and checking out the PR's code as the workspace; that hands secrets to untrusted code. The docs describe a narrower pattern for reviewing fork PRs on request (base branch as the workspace, the PR's files in a subfolder that is only read, nothing built or run, a low-limit key); use it only if the owner needs fork reviews, follow the current docs exactly, and say plainly that prompt injection from the PR's text remains a risk. On a public repo with outside contributors, say plainly that fork PRs won't be auto-reviewed, and offer the safe alternative: a maintainer asks for a review with an `@claude` comment, limited to owners, members and collaborators, with read-only tools and no running of the contributor's code. Check the docs for options flagged as risky (for example letting any bot or non-writer trigger runs) and leave them off.
 
 Suggest a plain CI workflow too, if there is none: type check or lint, tests, and a secret scan, with no secrets of its own. It catches the mechanical faults so the reviewer can spend its attention on logic.
+
+**Give every reviewer the same severity scale, in the repo.** If the project has a second reviewer (Codex, a person, another bot), ratings drift unless every reviewer reads one written scale. Put it in a file in the repo (for example `docs/current/review-severity.md`), point the house rules at it, and copy the same words into any other reviewer's prompt. A scale that lives only in an agent's chat instructions can't be read by the reviewer. Write it like this:
+- **High** names real harm, not code smell: money charged wrong, someone seeing or changing another person's data, a user locked out or given access they shouldn't have, saved data lost, a main flow broken, the live server able to crash. Say plainly that deliberate misuse counts. A rule such as "must be reachable in normal use" lets a missing permission check pass as Medium. Exclude only races that need timing nobody hits, except in money code.
+- **Medium** is wrong behaviour a person would notice and could fix by hand (stuck status, wrong message, missed alert, error swallowed with no report), a fix that misses a second way in, or missing tests on money, sign-in or personal-data code.
+- **Low** is cleanup, naming, style and very unlikely timing.
+- Give two real examples per level, taken from the project's own past reviews. A scale without examples gets applied differently on every PR.
+- Every finding says whether this PR introduced it or it was already there.
+
+Write down what blocks, too, because each fix starts another review round. A rule that works when agents do the fixing: in round 1, fix every High and every Medium the PR introduced; from round 2 on, only Highs block; anything that was already there is filed, never fixed in the PR; at most 3 rounds, then split the PR. In money, sign-in and personal-data code, a Medium that could charge someone wrong or leak data counts as High.
 
 ## Step 4: Cover later pushes
 
