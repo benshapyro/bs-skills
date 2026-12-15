@@ -1,13 +1,13 @@
 ---
 name: filing
-description: Where a project's documents go and how they're named and kept, with templates. Use when creating, naming, moving, replacing or tidying any document in a project's docs/ folder (what's true now, a piece of work's PRD, spec or research, a decision record, a handover note), when starting a new project's docs, or when unsure where something belongs. Not for writing the content itself (PRDs, build specs and handover notes have their own skills) or for code comments and READMEs.
+description: Organize and name project documents. Use when creating, moving or updating project docs, or when work makes, revisits or reverses a lasting project decision, even without a request to log it. Find prior commitments, distinguish discussion from a choice and draft significant decisions for owner approval. PRDs, build specs and handovers have their own writing skills.
 metadata:
-  version: "4.1"
+  version: "5.0"
 ---
 
 # Filing
 
-How people and AI agents keep documents in every project, with any AI tool. Other skills point here instead of repeating it. If a skill and this page disagree, this page wins until one is fixed.
+Follow project instructions, permissions and existing documentation conventions. Use this layout where the project has no convention.
 
 Templates with made-up examples: `references/decision-record.md` and `references/current-doc.md`. The handover note's template is in the handover skill; PRDs and build specs use their own skills' formats.
 
@@ -42,15 +42,22 @@ State each thing once and link to it elsewhere.
 
 ## Decision records
 
-Write one when a choice is hard to undo or changes a promise people rely on: what data leaves their machine, a safety rule, a licence, a public name. A choice only one piece of work cares about goes in that work's PRD or build spec instead.
+Before proposing a lasting change, search the project's decision index and records, including proposals and amendments, project instructions, relevant specs and design system. Search by topic and related terms. Follow replacement links and check approvals. If you cannot check the history, say so and hold the affected draft. Never infer approval from code or a document's mere existence.
 
-- Four short parts: the problem, the decision, the options turned down and why, and what it makes easier or harder. If it binds code, say how that's checked (a test, a lint, a review rule).
-- Write for someone a year from now who wasn't there: full sentences, plain words, and the real event or number behind the choice. Keep it to about one screen. Longer usually means it holds research, results or a plan: put those in `docs/work/<topic>/` and link them.
-- It starts as `proposed`. It becomes `active` only when the person who owns the decision approves the text itself, not just the idea; write who and when on the record. An agent never marks its own record active, and nothing built on it merges until then.
-- Old text is never rewritten. A narrow change or addition is an amendment added at the end, headed with its date and topic, with its own status and approval. A reversal, or what would be a fourth amendment, is a new record that replaces the old one.
-- Once there are more than five, keep `docs/decisions/README.md`: one line each with its status, updated in the same change.
-- Point `AGENTS.md` at the records agents must follow, by link, rather than restating them.
-- A project that already keeps records elsewhere (such as numbered files in `docs/adr/`) keeps that folder and its numbering; don't rename to match.
+### Decide whether to write
+
+- **Discussion.** Questions, options, experiments and a recommendation alone leave no record. If a request conflicts with an active rule, point out the exact conflict. Pause the affected action. Clear intent to reverse the rule authorizes a proposal within scope. The current rule still applies until the owner activates its replacement. A draft never overrides an active rule.
+- **Routine choice.** Use the existing design system's button color without a record. Keep a choice local to one feature in its PRD or spec if useful.
+- **Lasting choice.** When a clear decision is hard to reverse, affects multiple features or changes a promise people rely on, draft it as part of authorized project work. Examples include changing which data leaves a device, guaranteeing an export format or adopting a new licensing policy. In a review or read-only task, mention a needed record without changing files. Never expand the allowed edit scope.
+- **Already recorded.** Reuse the existing record or pending proposal. Link to it instead of duplicating it in a PRD, spec or reply. If records conflict or the owner's intent is unclear, ask once about the unresolved choice and continue independent work.
+
+### Draft and approve
+
+1. Use `references/decision-record.md` and the project's existing location and numbering. For a narrow addition, append a dated amendment with its own proposed status and approval. For a reversal or a fourth amendment, draft a new record linking the prior one. Preserve the original text and leave the previous rule active.
+2. Keep it to about one screen. Explain what prompted the choice, what was chosen and why, alternatives considered and trade-offs. Link supporting evidence. Mark missing facts as unknown. Never invent options, dates or reasons.
+3. Name a practical check when possible. For example, read an old export in a test to catch broken compatibility. Say what needs human judgment otherwise. Suggest new checks without installing them or adding reminders.
+4. Start at `proposed`. Link the draft for owner review at a natural checkpoint. Only the decision owner can approve the exact text and activate it, recording who and when. Agreement on an idea alone is insufficient. Never activate your own draft or merge work depending on it before approval. Only after a replacement becomes active should the old record's status change to `replaced` with a link.
+5. With more than five records, keep a one-line status per record in the decision index. Link to binding records from project instructions where permitted. Leave unrelated files alone.
 
 ## Names
 
@@ -72,19 +79,19 @@ parent: docs/work/refunds/PRD.md
 - `status` is `draft`, `active`, `done` or `replaced`. A decision record can also be `proposed`, waiting for its owner's approval.
 - `parent` is the document this one came from, or `none`.
 
-When a document is finished or replaced, set its status, add a one-line link to whatever replaced it, and leave it where it is.
+For documents other than decision records, when a document is finished or replaced, set its status, add a one-line link to whatever replaced it, and leave it where it is.
 
 ## Keeping documents honest
 
 - Label important claims **verified** (say how), **stated** (who and when), **inferred** (why) or **unknown**.
 - A written status can be out of date. Check the code, tests or branch before relying on it.
-- When documents disagree, trust running code and tests for what the system does, and the PRD for what it should do. Then fix the document that's wrong.
+- When documents disagree, trust running code and tests for what the system does, and the PRD for what it should do. Flag conflicts with an approved decision before changing anything affected. Follow the approval process above.
 - Write diagrams as Mermaid text inside the document they explain.
 - A link must still work in a fresh copy of the repo. Don't point to temporary folders or session files.
 
 ## Client and private work
 
-- A client's material stays in that client's project.
+- Keep client details with the intended audience by default. Share only with authorization. Check unclear recipients before sharing.
 - Each project is asked once whether handovers are committed. Git records the answer: tracked means committed, ignored through `.git/info/exclude` means private, and neither means ask.
 - On a private project, a cloud session returns its handover in its final message.
 
