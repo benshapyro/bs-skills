@@ -2,6 +2,10 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v2.1 — 2026-12-24 14:34 PST
+
+Renamed from build-log, on Ben's pick (Dec 24). It records lessons, not builds, and the old name was easy to confuse with build-spec. New logs are titled "lessons log". Logs already called a build log are still found and keep their name, and "build log" still starts the skill.
+
 ## v2.0 — 2026-12-24 12:05 PST
 
 Raises the bar and builds in the bigger lesson. Directed by Ben Shapiro, after a logged entry turned out to be an obvious setup slip.

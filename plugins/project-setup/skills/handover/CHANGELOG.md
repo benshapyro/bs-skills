@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6 — 2026-12-24 14:34 PST
+
+The build-log skill was renamed lessons-log, on Ben's go (24 Dec 2026); the line that mentions the log follows.
+
 ## 1.5 — 2026-11-25
 
 A long thread that commits to the project also writes a note when a piece of work is merged and the thread moves on, and at the end of each day it runs past, not only when the person stops. The weekly review of 2026-11-23 found one thread that went seven days and 73 pull requests without a note, and the rule that notes come only at the person's stop was the cause. Still no note per step. Approved by Ben (25 Nov 2026).

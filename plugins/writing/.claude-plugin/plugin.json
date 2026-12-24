@@ -1,9 +1,18 @@
 {
   "name": "writing",
-  "description": "Writing and explaining: tighten any draft without losing meaning, find and learn the precise words for what you mean, interactive walkthroughs of dense material, an adaptive tutor, and a build log that turns lessons into posts.",
-  "version": "0.3.0",
+  "displayName": "Writing",
+  "description": "Say it clearly: tighten a draft without changing what it means, find the exact word for what you're describing, and keep a log of lessons worth sharing.",
+  "version": "0.4.0",
   "author": {
     "name": "Ben Shapiro"
   },
-  "license": "MIT"
+  "homepage": "https://github.com/benshapyro/bs-skills#writing",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "vocabulary",
+    "lessons-learned"
+  ]
 }

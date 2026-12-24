@@ -26,7 +26,7 @@ if [ -e "$hook" ] && ! grep -q privacy-check "$hook"; then
   exit 1
 fi
 {
-  printf '#!/bin/bash\n# Installed by learning-loop: blocks client names, listed names and home-folder paths.\n'
+  printf '#!/bin/bash\n# Installed by bs-skills: blocks client names, listed names and home-folder paths.\n'
   [ -n "$names" ] && printf 'export PRIVACY_NAMES_FILE="%s"\n' "$names"
   printf '"%s/privacy-check.sh"\n' "$here"
 } > "$hook"

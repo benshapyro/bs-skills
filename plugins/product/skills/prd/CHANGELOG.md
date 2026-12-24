@@ -2,6 +2,10 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v3.1 — 2026-12-24 14:34 PST
+
+filing was renamed project-filing and now lives in the project-setup plugin, on Ben's go (Dec 24). The two places that name it follow. Nothing else changed.
+
 ## v3.0 — 2026-11-23 23:20 PST
 
 Five changes from a trial that gave the same product question to this skill and four other toolsets. Directed by Ben Shapiro.

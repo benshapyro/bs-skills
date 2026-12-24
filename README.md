@@ -1,52 +1,147 @@
 # bs-skills
 
-Claude skills by Ben Shapiro, grouped into five plugins. They work in Claude (the app, Cowork and Claude Code) and in Codex. Plain Markdown, plus a few small scripts.
+Skills I built for working with AI agents: deciding what to build, keeping projects in order, writing clearly, learning things properly and finishing what I start.
 
-| Plugin | Skills | For |
+They work in Claude (the app, Cowork and Claude Code) and in Codex. Most are plain written instructions, and a few include small scripts. They're free to use and change.
+
+You don't need to be a developer. Ask for what you want in your own words and the right skill usually starts by itself.
+
+## Pick a starting point
+
+| You want to... | Skill | Try saying |
 |---|---|---|
-| `learning-loop` | `handover`, `filing`, plus two reminders | AI work sessions that pick up where the last one stopped, and project documents kept in order |
-| `product` | `prd`, `build-spec`, `done-check`, `codebase-audit`, `agent-ready`, `changelog`, `ai-pr-review-setup`, `design-disco` | Deciding what to build, speccing it for a coding agent, setting and checking what done means for other work, auditing a codebase, getting a repo agent-ready (locks, and instructions that are short and true), keeping change history, automatic pull request reviews, and agreeing a design system before building it |
-| `writing` | `say-less-but-more`, `high-signal-words`, `walk-me-through`, `learn-anything`, `build-log` | Tightening drafts, finding the precise word for what you mean, interactive explainers, learning a subject properly, and logging lessons worth writing about |
-| `music` | `suno-assistant` | Songwriting prompts for Suno |
-| `productivity` | `parking-lot`, `sweep`, `annual-review`, `elon` | Capturing ideas into one list and picking what to do next, a daily and weekly sweep of what is still open across your tools, a guided review of your year with goals, a plan and check-ins, and Elon's five-step algorithm for cutting a plan or process before building or automating it |
+| Find the word for something you can only describe | [`high-signal-words`](plugins/writing/skills/high-signal-words) | "What's it called when a page feels calm and has lots of space?" |
+| Decide if an idea is worth building | [`prd`](plugins/product/skills/prd) | "I have an app idea. Is it worth the effort?" |
+| Let an AI agent loose on your code safely | [`agent-ready`](plugins/project-setup/skills/agent-ready) | "Is this repo agent-ready?" |
+| Cut a plan or process down | [`cut-and-simplify`](plugins/productivity/skills/cut-and-simplify) | "Do we really need all of these steps?" |
+| Learn something well enough to teach it | [`learn-anything`](plugins/learning/skills/learn-anything) | "Teach me how mortgages work." |
+
+## All the plugins
+
+A plugin is a small bundle of skills. Install only the ones you want.
+
+### product
+
+From an idea to a brief a coding agent can build.
+
+- [`prd`](plugins/product/skills/prd): decide if an idea is worth building, and write down exactly what it is.
+- [`design-disco`](plugins/product/skills/design-disco): agree on a design system before anyone builds it.
+- [`build-spec`](plugins/product/skills/build-spec): brief a coding agent so it can finish alone, with proof that it worked.
+
+### project-setup
+
+Get a project ready for AI agents and keep it in order.
+
+- [`agent-ready`](plugins/project-setup/skills/agent-ready): check how safe a codebase is for AI agents, then close the gaps.
+- [`codebase-audit`](plugins/project-setup/skills/codebase-audit): a health check for an owner who doesn't write code.
+- [`ai-pr-review-setup`](plugins/project-setup/skills/ai-pr-review-setup): automatic Claude reviews on GitHub pull requests, tested to show they catch problems.
+- [`project-filing`](plugins/project-setup/skills/project-filing): where each project document goes and what to call it, with templates.
+- [`handover`](plugins/project-setup/skills/handover): a short note so the next AI session doesn't start from zero.
+- [`changelog`](plugins/project-setup/skills/changelog): keep a clean history of what changed.
+
+It also has two automatic parts:
+
+- **Handover reminder:** if you say you're stopping after real work and there's no handover note, the AI is asked once to write one.
+- **Long conversations:** when Claude or Codex shortens a long conversation, it's told what to keep.
+
+Handover notes are files in your project. They don't replace Claude's or Codex's own memory.
+
+### writing
+
+Say it clearly.
+
+- [`say-less-but-more`](plugins/writing/skills/say-less-but-more): tighten a draft without changing what it means.
+- [`high-signal-words`](plugins/writing/skills/high-signal-words): find the exact word for what you mean, and learn the ones around it.
+- [`lessons-log`](plugins/writing/skills/lessons-log): keep the lessons from your work that are worth sharing.
+
+### learning
+
+Understand it, or help someone else to.
+
+- [`learn-anything`](plugins/learning/skills/learn-anything): a one-on-one tutor that adapts to you.
+- [`walk-me-through`](plugins/learning/skills/walk-me-through): an interactive page that explains something dense one idea at a time.
+
+### productivity
+
+Decide, follow through and finish.
+
+- [`parking-lot`](plugins/productivity/skills/parking-lot): save ideas for later without losing your place.
+- [`sweep`](plugins/productivity/skills/sweep): find what's still open across your email, chat, calendar and task lists.
+- [`annual-review`](plugins/productivity/skills/annual-review): look back on your year and plan the next one.
+- [`cut-and-simplify`](plugins/productivity/skills/cut-and-simplify): Elon Musk's five steps for cutting a plan or process before you automate it.
+- [`done-check`](plugins/productivity/skills/done-check): check a finished report or an agent's "done" against the evidence.
+
+### music
+
+Make songs.
+
+- [`suno-assistant`](plugins/music/skills/suno-assistant): turn a song idea into a ready-to-paste Suno prompt, then refine it.
 
 ## Install
 
-**Claude app, Cowork or Claude Code:** open Customize > Plugins > Add > Add marketplace, enter `benshapyro/bs-skills`, then install the plugins you want. Plugins added there sync to Claude Code.
+### Claude app or Cowork
 
-**Claude Code only, from the terminal:**
+Open **Customize > Plugins > Add > Add marketplace**, enter `benshapyro/bs-skills`, then install the plugins you want. They also sync to Claude Code.
+
+### Claude Code
 
 ```bash
 claude plugin marketplace add benshapyro/bs-skills
-claude plugin install product@bs-skills
 ```
 
-**Codex:**
+```bash
+claude plugin install writing@bs-skills
+```
+
+### Codex
 
 ```bash
 codex plugin marketplace add benshapyro/bs-skills
-codex plugin add product@bs-skills
 ```
 
-## About the learning-loop plugin
+```bash
+codex plugin add writing@bs-skills
+```
 
-- **`handover`** reads the newest note in a project's `docs/handovers/` at the start of a session, and writes one at the end: where things stand (each claim marked verified, stated, inferred or unknown), why, and what went wrong, with lessons a weekly review can turn into fixes.
-- **`filing`** says where a project's documents go (`docs/current/`, `docs/work/<topic>/`, `docs/decisions/`, `docs/handovers/`) and how they're named, with templates.
-- **Two reminders (Claude Code hooks):** when you say you're stopping, real work happened and no note was written, Claude is asked once to write one; when a long conversation is shortened, Claude is told what to keep. Neither writes a note itself. The first can also read Codex session files.
+To update later, run `codex plugin marketplace upgrade`.
 
-## Checking a change
+### Just one skill
+
+This uses the open [skills](https://github.com/vercel-labs/skills) tool, which needs Node.js. It copies the skill into your current project, so it won't update by itself.
+
+```bash
+npx skills add benshapyro/bs-skills --skill high-signal-words
+```
+
+Use a plugin or a single skill, not both, or you'll have the skill twice.
+
+## If you installed before December 24, 2026
+
+| Before | Now |
+|---|---|
+| `learning-loop` plugin | `project-setup` |
+| `agent-ready`, `codebase-audit`, `ai-pr-review-setup` and `changelog` in `product` | `project-setup` |
+| `done-check` in `product` | `productivity` |
+| `learn-anything` and `walk-me-through` in `writing` | `learning` |
+| `filing` | `project-filing` |
+| `elon` | `cut-and-simplify` |
+| `build-log` | `lessons-log` |
+
+Claude Code moves `learning-loop` to its new name for you. In Codex, remove it and add `project-setup`. In both, install any plugin that now holds a skill you use.
+
+## For contributors
 
 ```bash
 claude plugin validate .
 claude plugin validate plugins/product      # or any plugin folder
-./tests/test_hooks.sh                         # the reminders, no AI calls
-cd plugins/learning-loop && claude plugin eval . --scaffold --allow-tools Bash Write Edit   # handover behaviour, about $1 a run
+./tests/test_hooks.sh                         # the automatic parts, no AI calls
+cd plugins/project-setup && claude plugin eval . --scaffold --allow-tools Bash Write Edit   # handover behaviour, about $1 a run
 ```
 
 `scripts/privacy-check.sh` blocks a commit that names a client (read from a clients folder; see the script), names anyone on a project's own names list (kept outside the repository), or includes a home-folder path. Turn it on for a repository, and all its worktrees, with `scripts/install-privacy-check.sh <repo> [names-file]`. Test it with `./tests/test_privacy_check.sh`.
 
-Each skill keeps its own `CHANGELOG.md` and a `version` in its header; raise the plugin's `version` too when a skill changes.
+Each skill keeps its own `CHANGELOG.md` and a `version` in its header. Raise the plugin's `version` too when a skill changes.
 
 ## License
 
-MIT. See `LICENSE`.
+MIT. See [LICENSE](LICENSE).

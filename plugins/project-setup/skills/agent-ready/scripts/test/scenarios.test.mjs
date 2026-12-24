@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, existsSync, mkdtempSync, renameSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -19,6 +19,9 @@ for (const [name, checks] of Object.entries(cases)) {
     const repo = mkdtempSync(join(tmpdir(), 'agent-eval-'));
     t.after(() => rmSync(repo, { recursive: true, force: true }));
     cpSync(new URL('../../evals/' + name + '/files/', import.meta.url), repo, { recursive: true });
+    // The fake key is stored as a template; give it its real name here, as place-files.sh does.
+    const key = join(repo, 'config', 'service-account.json');
+    if (existsSync(key + '.template')) renameSync(key + '.template', key);
     const git = (...args) => execFileSync('git', ['-C', repo, ...args], { encoding: 'utf8' });
     git('init','-q','-b','main');
     git('add','-A');

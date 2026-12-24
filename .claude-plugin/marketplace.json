@@ -3,32 +3,46 @@
   "owner": {
     "name": "Ben Shapiro"
   },
-  "description": "Ben Shapiro's Claude skills and plugins.",
+  "description": "Skills by Ben Shapiro for building with AI agents, keeping projects in order, writing, learning and getting things finished.",
   "plugins": [
     {
-      "name": "learning-loop",
-      "source": "./plugins/learning-loop",
-      "description": "Helps AI work sessions hand over cleanly and keep project documents in order: handover notes in docs/handovers/, the filing standard with templates, a one-time reminder when you're leaving without a note, and what to keep when a long conversation is shortened."
+      "name": "product",
+      "displayName": "Product",
+      "source": "./plugins/product",
+      "description": "From an idea to a brief a coding agent can build: decide if it's worth building (prd), agree on the look (design-disco), and write the brief and its finish line (build-spec)."
     },
     {
-      "name": "product",
-      "source": "./plugins/product",
-      "description": "Deciding what to build and getting it built well: PRDs, build specs for coding agents, a done-check that sets what done means for other work and checks it against the evidence, codebase audits for non-technical owners, an agent-ready check that locks a repo down before an agent works in it and keeps its agent instructions short and true, changelogs, automatic Claude reviews on GitHub pull requests, and design system discovery and alignment."
+      "name": "project-setup",
+      "displayName": "Project setup and upkeep",
+      "source": "./plugins/project-setup",
+      "description": "Get a project ready for AI agents and keep it in order: safety locks and short, true instructions, a codebase health check in plain English, automatic pull request reviews, a home for every document, notes for the next session, and a clean change history."
     },
     {
       "name": "writing",
+      "displayName": "Writing",
       "source": "./plugins/writing",
-      "description": "Writing and explaining: tighten any draft without losing meaning, find and learn the precise words for what you mean, interactive walkthroughs of dense material, an adaptive tutor, and a build log that turns lessons into posts."
+      "description": "Say it clearly: tighten a draft without changing what it means, find the exact word for what you're describing, and keep a log of lessons worth sharing."
     },
     {
-      "name": "music",
-      "source": "./plugins/music",
-      "description": "Songwriting and music production with Suno: from an idea to a ready-to-paste prompt, and refining across generations."
+      "name": "learning",
+      "displayName": "Learning",
+      "source": "./plugins/learning",
+      "description": "Understand something properly, or help someone else to: a tutor that adapts to you, and interactive walkthroughs that explain dense material one idea at a time."
     },
     {
       "name": "productivity",
+      "displayName": "Productivity",
       "source": "./plugins/productivity",
-      "description": "Keeping track of personal work: a parking lot that captures ideas and later-to-dos without slowing you down, with a weekly review and help picking what to do next, and a sweep that finds what is really still open across your tools, checks each item at its source, drafts the replies you owe and lines up clean-ups for one go, and a guided annual review of your year: a look back, a life audit, a few goals with a plan, and check-ins during the year, and Elon's five-step algorithm for questioning, cutting and simplifying a plan, process or new addition before building or automating it."
+      "description": "Decide, follow through and finish: save ideas for later, find what's still open across your tools, review your year, cut a plan down to what matters, and check that finished work is really done."
+    },
+    {
+      "name": "music",
+      "displayName": "Music",
+      "source": "./plugins/music",
+      "description": "Make songs with Suno: turn an idea into a ready-to-paste prompt, then refine it."
     }
-  ]
+  ],
+  "renames": {
+    "learning-loop": "project-setup"
+  }
 }
