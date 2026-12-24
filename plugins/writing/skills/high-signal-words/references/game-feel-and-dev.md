@@ -1,0 +1,146 @@
+# Game feel, game development, rendering, and netcode
+
+How a game feels to control, plus building it: animation, rendering, physics, AI, audio implementation, saves, netcode, and production.
+
+- **Game feel**: How a game responds to input moment by moment: the real-time control, feedback, and polish that make actions feel good. _Reach for it when:_ "it feels off / floaty / clunky". _Don't confuse with:_ Juice.
+- **Juice**: Extra feedback layered on actions, such as particles, shake, sound, and squash, that makes them satisfying. _Reach for it when:_ "make it more satisfying". _Don't confuse with:_ Game feel.
+- **Coyote time**: A short grace period after walking off a ledge during which a jump is still allowed. _Reach for it when:_ "jumps feel unfair at edges". _Don't confuse with:_ Jump buffering.
+- **Jump buffering**: Remembering a jump pressed slightly before landing, and performing it on landing. _Reach for it when:_ "jumps get eaten". _Don't confuse with:_ Input buffering, coyote time.
+- **Input buffering**: Storing an input briefly so it triggers as soon as it becomes possible. _Reach for it when:_ Inputs pressed slightly too early getting lost. _Don't confuse with:_ Jump buffering.
+- **Hitstop / hit freeze**: A brief pause of the action on impact, making hits feel heavier. _Reach for it when:_ "hits feel weak". _Don't confuse with:_ Hitstun.
+- **Hitstun**: The time a character is unable to act after being hit. _Reach for it when:_ Characters unable to act after being hit. _Don't confuse with:_ Hitstop.
+- **Impact frame**: A single exaggerated frame at the moment of impact that emphasizes the hit. _Reach for it when:_ Emphasizing the moment of impact. _Don't confuse with:_ Hitstop.
+- **I-frames**: A short period of invulnerability, often after being hit or during a dodge. _Reach for it when:_ Dodges or damage recovery that should grant brief invulnerability.
+- **Knockback**: Pushing a character away when hit. _Reach for it when:_ Hits that should push enemies back.
+- **Screen shake / trauma**: Shaking the camera on impact; trauma-based shake scales intensity with an accumulating trauma value and decays over time. It can cause motion sickness, so let players reduce it or turn it off. _Reach for it when:_ "make impacts feel bigger". _Don't confuse with:_ Hitstop, impact frame.
+- **Camera lead / look-ahead**: Moving the camera ahead of the player in the direction of movement so they can see what's coming. _Reach for it when:_ Players not seeing far enough ahead.
+- **Camera damping / smoothing**: Easing the camera toward its target instead of snapping, for smoother following. _Reach for it when:_ Camera that snaps or feels jittery.
+- **FOV punch**: A quick field-of-view change that emphasizes speed or impact. _Reach for it when:_ Emphasizing speed or impact through the camera.
+- **Acceleration and friction curves**: How quickly a character speeds up and slows down, shaping whether movement feels snappy or heavy. _Reach for it when:_ "movement feels floaty / sluggish".
+- **Air control**: How much the player can change direction while airborne. _Reach for it when:_ Jumps that feel locked or too floaty to steer.
+- **Variable jump height**: Jump height depending on how long the jump button is held. _Reach for it when:_ Jumps that are always the same height.
+- **Asymmetric gravity**: Using stronger gravity while falling than while rising, for a tighter jump arc. _Reach for it when:_ "jumps feel floaty".
+- **Apex hang**: Reducing gravity briefly at the top of a jump so the character hangs slightly. _Reach for it when:_ The top of a jump feeling rushed.
+- **Fast fall**: Letting the player fall faster by pressing down. _Reach for it when:_ Players wanting to drop quickly.
+- **Corner correction**: Nudging the character sideways when they clip a corner while jumping, so they don't get stuck. _Reach for it when:_ Jumping into ceilings and getting caught on corners.
+- **Ledge forgiveness**: Adjustments that make near-misses at ledges succeed, such as coyote time. _Reach for it when:_ Near-miss jumps at edges feeling unfair.
+- **Step offset / step-up**: The maximum height a character can walk up without jumping. _Reach for it when:_ Characters getting stuck on small steps.
+- **Slope handling**: How a character moves on and stands on slopes. _Reach for it when:_ Characters sliding or jittering on slopes.
+- **Animation cancelling**: Allowing a new action to interrupt an animation before it finishes, making controls feel responsive. _Reach for it when:_ Controls feeling sluggish because animations must finish.
+- **Root motion**: Moving a character based on the animation's own movement rather than separate code. _Reach for it when:_ Movement driven by animation. _Don't confuse with:_ Motion matching.
+- **Motion matching**: Choosing the next animation frame by searching a library for the pose and trajectory closest to the desired movement. _Reach for it when:_ Responsive, natural character animation. _Don't confuse with:_ Animation blending.
+- **Animation blending**: Smoothly mixing between animations during transitions. _Reach for it when:_ Abrupt switches between animations.
+- **Inverse kinematics (IK) / foot planting**: Calculating joint positions so limbs reach targets, such as feet staying on uneven ground. _Reach for it when:_ Feet floating above or sinking into terrain.
+- **Procedural animation**: Animation generated by rules or physics at runtime rather than hand-keyed. _Reach for it when:_ Animation generated at runtime. _Don't confuse with:_ Ragdoll.
+- **Ragdoll**: A physics-driven body that falls and reacts without scripted animation. _Reach for it when:_ Physics-driven falling bodies. _Don't confuse with:_ Active ragdoll.
+- **Active ragdoll**: A ragdoll with muscles or motors that try to keep balance or follow animation. _Reach for it when:_ Physics bodies that should still try to stand or move.
+- **Feedback layering**: Combining sound, visual, and haptic feedback for one event so it reads clearly and feels strong. _Reach for it when:_ An action that needs more satisfying feedback.
+- **Haptics / rumble**: Physical vibration feedback from a controller or device. _Reach for it when:_ Adding physical feedback on controllers or phones.
+- **Aim assist / magnetism**: Adjusting aim slightly toward targets to help players, especially with controllers. _Reach for it when:_ Controller aiming feeling imprecise.
+- **Dead zone**: A range of small stick or pointer movement that is ignored to avoid drift. _Reach for it when:_ Controller drift. _Don't confuse with:_ Response curve.
+- **Response curve**: How input amount maps to output, such as stick movement to turn speed. _Reach for it when:_ Tuning how input maps to movement. _Don't confuse with:_ Sensitivity.
+- **Telegraphing**: Visual or audio cues that warn players of an upcoming attack or event. _Reach for it when:_ "attacks feel unfair". _Don't confuse with:_ Anticipation.
+- **Readability**: How easily players can understand what is happening on screen. _Reach for it when:_ Too much happening on screen to follow.
+- **Weight / heft**: The sense that a character or object has mass, created through timing, acceleration, and feedback. _Reach for it when:_ Characters or objects feeling weightless.
+- **Momentum preservation**: Keeping velocity through actions instead of resetting it. _Reach for it when:_ Movement that stops abruptly.
+- **Hitbox vs hurtbox**: The hitbox is the area that deals damage; the hurtbox is the area that can receive it. _Reach for it when:_ Tuning what hits and what can be hit.
+- **Health-bar ghost**: A delayed trailing segment on a health bar that shows how much health was just lost. _Reach for it when:_ Showing how much damage a hit did.
+- **Hit flash / damage numbers**: Visual feedback when something takes damage, such as a flash or floating numbers. _Reach for it when:_ Making hits visible.
+- **Physically based rendering (PBR)**: A rendering approach that models how light interacts with materials physically, for more realistic surfaces. _Reach for it when:_ "make it look more real". _Don't confuse with:_ Global illumination.
+- **Global illumination (GI)**: Lighting that includes light bouncing off surfaces, not just direct light. _Reach for it when:_ "make the lighting look real". _Don't confuse with:_ Ambient light.
+- **Baked lighting**: Lighting calculated ahead of time and stored, saving runtime cost but not changing dynamically. _Reach for it when:_ High-quality lighting without runtime cost. _Don't confuse with:_ Real-time lighting.
+- **Volumetric lighting**: Visible light beams and haze in the air, such as god rays. _Reach for it when:_ Light beams or haze in a scene.
+- **Bloom**: A glow around bright areas that simulates camera or eye response to bright light. _Reach for it when:_ Bright areas that should glow.
+- **Tone mapping**: Converting high dynamic range lighting values to the range a display can show. _Reach for it when:_ Scenes looking washed out or too dark after lighting changes.
+- **HDR**: Rendering with a wider range of brightness than standard displays, enabling more realistic contrast. _Reach for it when:_ Lighting with strong contrast between bright and dark areas.
+- **Anti-aliasing (MSAA, FXAA, TAA)**: Techniques that reduce jagged edges; TAA uses previous frames, MSAA samples edges, FXAA smooths after rendering. _Reach for it when:_ Jagged edges on screen.
+- **Normal mapping / bump mapping**: Faking surface detail and depth on a flat surface using texture data that alters lighting. _Reach for it when:_ Faking surface detail. _Don't confuse with:_ Parallax occlusion mapping.
+- **Parallax occlusion mapping**: A technique that shifts texture detail with viewing angle to give flat surfaces apparent depth. _Reach for it when:_ Adding apparent depth to flat textures. _Don't confuse with:_ Normal mapping.
+- **Planar reflections**: Reflections computed for flat surfaces like mirrors or wet floors. _Reach for it when:_ Mirrors or wet floors.
+- **Rim light / Fresnel**: A bright edge highlight on objects, often used to separate them from the background. _Reach for it when:_ Characters blending into the background.
+- **Fog / atmospheric depth**: Fading distant objects toward a fog color to convey distance. _Reach for it when:_ Scenes that look flat in the distance.
+- **LOD (level of detail)**: Using simpler models for distant objects to save performance. _Reach for it when:_ Performance dropping in large scenes.
+- **Draw call**: A command to the GPU to draw something; too many can hurt performance. _Reach for it when:_ GPU performance issues. _Don't confuse with:_ Batching.
+- **Object pooling**: Reusing created objects instead of repeatedly creating and destroying them. _Reach for it when:_ Stutter from creating and destroying many objects.
+- **Delta time**: The time since the last frame, used to make movement independent of frame rate. _Reach for it when:_ Movement that depends on frame rate. _Don't confuse with:_ Fixed timestep.
+- **Fixed timestep**: Updating physics or simulation at a constant interval regardless of frame rate. _Reach for it when:_ Stable physics and deterministic simulation. _Don't confuse with:_ Delta time.
+- **Frame pacing**: How evenly frames are delivered; uneven pacing causes stutter even at high frame rates. _Reach for it when:_ Stutter despite high frame rates. _Don't confuse with:_ Jank.
+- **Finite state machine (FSM)**: Modeling behavior as a set of states with defined transitions, such as idle, run, jump. _Reach for it when:_ Modeling character or UI states. _Don't confuse with:_ Behavior tree.
+- **Behavior tree**: A hierarchical structure for deciding AI behavior by evaluating conditions and actions. _Reach for it when:_ Structuring game AI decisions. _Don't confuse with:_ FSM.
+- **NavMesh**: A mesh describing walkable areas used for AI pathfinding. _Reach for it when:_ AI pathfinding over walkable areas. _Don't confuse with:_ A* pathfinding.
+- **Raycasting**: Casting an invisible ray to detect what it hits, used for shooting, line of sight, and ground checks. _Reach for it when:_ Detecting what is under the cursor, in front of a character, or below their feet.
+- **Collision layers**: Grouping objects so only certain groups collide or detect each other. _Reach for it when:_ Controlling which objects collide.
+- **Tunneling**: A fast object passing through a thin collider between frames. _Reach for it when:_ Fast objects passing through walls. _Don't confuse with:_ Continuous collision detection.
+- **Parallax scrolling**: Moving background layers slower than foreground layers to suggest depth in 2D. _Reach for it when:_ Adding depth to 2D backgrounds.
+- **Tilemap / auto-tiling**: Building levels from a grid of tiles; auto-tiling picks tile graphics based on neighbors. _Reach for it when:_ Building 2D levels from tiles.
+- **Procedural generation**: Creating content such as levels or terrain algorithmically, often from a seed. _Reach for it when:_ Generating levels or content algorithmically.
+- **Particle emitter**: A system that spawns and animates many small particles for effects like fire, smoke, or sparks. _Reach for it when:_ Fire, smoke, sparks, or trails.
+- **Y-sorting**: Drawing 2D sprites in order of vertical position so lower ones appear in front. _Reach for it when:_ 2D characters overlapping in the wrong order.
+- **Z-fighting**: Flickering when two surfaces occupy nearly the same depth and the renderer can't decide which is in front. _Reach for it when:_ Flickering overlapping surfaces.
+- **Client-side prediction**: The client immediately applies the local player's input before the server confirms, to hide network delay. _Reach for it when:_ Hiding network delay for the local player. _Don't confuse with:_ Server reconciliation.
+- **Server reconciliation**: The server corrects the client's predicted state when they disagree. _Reach for it when:_ Correcting client predictions. _Don't confuse with:_ Client-side prediction.
+- **Entity interpolation**: Smoothly moving other players between received network updates. _Reach for it when:_ Smoothing other players' movement. _Don't confuse with:_ Extrapolation.
+- **Extrapolation / dead reckoning**: Estimating an entity's position beyond the last update based on its velocity. _Reach for it when:_ Predicting positions beyond the last update. _Don't confuse with:_ Interpolation.
+- **Lag compensation**: The server rewinding game state to when a player acted, to judge hits fairly despite latency. _Reach for it when:_ Fair hit detection despite latency. _Don't confuse with:_ Rollback netcode.
+- **Rollback netcode**: Predicting remote inputs and, when the real input arrives and differs, rolling back and resimulating. _Reach for it when:_ Responsive online fighting or action games. _Don't confuse with:_ Delay-based netcode.
+- **Authoritative server**: A server that decides the true game state, limiting client cheating. _Reach for it when:_ Preventing cheating in multiplayer.
+- **Tick rate**: How many times per second the server updates the simulation. _Reach for it when:_ Multiplayer simulation update frequency.
+- **Rubber-banding (network)**: A player snapping back to a previous position after the server corrects the client. _Reach for it when:_ Players snapping back after corrections. _Don't confuse with:_ Rubber-banding (difficulty).
+- **Interest management**: Sending each client only the entities relevant to it, to save bandwidth. _Reach for it when:_ Multiplayer bandwidth growing with player count.
+- **Jitter buffer**: Holding incoming network data briefly to smooth out variation in arrival times. _Reach for it when:_ Network updates arriving unevenly.
+- **Input-to-photon latency**: The time from a player's input to the resulting change appearing on screen. _Reach for it when:_ Measuring responsiveness. _Don't confuse with:_ Perceived latency.
+- **Game loop (engine)**: The program loop that runs a game: read input, update the world, draw the frame, and repeat, typically many times per second. _Reach for it when:_ Describing how a game runs each frame. _Don't confuse with:_ Core loop (the design cycle of repeated player actions).
+- **Update vs render loop**: Separating game logic updates from drawing, so simulation can run at a fixed rate while rendering runs as fast as the display allows. _Reach for it when:_ Logic speed tied to frame rate. _Don't confuse with:_ Fixed timestep.
+- **Scene graph**: A hierarchy of objects in a scene where each child's position, rotation, and scale is relative to its parent. _Reach for it when:_ Objects needing to move together, like a weapon attached to a hand.
+- **Local vs world space**: Local space measures position relative to an object's parent; world space measures it relative to the whole scene. _Reach for it when:_ Confusion about where an object is positioned.
+- **Entity-component-system (ECS)**: An architecture where entities are IDs, components are plain data attached to them, and systems run logic over entities that have certain components. _Reach for it when:_ Game objects with many tangled behaviors. _Don't confuse with:_ Inheritance-heavy object hierarchies.
+- **Prefab**: A reusable, preconfigured object template that can be placed many times, with instances updating when the template changes. _Reach for it when:_ Placing the same configured object repeatedly.
+- **Component-based design**: Building game objects by attaching reusable components, such as health, movement, or collider, instead of deep class inheritance. _Reach for it when:_ Objects sharing behaviors in different combinations. _Don't confuse with:_ ECS.
+- **Event bus / signals**: A messaging channel where parts of the game announce events, such as "player died", and other parts react without being directly connected. _Reach for it when:_ Game systems tightly coupled to each other. _Don't confuse with:_ Pub/sub.
+- **Data-driven design (game)**: Keeping content and tuning values, such as stats, levels, and dialogue, in data files rather than code, so they can change without recompiling. _Reach for it when:_ Content changes requiring code edits.
+- **Asset pipeline**: The process that takes source files from art and audio tools, converts and optimizes them, and packages them for the game. _Reach for it when:_ Getting art and audio into the game correctly.
+- **Asset bundling**: Packaging game assets into groups that can be loaded or downloaded separately, so the whole game isn't loaded at once. _Reach for it when:_ Long load times or large downloads.
+- **Shader**: A small program that runs on the GPU to compute how vertices are positioned or how pixels are colored. _Reach for it when:_ Custom visual effects or materials.
+- **Vertex vs fragment shader**: A vertex shader positions the points of a mesh; a fragment (pixel) shader computes the color of each pixel. _Reach for it when:_ Naming which part of a shader effect to change.
+- **Material**: A set of shader settings and textures that defines how a surface looks, such as metal, skin, or glass. _Reach for it when:_ Changing how a surface looks. _Don't confuse with:_ Shader.
+- **Render pipeline (forward vs deferred)**: The sequence of steps that draws a frame; forward rendering lights each object as it is drawn, while deferred rendering stores surface data first and lights it afterward, which handles many lights more cheaply. _Reach for it when:_ Many lights hurting performance.
+- **Post-processing**: Effects applied to the finished image after the scene is rendered, such as bloom, color grading, depth of field, or vignettes. _Reach for it when:_ Changing the overall look of the image.
+- **Color grading**: Adjusting the colors and tones of the rendered image for mood or style, often with a lookup table. _Reach for it when:_ "make it feel colder / more cinematic". _Don't confuse with:_ Tone mapping.
+- **Batching**: Combining multiple objects that share material settings into fewer draw calls to improve performance. _Reach for it when:_ Too many draw calls. _Don't confuse with:_ Draw call.
+- **Instanced rendering**: Drawing many copies of the same mesh, such as grass or crowds, in a single draw call with per-copy data. _Reach for it when:_ Many repeated objects hurting performance. _Don't confuse with:_ Batching.
+- **Culling (frustum and occlusion)**: Skipping objects that are outside the camera's view (frustum culling) or hidden behind other objects (occlusion culling). _Reach for it when:_ Rendering objects the player can't see.
+- **Mipmaps**: Precomputed smaller versions of a texture used for objects far from the camera, reducing shimmer and improving performance. _Reach for it when:_ Distant textures shimmering.
+- **Sprite sheet / texture atlas**: An image that packs many sprites or textures together so they can be drawn with fewer texture switches. _Reach for it when:_ Many small images causing extra draw calls.
+- **Texture filtering**: How a texture is sampled when scaled or viewed at an angle, affecting whether it looks blocky, blurry, or smooth. _Reach for it when:_ Pixel art looking blurry, or textures looking jagged.
+- **Physics engine**: The part of a game engine that simulates motion, forces, and collisions. _Reach for it when:_ Simulating objects moving and colliding.
+- **Rigid body**: A physics object moved by forces and collisions rather than directly by code. _Reach for it when:_ Objects that should fall, bounce, or be pushed. _Don't confuse with:_ Kinematic body.
+- **Kinematic body**: A physics object moved directly by code or animation that still collides with and pushes other objects. _Reach for it when:_ Moving platforms or characters controlled by code. _Don't confuse with:_ Rigid body.
+- **Continuous collision detection (CCD)**: Checking an object's path between frames so fast objects don't pass through thin colliders. _Reach for it when:_ Fast objects passing through walls. _Don't confuse with:_ Tunneling.
+- **Trigger volume**: An invisible area that detects when something enters or leaves it without blocking movement, used for events such as doors opening or checkpoints. _Reach for it when:_ "when the player walks into this area". _Don't confuse with:_ Collider.
+- **Raycast vs shapecast**: A raycast checks along a line; a shapecast (such as a spherecast) sweeps a shape along a path, detecting hits over a width. _Reach for it when:_ Thin rays missing objects they should hit. _Don't confuse with:_ Raycasting.
+- **Character controller**: A movement component for player or AI characters that handles walking, slopes, steps, and collisions without full physics simulation. _Reach for it when:_ Character movement feeling wrong on slopes or steps. _Don't confuse with:_ Rigid body.
+- **A* pathfinding**: An algorithm that finds a shortest path across a graph or grid, often used with a navmesh. _Reach for it when:_ Enemies needing to find routes. _Don't confuse with:_ NavMesh.
+- **Steering behaviors**: Rules for how AI agents move, such as seeking, fleeing, arriving, avoiding obstacles, and flocking. _Reach for it when:_ AI movement looking robotic. _Don't confuse with:_ Pathfinding (which finds the route, not how to move along it).
+- **Utility AI**: Choosing an AI action by scoring each option's usefulness in the current situation and picking the best. _Reach for it when:_ AI that should weigh options rather than follow fixed states. _Don't confuse with:_ Behavior tree; FSM.
+- **GOAP (goal-oriented action planning)**: AI planning that chains actions together to reach a goal, based on each action's conditions and effects. _Reach for it when:_ AI that should plan sequences of actions. _Don't confuse with:_ Behavior tree.
+- **Aggro / threat table**: A system that tracks how much threat each player has built up with an enemy, deciding whom the enemy attacks. _Reach for it when:_ Enemies targeting the wrong player.
+- **Line of sight**: Whether one point can see another without something blocking the view, used for AI detection, shooting, and visibility. _Reach for it when:_ Enemies seeing through walls. _Don't confuse with:_ Sightlines.
+- **Serialization (save data)**: Converting game state into a format that can be stored or sent, and reading it back, as when saving and loading. _Reach for it when:_ Saving and loading progress.
+- **Save system**: How and when a game stores player progress, including save slots, autosaves, checkpoints, and handling corrupted or older saves. _Reach for it when:_ Progress being lost or saves breaking after updates. _Don't confuse with:_ Serialization.
+- **Deterministic simulation / lockstep**: A simulation that produces exactly the same results from the same inputs on every machine, which lets multiplayer send only inputs instead of full state. _Reach for it when:_ Multiplayer syncing by sending inputs; replays. _Don't confuse with:_ Determinism.
+- **Replay system**: Recording inputs or states so a play session can be played back exactly. _Reach for it when:_ Reviewing or sharing past runs. _Don't confuse with:_ Deterministic simulation.
+- **Hot reload**: Applying changes to code or assets while the game keeps running, without restarting. _Reach for it when:_ Restarting the game after every change.
+- **Debug overlay / developer console**: On-screen information or a command prompt for developers to inspect and change game state while it runs. _Reach for it when:_ Not being able to see or test game state.
+- **Profiler (game)**: A tool that measures where frame time, memory, or CPU is spent, to find performance problems. _Reach for it when:_ Finding why a game stutters or runs slowly.
+- **Frame budget**: The time available to compute and draw one frame, such as about 16.7 ms at 60 frames per second. _Reach for it when:_ Keeping a game at a target frame rate.
+- **Garbage collection stutter**: Brief pauses caused by the runtime freeing unused memory, which show up as hitches in gameplay. _Reach for it when:_ Periodic hitches during play. _Don't confuse with:_ Object pooling.
+- **Modding support**: Letting players create or change game content, through tools, file formats, or scripting the game exposes. _Reach for it when:_ Players wanting to add their own content.
+- **Game localization**: Adapting a game's text, audio, fonts, and sometimes art and cultural references for other languages and regions. _Reach for it when:_ Releasing a game in other languages. _Don't confuse with:_ Text expansion.
+- **Platform certification / submission**: The checks a console or store platform requires a game to pass before release, such as handling controller disconnects or suspend and resume. _Reach for it when:_ Preparing a game for console or store release.
+- **Build configuration**: Settings that produce different versions of a game from the same project, such as debug, development, and release builds for each platform. _Reach for it when:_ Shipping a build with debug features left on.
+- **Vertical slice**: A small section of a game finished to final quality in every respect, including art, audio, mechanics, and interface, used to prove the game's quality and direction. _Reach for it when:_ Showing what the finished game will be like. _Don't confuse with:_ Prototype.
+- **Game prototype**: A quick, often disposable build made to answer a question about a game, usually whether an idea is fun to play. _Reach for it when:_ Testing whether an idea is fun. _Don't confuse with:_ Vertical slice.
+- **Milestones (game production)**: Planned points in development with defined deliverables, such as first playable, vertical slice, alpha, beta, and release. _Reach for it when:_ Planning and tracking development progress.
+- **Alpha and beta (game)**: Late production stages: alpha often means all main features are in place but content or polish is incomplete; beta often means content is complete and the focus is fixing bugs. Meanings vary by studio. _Reach for it when:_ Describing how finished a game is.
+- **Gold master**: The final build approved for release or manufacturing. _Reach for it when:_ The version that ships.
+- **Minimum viable game / first playable**: The smallest playable version that shows the core gameplay, used to judge whether it is worth developing further. _Reach for it when:_ Deciding whether the core idea works. _Don't confuse with:_ Vertical slice.

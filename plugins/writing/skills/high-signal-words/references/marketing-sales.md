@@ -1,0 +1,59 @@
+# Marketing and sales
+
+Reaching and winning customers: messaging, channels, leads, qualification, sales conversations, pricing, and launches.
+
+- **Go-to-market (GTM) strategy**: The plan for bringing a product to its customers: who it's for, how it's positioned, which channels reach them, how it's sold, and at what price. _Reach for it when:_ Planning a launch or how to reach buyers. _Don't confuse with:_ Positioning.
+- **Messaging**: The words used to explain what a product is, who it's for, and why it matters, kept consistent across marketing and sales. _Reach for it when:_ Describing a product inconsistently or unclearly. _Don't confuse with:_ Positioning; copywriting.
+- **Messaging hierarchy**: An ordered set of messages, from the main promise down to supporting points and proof, so communication stays consistent. _Reach for it when:_ Too many competing claims.
+- **Tagline / slogan**: A short, memorable phrase that sums up a brand or product. _Reach for it when:_ Needing a short phrase for a brand.
+- **Unique selling proposition (USP)**: The specific benefit that sets an offer apart from alternatives and gives buyers a reason to choose it. _Reach for it when:_ "why choose this over others?". _Don't confuse with:_ Differentiation; value proposition.
+- **Category design**: Defining and promoting a new market category so a product is judged as the leading example of it rather than compared within an existing category. _Reach for it when:_ A product that doesn't fit existing categories. _Don't confuse with:_ Positioning.
+- **Brand positioning vs brand identity**: Positioning is the place a brand occupies in buyers' minds relative to alternatives; identity is the visible and verbal expression of the brand, such as name, logo, colors, and voice. _Reach for it when:_ Mixing up strategy and visual branding. _Don't confuse with:_ Positioning.
+- **Brand awareness**: How well a target audience recognizes or recalls a brand. _Reach for it when:_ Measuring whether people know a brand.
+- **Top of funnel, middle of funnel, bottom of funnel (TOFU, MOFU, BOFU)**: Stages of a buyer's journey: becoming aware of a problem or product, evaluating options, and deciding to buy. _Reach for it when:_ Matching content or ads to where buyers are. _Don't confuse with:_ Funnel.
+- **Demand generation**: Marketing that creates awareness and interest in a product over time, not only immediate leads. _Reach for it when:_ Building interest before asking for a sale. _Don't confuse with:_ Lead generation.
+- **Lead generation**: Marketing activities that capture contact details of potential buyers so sales can follow up. _Reach for it when:_ Collecting potential customers. _Don't confuse with:_ Demand generation.
+- **Inbound vs outbound marketing**: Inbound attracts buyers with content they seek, such as articles or search; outbound reaches out to potential buyers directly, such as cold email or ads. _Reach for it when:_ Choosing how to reach buyers.
+- **Content marketing**: Creating useful content, such as articles, guides, or videos, to attract and build trust with an audience. _Reach for it when:_ Attracting buyers without direct selling.
+- **SEO (search engine optimization)**: Improving a site's content and structure so it ranks higher in search engine results for relevant searches. _Reach for it when:_ Getting found through search.
+- **Search intent**: What a person is trying to accomplish with a search, such as learning, comparing, or buying. _Reach for it when:_ Content not matching what searchers want.
+- **Landing page**: A standalone page designed for one campaign or action, such as signing up or buying, with few distractions. _Reach for it when:_ Campaign traffic landing on a general homepage.
+- **Call to action placement**: Where and how often a prompt to act appears on a page or in a message, which affects how many people take it. _Reach for it when:_ People not taking the desired action. _Don't confuse with:_ Call to action (CTA).
+- **Lead magnet**: A free, useful resource, such as a guide or template, offered in exchange for contact details. _Reach for it when:_ Getting visitors to share contact details.
+- **Lead nurturing / drip campaign**: A planned series of messages sent over time to build a relationship with leads until they are ready to buy. _Reach for it when:_ Leads going cold after first contact.
+- **Marketing qualified lead (MQL)**: A lead judged by marketing to be interested enough, based on fit or behavior, to pass to sales. _Reach for it when:_ Deciding which leads sales should contact. _Don't confuse with:_ Sales qualified lead.
+- **Sales qualified lead (SQL)**: A lead that sales has reviewed and accepted as a real opportunity worth pursuing. _Reach for it when:_ Leads ready for a sales conversation. _Don't confuse with:_ Marketing qualified lead.
+- **Sales pipeline**: The set of potential deals organized by stage, from first contact to close, used to forecast revenue. _Reach for it when:_ Tracking deals in progress. _Don't confuse with:_ Funnel.
+- **Discovery call**: An early sales conversation to learn a prospect's situation, problems, goals, and fit before proposing a solution. _Reach for it when:_ Sales calls that pitch before understanding the buyer.
+- **Lead qualification**: Deciding whether a prospect fits the offer and is likely and able to buy, before investing more sales time. _Reach for it when:_ Spending time on poor-fit prospects.
+- **BANT**: A qualification checklist: Budget, Authority, Need, and Timeline. _Reach for it when:_ Qualifying a prospect quickly. _Don't confuse with:_ MEDDIC.
+- **MEDDIC**: A qualification framework: Metrics, Economic buyer, Decision criteria, Decision process, Identify pain, and Champion. _Reach for it when:_ Qualifying complex sales. _Don't confuse with:_ BANT.
+- **Economic buyer**: The person with authority to approve spending on a purchase. _Reach for it when:_ Talking only to people who can't approve. _Don't confuse with:_ Champion.
+- **Champion**: A person inside the buyer's organization who supports the purchase and advocates for it internally. _Reach for it when:_ Needing someone inside the buyer to push the deal. _Don't confuse with:_ Economic buyer.
+- **Objection handling**: Responding to a prospect's concerns or reasons not to buy, such as price, timing, or fit. _Reach for it when:_ Prospects raising concerns.
+- **Product demo**: A demonstration of a product, ideally tailored to the prospect's needs, to show how it solves their problem. _Reach for it when:_ Showing rather than telling what a product does.
+- **Proof of concept (POC) / pilot**: A limited trial of a product with a prospect to show it works for their needs before a full purchase. _Reach for it when:_ Buyers wanting proof before committing. _Don't confuse with:_ Prototype.
+- **Sales cycle**: The time and steps from first contact with a prospect to a closed deal. _Reach for it when:_ Deals taking a long time to close.
+- **Closing**: Reaching a final agreement with a buyer to purchase. _Reach for it when:_ Moving from interest to a signed deal.
+- **Upsell and cross-sell**: Upselling moves a customer to a higher-priced option; cross-selling offers additional related products. _Reach for it when:_ Growing revenue from existing customers.
+- **Land and expand**: Winning a small initial deal within an organization, then growing it to more users, teams, or products. _Reach for it when:_ Starting small with large customers.
+- **Account-based marketing (ABM)**: Treating specific target accounts as markets of one, with personalized marketing and sales aimed at each. _Reach for it when:_ Targeting a small set of high-value accounts.
+- **Social proof**: Evidence that other people use or approve of something, such as testimonials, reviews, customer logos, or usage numbers. _Reach for it when:_ Claims lacking credibility. _Don't confuse with:_ Testimonial.
+- **Case study / customer story**: A written account of how a specific customer used a product and what results they got. _Reach for it when:_ Showing proof through a real example. _Don't confuse with:_ Social proof.
+- **Referral program**: A program that rewards existing customers for bringing in new customers. _Reach for it when:_ Growth through recommendations.
+- **Viral loop / viral coefficient**: A loop where existing users bring in new users; the viral coefficient is the average number of new users each user brings in. _Reach for it when:_ Growth driven by users inviting others. _Don't confuse with:_ Referral program.
+- **Product-led growth (PLG)**: Growth driven mainly by the product itself, where users try, adopt, and often pay without a sales conversation. _Reach for it when:_ Users self-serving instead of talking to sales. _Don't confuse with:_ Sales-led growth.
+- **Sales-led growth**: Growth driven mainly by salespeople engaging and closing buyers. _Reach for it when:_ Complex or high-priced sales. _Don't confuse with:_ Product-led growth.
+- **Attribution (marketing)**: Assigning credit for a conversion to the marketing channels or touchpoints that contributed to it. _Reach for it when:_ Deciding which marketing caused results.
+- **ROAS (return on ad spend)**: Revenue generated divided by the amount spent on advertising. _Reach for it when:_ Judging whether ads pay off. _Don't confuse with:_ CAC.
+- **CAC payback period**: How long it takes for revenue from a customer to recover the cost of acquiring them. _Reach for it when:_ Judging how quickly acquisition spending is recovered. _Don't confuse with:_ CAC and LTV.
+- **Customer acquisition channels**: The routes through which customers are reached, such as search, social, content, partnerships, referrals, or paid ads. _Reach for it when:_ Choosing where to find customers.
+- **Organic vs paid reach**: Organic reach comes without paying for placement, such as search or shares; paid reach comes from advertising. _Reach for it when:_ Deciding between paid and unpaid distribution.
+- **Value-based pricing**: Setting price based on the value the product delivers to the customer rather than on cost or competitors' prices. _Reach for it when:_ Pricing based on what customers gain. _Don't confuse with:_ Pricing tiers.
+- **Usage-based pricing**: Charging based on how much a customer uses, such as per seat-hour, API call, or unit processed. _Reach for it when:_ Charging by consumption. _Don't confuse with:_ Pricing tiers.
+- **Pricing anchor**: A reference price shown first, such as a higher tier or original price, that shapes how other prices are perceived. _Reach for it when:_ Prices seeming high or low depending on comparison.
+- **Offer**: The combination of what a buyer gets, at what price, with what terms, bonuses, or guarantees. _Reach for it when:_ Packaging what is being sold. _Don't confuse with:_ Value proposition.
+- **Launch plan**: The schedule and activities for announcing and releasing a product, including audience, channels, assets, and timing. _Reach for it when:_ Preparing to announce a product. _Don't confuse with:_ Go-to-market strategy.
+- **Copywriting**: Writing text meant to persuade or prompt action, such as ads, landing pages, and emails. _Reach for it when:_ Writing marketing text. _Don't confuse with:_ Messaging; microcopy.
+- **Headline**: The main line of an ad, page, or email, written to capture attention and communicate the core message. _Reach for it when:_ The first line people read. _Don't confuse with:_ Hook (writing).
+- **Elevator pitch**: A short spoken summary of a product or idea, deliverable in the time of a brief conversation. _Reach for it when:_ Needing to explain something quickly.

@@ -1,0 +1,63 @@
+# Writing, argument, and rhetoric
+
+Words for shaping and reviewing prose, arguments, and reasoning.
+
+- **BLUF (bottom line up front)**: Putting the conclusion or key point at the very start. _Reach for it when:_ Status updates, emails, briefs. _Don't confuse with:_ Front-loading.
+- **Executive summary**: A short overview of a longer document's purpose, findings, and recommendations. _Reach for it when:_ Summarizing a long document for busy readers. _Don't confuse with:_ Abstract.
+- **Thesis**: The central claim a piece of writing argues. _Reach for it when:_ Stating the main claim.
+- **Signposting**: Words and phrases that tell readers where they are and where the argument is going. _Reach for it when:_ Helping readers follow structure. _Don't confuse with:_ Transitions.
+- **Topic sentence**: The sentence that states the main idea of a paragraph. _Reach for it when:_ Paragraphs that wander.
+- **Parallelism**: Using the same grammatical structure for related items, such as in lists. _Reach for it when:_ Lists that read unevenly.
+- **Active voice**: The subject performs the action ("we shipped"), rather than receiving it ("was shipped"). _Reach for it when:_ Clearer, more direct sentences. _Don't confuse with:_ Passive voice.
+- **Passive voice**: The subject receives the action; useful when the actor is unknown or unimportant. _Reach for it when:_ When the actor is unknown or unimportant. _Don't confuse with:_ Active voice.
+- **Nominalization**: Turning a verb into a noun ("make a decision" instead of "decide"), which often makes prose heavier. _Reach for it when:_ Heavy, noun-stuffed sentences.
+- **Hedging**: Words that soften a claim, such as "may" or "possibly". _Reach for it when:_ Appropriate for uncertainty; weakens when overused. _Don't confuse with:_ weasel words.
+- **Qualifier**: A word or phrase that limits the scope of a claim. _Reach for it when:_ Limiting the scope of a claim. _Don't confuse with:_ Hedge.
+- **Concrete vs abstract language**: Concrete words name things you can picture; abstract words name ideas. _Reach for it when:_ "make it clearer".
+- **Jargon**: Specialized vocabulary of a field; precise among experts, opaque to outsiders. _Reach for it when:_ Deciding whether specialized terms help or hinder readers. _Don't confuse with:_ Plain language.
+- **Plain language**: Writing that the intended reader can understand the first time. _Reach for it when:_ Writing for readers outside the field.
+- **Concision**: Saying something in as few words as needed without losing meaning. _Reach for it when:_ Cutting unnecessary words. _Don't confuse with:_ Brevity (shortness alone).
+- **Redundancy**: Repeating the same idea unnecessarily. _Reach for it when:_ Cutting repeated ideas.
+- **Throat-clearing**: Opening phrases that delay the point. _Reach for it when:_ Slow openings.
+- **Register**: The level of formality and style appropriate to an audience and situation. _Reach for it when:_ Matching formality to the audience. _Don't confuse with:_ Tone.
+- **Tone**: The attitude conveyed by the writing toward the subject and reader. _Reach for it when:_ Adjusting attitude to the situation. _Don't confuse with:_ Voice.
+- **Voice**: The distinctive personality of a writer or brand across pieces. _Reach for it when:_ Defining a consistent writing personality. _Don't confuse with:_ Tone.
+- **Audience**: The intended readers, whose knowledge and needs shape the writing. _Reach for it when:_ Tailoring writing to readers.
+- **Ethos, pathos, logos**: Appeals to credibility, emotion, and logic. _Reach for it when:_ Analyzing how an argument persuades.
+- **Kairos**: The opportune moment or context for saying something. _Reach for it when:_ Timing a message.
+- **Framing**: Presenting information in a way that shapes how it is interpreted. _Reach for it when:_ Shaping how information is interpreted. _Don't confuse with:_ Spin.
+- **Analogy**: Explaining something by comparison to something familiar. _Reach for it when:_ Explaining by comparison. _Don't confuse with:_ Metaphor.
+- **Metaphor**: Describing one thing as another. _Reach for it when:_ Describing something as something else for effect. _Don't confuse with:_ Simile.
+- **Anecdote**: A short story used to illustrate a point. _Reach for it when:_ Illustrating with a story.
+- **Counterargument**: An opposing view addressed in the writing. _Reach for it when:_ Addressing opposing views. _Don't confuse with:_ Straw man.
+- **Steel man**: Presenting the strongest version of an opposing argument before responding. _Reach for it when:_ Representing opposing views fairly. _Don't confuse with:_ Straw man.
+- **Straw man**: Misrepresenting an argument to make it easier to attack. _Reach for it when:_ Spotting misrepresented arguments. _Don't confuse with:_ Steel man.
+- **Claim, evidence, reasoning**: The structure of an argument: what is asserted, what supports it, and how the support connects to the claim. _Reach for it when:_ Checking whether an argument is supported.
+- **Causal vs correlational**: One thing causing another versus two things moving together. _Reach for it when:_ Claims that two things moving together means one causes the other.
+- **Anecdotal evidence**: Evidence from individual stories rather than systematic data. _Reach for it when:_ Arguments based on single stories.
+- **Cherry-picking**: Selecting only the evidence that supports a point. _Reach for it when:_ Selective evidence.
+- **Survivorship bias**: Drawing conclusions from the cases that survived or succeeded while ignoring those that didn't. _Reach for it when:_ Learning only from successes.
+- **Selection bias**: A sample that isn't representative because of how it was chosen. _Reach for it when:_ Samples that aren't representative.
+- **Base rate**: The overall frequency of something in a population, which should inform judgments about individual cases. _Reach for it when:_ Judging likelihood without overall frequency.
+- **False dichotomy**: Presenting two options as the only possibilities. _Reach for it when:_ "Either A or B" framings.
+- **Motte and bailey**: Defending a bold claim by retreating to a modest one when challenged. _Reach for it when:_ Arguments that shift between bold and modest claims.
+- **Loaded question**: A question that assumes something not established. _Reach for it when:_ Questions with hidden assumptions.
+- **Leading question**: A question phrased to suggest a particular answer. _Reach for it when:_ Interview or survey questions that bias answers. _Don't confuse with:_ Loaded question.
+- **Rhetorical question**: A question asked for effect, not to get an answer. _Reach for it when:_ Questions used for effect.
+- **Anaphora**: Repeating a word or phrase at the start of successive clauses. _Reach for it when:_ Repetition for emphasis.
+- **Antithesis**: Placing contrasting ideas side by side in parallel structure. _Reach for it when:_ Contrasting ideas for emphasis.
+- **Tricolon**: A series of three parallel elements. _Reach for it when:_ Groups of three for rhythm.
+- **Understatement**: Saying less than is meant for effect. _Reach for it when:_ Saying less for effect. _Don't confuse with:_ Hyperbole.
+- **Hyperbole**: Deliberate exaggeration. _Reach for it when:_ Exaggerating for emphasis.
+- **Litotes**: Affirming something by negating its opposite, such as "not bad". _Reach for it when:_ Understated affirmation.
+- **Euphemism**: A mild expression substituted for a harsh one. _Reach for it when:_ Softened wording.
+- **Connotation vs denotation**: The associations of a word versus its literal meaning. _Reach for it when:_ Words carrying unintended associations.
+- **Precision**: Choosing the word that names exactly what is meant. _Reach for it when:_ The core of "high-signal words".
+- **Signal-to-noise ratio**: How much useful information a message carries relative to irrelevant content. _Reach for it when:_ Messages cluttered with irrelevant content. _Don't confuse with:_ Signal.
+- **MECE**: Mutually exclusive, collectively exhaustive: categories that don't overlap and together cover everything. _Reach for it when:_ Structuring analyses, outlines.
+- **Pyramid principle**: Leading with the answer, then grouping supporting arguments beneath it. _Reach for it when:_ Structuring writing answer-first. _Don't confuse with:_ BLUF.
+- **Inverted pyramid**: Putting the most important information first, common in news writing. _Reach for it when:_ News-style writing with key facts first. _Don't confuse with:_ Pyramid principle.
+- **Scannability**: How easily readers can find key points by skimming headings, lists, and bold text. _Reach for it when:_ Long blocks of text.
+- **Call to action (CTA)**: A prompt telling the reader what to do next. _Reach for it when:_ Telling readers the next step.
+- **Hook**: An opening that grabs attention. _Reach for it when:_ Opening lines.
+- **TL;DR**: A very short summary of a longer message. _Reach for it when:_ Adding a very short summary. _Don't confuse with:_ Executive summary.

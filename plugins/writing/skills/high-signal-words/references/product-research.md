@@ -1,0 +1,84 @@
+# Product, research, and strategy
+
+Framing problems, gathering evidence, prioritizing, and business terms.
+
+- **Jobs to be done (JTBD)**: A way of understanding demand by the progress a customer is trying to make in a given situation, rather than by demographics or features. _Reach for it when:_ "who is this for and why".
+- **Problem statement**: A clear description of the user problem being solved, separate from any solution. _Reach for it when:_ Describing the problem separately from solutions. _Don't confuse with:_ Solution.
+- **Problem framing**: Defining what the problem actually is before proposing solutions. _Reach for it when:_ Jumping to solutions too early.
+- **Opportunity vs solution**: Distinguishing a user need worth addressing from a particular way of addressing it. _Reach for it when:_ Feature requests stated as solutions.
+- **Outcome vs output**: Outcomes are changes in user or business results; outputs are features or deliverables shipped. _Reach for it when:_ Measuring shipped features instead of results.
+- **North star metric**: The single metric that best captures the value a product delivers to users. _Reach for it when:_ Choosing one guiding metric. _Don't confuse with:_ Vanity metric.
+- **Vanity metric**: A metric that looks good but doesn't reflect real value or guide decisions. _Reach for it when:_ Metrics that look good but mislead. _Don't confuse with:_ Actionable metric.
+- **Leading vs lagging indicators**: Leading indicators predict future results; lagging indicators report past results. _Reach for it when:_ Choosing metrics that give early signals.
+- **Metric tree**: A breakdown of a top-level metric into the drivers that influence it. _Reach for it when:_ Understanding what drives a top-level metric.
+- **Guardrail metric**: A metric watched to make sure an improvement in one area doesn't harm another. _Reach for it when:_ Making sure an improvement doesn't hurt something else.
+- **Activation**: The point where a new user first experiences the product's core value. _Reach for it when:_ Getting new users to first value. _Don't confuse with:_ Onboarding.
+- **Time to first value**: How long it takes a new user to get meaningful value. _Reach for it when:_ Speeding up new user success. _Don't confuse with:_ Activation.
+- **Retention**: The share of users who keep using a product over time. _Reach for it when:_ Measuring whether users keep coming back. _Don't confuse with:_ Churn.
+- **Churn**: The rate at which customers stop using or paying for a product. _Reach for it when:_ Measuring customers leaving. _Don't confuse with:_ Retention.
+- **Cohort**: A group of users who share a starting point, such as signup week, tracked over time. _Reach for it when:_ Comparing groups of users over time.
+- **Funnel**: The sequence of steps users go through toward a goal, with drop-off at each step. _Reach for it when:_ Finding where users drop off.
+- **Conversion rate**: The share of users who complete a desired action. _Reach for it when:_ Measuring how many complete an action.
+- **A/B test**: Comparing two variants by randomly assigning users to each and measuring a metric. _Reach for it when:_ Comparing two variants. _Don't confuse with:_ Multivariate test.
+- **Multivariate test**: Testing combinations of several changes at once. _Reach for it when:_ Testing several changes together. _Don't confuse with:_ A/B test.
+- **Statistical significance**: A result unlikely to be due to chance alone, given the sample. _Reach for it when:_ Judging test results. _Don't confuse with:_ Practical significance.
+- **Sample size**: The number of observations needed to detect an effect reliably. _Reach for it when:_ Judging whether a test result is reliable.
+- **Minimum viable product (MVP)**: The smallest version that delivers value and tests the key assumption. _Reach for it when:_ Scoping the smallest useful release. _Don't confuse with:_ Prototype.
+- **Prototype**: A model built to explore or test an idea, not necessarily working software. _Reach for it when:_ Exploring ideas cheaply. _Don't confuse with:_ MVP.
+- **Wizard of Oz**: A prototype where a human secretly performs what appears to be an automated function. _Reach for it when:_ Testing AI or automation ideas early.
+- **Fake door / smoke test**: Offering a feature that isn't built yet to measure real interest. _Reach for it when:_ Testing demand before building. _Don't confuse with:_ Landing page test.
+- **Concierge MVP**: Delivering the service manually to early customers to learn before automating. _Reach for it when:_ Testing a service idea manually.
+- **Riskiest assumption**: The belief that, if wrong, would most undermine the idea, and so should be tested first. _Reach for it when:_ Deciding what to test first.
+- **Mom Test**: Interviewing about users' lives and past behavior rather than asking whether they like your idea. _Reach for it when:_ Customer interviews that avoid false positives. _Don't confuse with:_ Leading questions.
+- **User interview**: A conversation with users to learn about their needs, behavior, and context. _Reach for it when:_ Learning about user needs. _Don't confuse with:_ Survey.
+- **Contextual inquiry**: Observing and asking users while they do their work in their own environment. _Reach for it when:_ Understanding how people actually work.
+- **Diary study**: Users record their experiences over days or weeks. _Reach for it when:_ Studying behavior over time.
+- **Card sorting**: Users group and label content to inform information architecture. _Reach for it when:_ Designing navigation from user groupings. _Don't confuse with:_ Tree testing.
+- **Tree testing**: Testing whether users can find items in a proposed navigation hierarchy without visual design. _Reach for it when:_ Validating a navigation structure. _Don't confuse with:_ Card sorting.
+- **First-click test**: Measuring where users click first when trying to complete a task. _Reach for it when:_ Checking whether navigation is obvious.
+- **Five-second test**: Showing a design for five seconds and asking what users remember or understood. _Reach for it when:_ Checking whether a page communicates quickly.
+- **Think-aloud protocol**: Asking users to say what they think while doing tasks. _Reach for it when:_ Learning why users struggle.
+- **Moderated vs unmoderated testing**: A facilitator guides the session live, versus participants completing tasks on their own. _Reach for it when:_ Choosing a usability test format.
+- **Formative vs summative research**: Formative research informs design during development; summative research evaluates a finished design. _Reach for it when:_ Deciding whether research is for improving or evaluating.
+- **Qualitative vs quantitative research**: Qualitative explains why and how; quantitative measures how many or how much. _Reach for it when:_ Choosing between understanding why and measuring how much.
+- **Attitudinal vs behavioral research**: What people say versus what people do. _Reach for it when:_ Comparing what people say with what they do.
+- **Saturation**: The point in qualitative research where new sessions stop revealing new themes. _Reach for it when:_ Deciding when enough interviews are done.
+- **Affinity mapping**: Grouping research observations into themes. _Reach for it when:_ Organizing research notes.
+- **Persona**: A research-based profile representing a type of user. _Reach for it when:_ Representing user types. _Don't confuse with:_ Jobs to be done.
+- **User journey map**: A visualization of the steps, thoughts, and feelings a user goes through to achieve a goal. _Reach for it when:_ Mapping the user experience over time. _Don't confuse with:_ Service blueprint.
+- **Service blueprint**: A map of a service showing user steps alongside the behind-the-scenes processes that support them. _Reach for it when:_ Mapping front-stage and back-stage processes. _Don't confuse with:_ Journey map.
+- **Empathy map**: A summary of what a user says, thinks, does, and feels. _Reach for it when:_ Summarizing user attitudes.
+- **Information architecture audit / content inventory**: Listing existing content to understand and reorganize it. _Reach for it when:_ Reorganizing existing content.
+- **Prioritization**: Deciding what to do first given limited time and resources. _Reach for it when:_ Deciding what to do next.
+- **RICE**: A scoring method: Reach × Impact × Confidence ÷ Effort. _Reach for it when:_ Scoring and ranking features. _Don't confuse with:_ ICE.
+- **ICE**: A scoring method: Impact × Confidence × Ease. _Reach for it when:_ Quick prioritization scoring. _Don't confuse with:_ RICE.
+- **MoSCoW**: Categorizing requirements as Must, Should, Could, or Won't have. _Reach for it when:_ Sorting requirements by importance.
+- **Opportunity cost**: The value of the best alternative given up when choosing something. _Reach for it when:_ Weighing what is given up by a choice.
+- **Trade-off**: Accepting a loss in one area to gain in another. _Reach for it when:_ Comparing options with competing benefits.
+- **Reversible vs irreversible decisions**: Decisions that are cheap to undo can be made quickly; hard-to-undo ones deserve more care. _Reach for it when:_ Calibrating how much care a decision needs. _Don't confuse with:_ One-way vs two-way doors.
+- **One-way vs two-way door**: A decision that is hard to reverse (one-way) versus easy to reverse (two-way). _Reach for it when:_ Deciding how much deliberation a decision needs.
+- **Scope creep**: Unplanned growth of a project's scope. _Reach for it when:_ Projects growing beyond plan.
+- **Non-goals**: Explicitly stating what is out of scope. _Reach for it when:_ Preventing scope creep by stating exclusions.
+- **Success criteria**: The measures that define whether the work achieved its goal. _Reach for it when:_ Defining what success looks like. _Don't confuse with:_ Definition of done.
+- **Rollout plan**: How a change will be released, to whom, and in what stages. _Reach for it when:_ Planning how a change reaches users.
+- **Dogfooding**: Using your own product internally before releasing it. _Reach for it when:_ Testing internally before release.
+- **Beta**: A release to a limited group of external users for feedback before general availability. _Reach for it when:_ Limited external release.
+- **Feature parity**: Matching the features of another product or previous version. _Reach for it when:_ Matching another product's features.
+- **Table stakes**: The minimum features expected in a category. _Reach for it when:_ Minimum expected features.
+- **Differentiation**: What makes a product meaningfully different from alternatives. _Reach for it when:_ Explaining why customers would choose this.
+- **Positioning**: How a product is framed relative to alternatives in the customer's mind. _Reach for it when:_ Framing a product against alternatives. _Don't confuse with:_ Messaging.
+- **Value proposition**: A clear statement of the benefit a product offers and why it matters. _Reach for it when:_ Stating the benefit clearly.
+- **Ideal customer profile (ICP)**: A description of the type of customer that gets the most value and is the best fit. _Reach for it when:_ Defining the best-fit customer. _Don't confuse with:_ Persona.
+- **Beachhead market**: A small, focused initial market to win before expanding. _Reach for it when:_ Choosing where to start. _Don't confuse with:_ Wedge.
+- **Wedge**: A narrow entry point that opens the way to a larger market. _Reach for it when:_ Finding an entry point into a market. _Don't confuse with:_ Beachhead.
+- **Moat / unfair advantage**: Something that protects a business from competitors over time. _Reach for it when:_ Long-term defensibility.
+- **Product-market fit**: When a product satisfies strong demand in a market. _Reach for it when:_ Judging whether demand is strong.
+- **Willingness to pay**: How much customers would pay for a product or outcome. _Reach for it when:_ Pricing research.
+- **Unit economics**: Revenue and costs per customer or unit, showing whether the business model works. _Reach for it when:_ Checking whether each customer is profitable.
+- **CAC and LTV**: Customer acquisition cost and lifetime value; their ratio indicates sustainability. _Reach for it when:_ Evaluating acquisition efficiency.
+- **Net revenue retention**: Revenue kept and grown from existing customers over time, including expansion and churn. _Reach for it when:_ Measuring growth within existing customers.
+- **Pricing tiers / good-better-best**: Offering several packages at different prices and feature levels. _Reach for it when:_ Structuring pricing options. _Don't confuse with:_ Decoy pricing.
+- **Freemium vs free trial**: A permanently free tier with paid upgrades versus full access for a limited time. _Reach for it when:_ Choosing a free offering model.
+- **Pre-mortem**: Imagining a project has failed and listing reasons why, before starting. _Reach for it when:_ Anticipating failure before starting. _Don't confuse with:_ Post-mortem.
+- **Post-mortem / retrospective**: Reviewing what happened after an event or project to learn. _Reach for it when:_ Learning after an incident or project.
+- **Decision log**: A record of decisions made, when, and why. _Reach for it when:_ Keeping track of decisions and reasons.
