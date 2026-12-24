@@ -1,6 +1,6 @@
 """Stop hook: a one-time reminder to write the handover note when the person is leaving.
 
-Claude Code runs this after every reply. It asks Claude to carry on and write the note
+Runs after a reply in Claude Code or Codex. It asks the assistant to carry on and write the note
 only when all of these hold:
   - the person's latest message sounds like they are stopping for now;
   - the session is in a git project where real work happened (uncommitted changes,
@@ -34,17 +34,35 @@ def latest_person_message(transcript_path):
                     entry = json.loads(line)
                 except ValueError:
                     continue
-                if entry.get("type") != "user" or entry.get("isMeta"):
-                    continue  # skill text and other injected content are marked isMeta
-                origin = (entry.get("origin") or {}).get("kind")
-                if origin not in (None, "human"):
-                    continue  # messages from other agents, task notices and so on
-                content = (entry.get("message") or {}).get("content")
+                if not isinstance(entry, dict) or entry.get("isMeta"):
+                    continue
+                payload = entry.get("payload") or {}
+                if not isinstance(payload, dict):
+                    continue
+                if entry.get("type") == "user":
+                    origin = entry.get("origin") or {}
+                    message = entry.get("message") or {}
+                    if not isinstance(origin, dict) or origin.get("kind") not in (None, "human"):
+                        continue
+                    if not isinstance(message, dict):
+                        continue
+                    content = message.get("content")
+                elif entry.get("type") == "event_msg" and payload.get("type") == "user_message":
+                    content = payload.get("message")
+                elif (entry.get("type") == "response_item" and payload.get("type") == "message"
+                      and payload.get("role") == "user"):
+                    content = payload.get("content")
+                else:
+                    continue
                 if isinstance(content, list):
-                    texts = [c.get("text", "") for c in content if isinstance(c, dict) and c.get("type") == "text"]
-                    content = " ".join(texts) if texts else None
+                    content = " ".join(c["text"] for c in content if isinstance(c, dict)
+                                       and c.get("type") in ("text", "input_text")
+                                       and isinstance(c.get("text"), str))
                 if isinstance(content, str):
                     text = re.sub(r"<system-reminder>.*?</system-reminder>", "", content, flags=re.DOTALL).strip()
+                    if text.startswith(("# AGENTS.md instructions for ", "<environment_context>",
+                                        "<skill>", "<turn_aborted>", "<subagent_notification>")):
+                        continue
                     if text:
                         last = text
     except OSError:
@@ -98,8 +116,11 @@ def main():
                 return 0
 
     os.makedirs(state_dir, exist_ok=True)
-    with open(marker, "w") as f:
-        f.write(str(int(time.time())))
+    try:
+        with open(marker, "x") as f:
+            f.write(str(int(time.time())))
+    except FileExistsError:
+        return 0
     print(json.dumps({
         "decision": "block",
         "reason": (

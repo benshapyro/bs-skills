@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
-import { existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync } from 'node:fs';
+import { chmodSync, existsSync, mkdtempSync, mkdirSync, rmSync, writeFileSync, symlinkSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -181,4 +181,18 @@ test('linked instruction files are read once and links to private or outside fil
   assert.equal(safeRead(dir, 'GEMINI.md'), null);
   symlinkSync('../outside.md', join(dir, 'AGENTS.override.md'));
   assert.equal(safeRead(dir, 'AGENTS.override.md'), null);
+});
+
+test('safeguards follow the hooks path Git uses, and need an executable file', t => {
+  const { dir, run } = fixture(t, { 'hooks/pre-commit': '#!/bin/sh\n', 'hooks/pre-push': '#!/bin/sh\n', '.husky/pre-push': 'npm test' });
+  chmodSync(join(dir, 'hooks/pre-commit'), 0o755);
+  chmodSync(join(dir, 'hooks/pre-push'), 0o644);
+  // Set it both times: this machine may have a global hooks path.
+  execFileSync('git', ['-C', dir, 'config', 'core.hooksPath', join(dir, 'none')]);
+  assert.match(run(), /- pre-commit: absent/);
+  execFileSync('git', ['-C', dir, 'config', 'core.hooksPath', join(dir, 'hooks')]);
+  const out = run();
+  assert.match(out, /- pre-commit: executable/);
+  assert.match(out, /- commit-msg: absent/);
+  assert.match(out, /- pre-push: absent or not executable\n  A Husky file exists/);
 });

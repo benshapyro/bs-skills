@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Read-only repository inventory. Instruction discovery estimates startup, never proves delivery.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync, readlinkSync } from 'node:fs';
+import { accessSync, constants, existsSync, lstatSync, readFileSync, readlinkSync, statSync } from 'node:fs';
 import { basename, dirname, join, resolve, relative, isAbsolute, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { mapping, workflowReport } from './inventory-workflows.mjs';
@@ -88,6 +88,26 @@ function scope(text) {
 export function loadsAtStartup(f, text) {
   return ['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md'].includes(f) ||
     (f.startsWith('.claude/rules/') && scope(text) === 'no');
+}
+
+/** Where Git really looks. Leaves out gitFlags, whose hooksPath override would hide the repo's own hooks. */
+function gitPath(repo, args) {
+  const r = spawnSync('git', ['-C', repo, 'rev-parse', '--path-format=absolute', ...args], { env, encoding: 'utf8' });
+  return r.status === 0 ? r.stdout.trim() : '';
+}
+
+function safeguards(repo) {
+  const out = ['## Effective safeguards', ''];
+  // Resolve the path Git actually uses, including overrides shared by linked worktrees.
+  for (const name of ['pre-commit', 'commit-msg', 'pre-push']) {
+    const path = gitPath(repo, ['--git-path', 'hooks/' + name]);
+    let ready = false;
+    try { if (path && statSync(path).isFile()) { accessSync(path, constants.X_OK); ready = true; } } catch { /* not ready */ }
+    out.push('- ' + name + ': ' + (ready ? 'executable' : 'absent or not executable'));
+    if (!ready && existsSync(join(repo, '.husky', name))) out.push('  A Husky file exists. Verify the effective hook chain.');
+  }
+  out.push('These are routing checks. A file on disk alone does not establish enforcement.', '');
+  return out;
 }
 
 function gitIgnored(repo, f) {
@@ -185,6 +205,8 @@ function main() {
     process.exit(1);
   }
   const out = [`# Agent-ready inventory: ${basename(repo)}`, '', `Tracked files: ${tracked.length}`, ''];
+
+  out.push(...safeguards(repo));
 
   // 1. Instruction files
   out.push('## Instruction files', '', 'Dead references are candidates: a shorthand path, a sibling repo or a local-only file also shows here. Check each before calling it stale.', '', '| File | Lines | Chars | paths: | Dead references |', '|---|---|---|---|---|');

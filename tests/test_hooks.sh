@@ -1,6 +1,6 @@
 #!/bin/bash
 # Checks the two hooks without running Claude: ./tests/test_hooks.sh
-# The reminder must fire in one situation and stay silent in five others.
+# Check both transcript formats, repeated calls and non-human inputs.
 set -u
 here="$(cd "$(dirname "$0")/.." && pwd)"
 nudge="$here/plugins/learning-loop/hooks/handover_nudge.py"
@@ -24,6 +24,15 @@ rm -rf docs
 say "Now add the VAT column please." s5
 printf '{"type":"user","isMeta":true,"message":{"role":"user","content":[{"type":"text","text":"Base directory for this skill... write the handover note"}]}}\n' >> "$tmp/s5.jsonl"
 expect "skill text that mentions handover notes" silent "$(run s5)"
+printf '%s\n' '{"type":"event_msg","payload":{"type":"user_message","message":"done for today"}}' > "$tmp/s6.jsonl"
+expect "Codex user event" block "$(run s6)"
+expect "Codex same session" silent "$(run s6)"
+printf '%s\n' '{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"done for the day"}]}}' > "$tmp/s7.jsonl"
+expect "Codex response item" block "$(run s7)"
+printf '%s\n' '{"type":"response_item","payload":{"type":"message","role":"assistant","content":[{"type":"text","text":"done for today"}]}}' '{"type":"response_item","payload":{"type":"message","role":"user","content":[{"type":"input_text","text":"# AGENTS.md instructions for example: write a handover note"}]}}' > "$tmp/s8.jsonl"
+expect "ignore assistant and injected instructions" silent "$(run s8)"
+printf '%s\n' '{"type":"event_msg","payload":{"type":"user_message","message":"done for today"}}' '{"type":"event_msg","payload":{"type":"user_message","message":"actually keep going"}}' > "$tmp/s9.jsonl"
+expect "latest person request wins" silent "$(run s9)"
 git checkout -q a.txt
 say "ok I'm stopping here" s4; expect "no work done" silent "$(run s4)"
 out="$(/usr/bin/python3 "$here/plugins/learning-loop/hooks/compact_keep.py" </dev/null)"
