@@ -91,7 +91,7 @@ For documents other than decision records, when a document is finished or replac
 
 ## Client and private work
 
-- Keep client details with the intended audience by default. Share only with authorization. Check unclear recipients before sharing.
+- A client's material stays in that client's project.
 - Each project is asked once whether handovers are committed. Git records the answer: tracked means committed, ignored through `.git/info/exclude` means private, and neither means ask.
 - On a private project, a cloud session returns its handover in its final message.
 
