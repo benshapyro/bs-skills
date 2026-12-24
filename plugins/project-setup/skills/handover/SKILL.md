@@ -2,16 +2,16 @@
 name: handover
 description: Read and write session handover notes in a project's docs/handovers/ folder so the next session, in any AI tool, on any machine or by another person, starts straight away without re-explaining or redoing work. Use at the start of work in a project that has handover notes, or on "pick up where we left off", "what's the state of this", "continue from last time". Use at the end on "write the handover", "handover note", "wrap up", "we're done for today", "I'm stopping here", or when a hook reminds you; offer one if real work happened and the person is leaving. Use mid-session on "remember this for the handover" or when a lesson happens. Not for personal or machine-wide to-dos, meeting notes, changelogs, decision records, or a project's permanent docs.
 metadata:
-  version: "1.6"
+  version: "2.0"
 ---
 
 # Handover
 
 A session ends and its memory goes with it. A handover is the one file that lets a stranger carry on: where things stand, why, and what went wrong. A weekly review reads the "what went wrong" part, so honest lessons matter more than tidy ones.
 
-Notes live in `docs/handovers/` at the project root (create it if missing), one new file per note: `YYYY-MM-DD-topic.md`, adding `-HHMM` (then `-HHMMSS`) if the name is taken. Never overwrite or edit an old note; write a new one that replaces it. Template and example: `references/note-template.md`.
+Notes live in `docs/handovers/` at the project root (create it once the person has asked for a note or said yes to one), one new file per note: `YYYY-MM-DD-topic.md`, adding `-HHMM` (then `-HHMMSS`) if the name is taken. Never overwrite or edit an old note; write a new one that replaces it. Template and example: `references/note-template.md`.
 
-Write a note when the person says they are stopping or asks for one. A long thread that commits to the project also writes one when a piece of work is merged and the thread moves on to something else, and at the end of each day it runs past, so no stretch of work goes unrecorded. Finishing a step or a task is not the cue, and neither is their answer about how notes are saved: note that answer and keep working. If work carries on after a note, the next note replaces it; don't write one per step.
+In a project that keeps notes, write one when the person says they are stopping. In any project, write one when they ask. A long thread that commits to the project also writes one when a piece of work is merged and the thread moves on to something else, and at the end of each day it runs past, so no stretch of work goes unrecorded. Finishing a step or a task is not the cue, and neither is their answer about how notes are saved: note that answer and keep working. If work carries on after a note, the next note replaces it; don't write one per step.
 
 ## Starting a session
 
@@ -21,6 +21,22 @@ Write a note when the person says they are stopping or asks for one. A long thre
 4. Several notes from one day usually mean parallel sessions. List them and act only on your topic.
 5. Re-run the commands behind its "verified" claims before relying on them, and report anything that no longer matches. If the note is over a week old, recheck every claim.
 6. Before asking the person anything, check what the files, history and tests can answer. Then ask only what only they know, starting with the person's steps the note lists as pending: whether each is done, and how it came out. Don't assume either way. While you wait for answers, get on with work no answer can change.
+
+## Offering a note
+
+Most people just leave, so the reminder that comes with this skill also runs when a session starts. It tells you when an earlier session did real work and left no note. Do what the person asked first, then offer at the end of that reply.
+
+- **They know handovers:** one sentence. "The last session changed 6 files and left no handover note. Want me to write one from the saved changes?"
+- **They don't, and the project has no notes:** say what it is, why it helps and where it goes, then ask. "This project doesn't have handover notes yet. A handover note is a short page saying what got done, what's left and what to watch out for, so the next session doesn't start from zero. I'd save it in this project's `docs/handovers/` folder. Want one?"
+- **They don't, but the project has notes:** say the notes are there and what they're for, in a sentence or two, and use the latest one to catch them up.
+
+Asking is the point: never create the folder or a first note without a yes. Ask once. No answer means no. If they want the reminders off, run `git config handover.reminders off` in the project; `git config --unset handover.reminders` turns them back on.
+
+### A note for an earlier session
+
+Rebuild it from what was saved: the commits and uncommitted changes from that session, any pull request, and that conversation if it's still on this computer (the reminder gives its location). Read only that conversation. If changes from after it are mixed in, say so.
+
+Saved changes show what changed, not always why. Mark a reason `inferred` unless the conversation or a commit states it, and put what you can't tell under **unknown**. Say in the note that it was written afterwards, and from what. Then ask the person the one or two things only they would know.
 
 ## During the session
 

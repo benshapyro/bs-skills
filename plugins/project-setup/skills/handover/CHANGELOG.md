@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.0 — 2026-12-24 14:34 PST
+
+People rarely say they're stopping; they just leave. In 53 real Claude Code sessions, none ended with a goodbye, so a reminder that waited for one almost never fired. The reminder now also runs when a session starts, and offers a note for earlier work that has none. From Ben's review on 24 Dec 2026.
+
+- Someone who hasn't met handovers gets a short explanation once. Someone who has gets one sentence.
+- A project with no notes is asked once. Nothing is created there without a yes, including when the person says goodbye. Before, a goodbye created the folder.
+- A project that keeps notes is asked at most once a day.
+- Automated runs and subagents are left alone, and `git config handover.reminders off` turns the reminders off in a project.
+- New section on rebuilding a note for an earlier session, and marking what can only be inferred.
+
+Decision: remember each session's unfinished work in small files on the person's computer. Options: that; compare the newest note with the commit history; write a note automatically as the session closes. Reason: history can't tell an AI session's work from a pull, and nothing can ask a question once the person has left.
+
 ## 1.6 — 2026-12-24 14:34 PST
 
 The build-log skill was renamed lessons-log, on Ben's go (24 Dec 2026); the line that mentions the log follows.
