@@ -1,0 +1,125 @@
+# Software architecture, reliability, and engineering
+
+Specifying and reviewing code and systems: correctness, failure, change, and operations.
+
+- **Idempotency**: An operation that gives the same result whether run once or many times. _Reach for it when:_ Retries, duplicate requests, webhooks. _Don't confuse with:_ Exactly-once.
+- **Atomicity**: An operation that either completes fully or not at all, with no partial result visible. _Reach for it when:_ Operations that must not partially apply. _Don't confuse with:_ Idempotency.
+- **Linearizability**: A consistency guarantee where every operation appears to take effect at a single instant between its start and end, so the system behaves like a single up-to-date copy. _Reach for it when:_ Concurrent reads and writes across replicas. _Don't confuse with:_ Serializability, eventual consistency.
+- **Serializability**: A guarantee that concurrent transactions produce a result equal to some serial order of those transactions. _Reach for it when:_ Database transactions. _Don't confuse with:_ Linearizability.
+- **Eventual consistency**: A guarantee that, if no new updates happen, all copies will eventually agree; reads may be stale in the meantime. _Reach for it when:_ Distributed data that can be briefly stale. _Don't confuse with:_ Strong consistency.
+- **Strong consistency**: Reads always return the most recent completed write. _Reach for it when:_ Reads that must reflect the latest write. _Don't confuse with:_ Eventual consistency.
+- **Race condition**: A bug where the outcome depends on the timing or order of concurrent operations. _Reach for it when:_ Bugs that happen only sometimes depending on timing.
+- **Deadlock**: Two or more processes each waiting on a resource the other holds, so none can proceed. _Reach for it when:_ "it hangs forever". _Don't confuse with:_ Livelock.
+- **Livelock**: Processes keep changing state in response to each other but make no progress. _Reach for it when:_ Processes busy but making no progress. _Don't confuse with:_ Deadlock.
+- **Deadlock freedom**: The property that a system cannot reach a deadlock. _Reach for it when:_ Specifying concurrency correctness. _Don't confuse with:_ Liveness.
+- **Starvation**: A process never gets the resources it needs because others keep taking them. _Reach for it when:_ Processes never getting resources. _Don't confuse with:_ Livelock.
+- **Liveness**: The property that something good eventually happens, such as a request eventually being served. _Reach for it when:_ Specifying that progress eventually happens. _Don't confuse with:_ Safety.
+- **Safety (property)**: The property that something bad never happens, such as two processes never holding the same lock. _Reach for it when:_ Specifying that bad states never happen. _Don't confuse with:_ Liveness.
+- **Invariant**: A condition that must always hold true, such as a balance never going negative. _Reach for it when:_ Specifying correctness.
+- **Vacuously true**: A statement of the form "for all x, if P then Q" that is true because there is no x satisfying P, such as "all items in an empty list are valid". _Reach for it when:_ Logic and test edge cases.
+- **Determinism**: The same inputs and conditions always produce the same output. _Reach for it when:_ Replays, tests, debugging.
+- **Coupling**: How much one module depends on another; lower coupling makes changes safer. _Reach for it when:_ Modules too dependent on each other. _Don't confuse with:_ Cohesion.
+- **Cohesion**: How closely the parts inside one module belong together; high cohesion is desirable. _Reach for it when:_ Modules doing unrelated things. _Don't confuse with:_ Coupling.
+- **Separation of concerns**: Splitting a system so each part handles one concern. _Reach for it when:_ Code where unrelated logic is tangled together.
+- **Abstraction**: Hiding details behind a simpler interface. _Reach for it when:_ Hiding complexity behind an interface. _Don't confuse with:_ Leaky abstraction.
+- **Leaky abstraction**: An abstraction that exposes details it was meant to hide, forcing users to understand the internals. _Reach for it when:_ Having to understand internals to use a library correctly.
+- **Encapsulation**: Bundling data with the operations on it and restricting direct access. _Reach for it when:_ Protecting internal state from outside changes.
+- **Single source of truth**: Keeping each piece of data in one authoritative place, with everything else derived from it. _Reach for it when:_ Duplicated data drifting out of sync. _Don't confuse with:_ Derived state.
+- **Derived state**: Data computed from other data rather than stored separately. _Reach for it when:_ Values that should be computed, not stored. _Don't confuse with:_ Single source of truth.
+- **Immutability**: Data that is never changed after creation; changes produce new values. _Reach for it when:_ Bugs from shared data being changed unexpectedly.
+- **Pure function**: A function whose output depends only on its inputs and that has no side effects. _Reach for it when:_ Predictable, testable functions. _Don't confuse with:_ Side effect.
+- **Side effect**: Any change a function makes beyond returning a value, such as writing a file or changing shared state. _Reach for it when:_ Functions that change things beyond their return value.
+- **Referential transparency**: An expression can be replaced by its value without changing behavior. _Reach for it when:_ Reasoning about code by substituting values.
+- **Technical debt**: The future cost of shortcuts or compromises in code. _Reach for it when:_ Shortcuts that will cost time later.
+- **Refactoring**: Changing code's structure without changing its behavior. _Reach for it when:_ Improving structure without changing behavior. _Don't confuse with:_ Rewrite.
+- **Regression**: A change that breaks something that previously worked. _Reach for it when:_ Something that worked before now broken.
+- **Blast radius**: How much can be affected if a change or failure goes wrong. _Reach for it when:_ Deciding how much care or review a change needs.
+- **Backward compatibility**: New versions still work with older clients, data, or integrations. _Reach for it when:_ Changes that might break existing users or data.
+- **Breaking change**: A change that requires users of an API or system to update their code or data. _Reach for it when:_ Changes that require others to update.
+- **Deprecation**: Marking something as planned for removal while it still works. _Reach for it when:_ Phasing something out without breaking it immediately.
+- **Semantic versioning**: Version numbers major.minor.patch, where major signals breaking changes. _Reach for it when:_ Signaling whether a release is safe to upgrade to.
+- **API contract**: The agreed inputs, outputs, and behavior of an interface. _Reach for it when:_ Agreeing on interface behavior. _Don't confuse with:_ Schema.
+- **Schema**: A definition of the structure and types of data. _Reach for it when:_ Defining the shape of data.
+- **Migration**: A controlled change to data structure or storage, often with steps to move existing data. _Reach for it when:_ Changing database structure safely.
+- **Backfill**: Processing existing historical data to fill in new fields or systems. _Reach for it when:_ Filling new fields for existing records.
+- **Caching**: Storing results so they can be reused instead of recomputed or refetched. _Reach for it when:_ Speeding up repeated work. _Don't confuse with:_ Cache invalidation.
+- **Cache invalidation**: Deciding when cached data is stale and must be refreshed or removed. _Reach for it when:_ Showing stale data after updates.
+- **Memoization**: Caching a function's results by its inputs. _Reach for it when:_ Caching function results. _Don't confuse with:_ Caching.
+- **Pagination (API)**: Returning large result sets in smaller pages. _Reach for it when:_ Large API result sets. _Don't confuse with:_ Cursor pagination.
+- **Cursor pagination**: Paging by a pointer to the last item seen, which stays stable as data changes. _Reach for it when:_ Stable paging over changing data. _Don't confuse with:_ Offset pagination.
+- **Rate limiting**: Restricting how many requests a client can make in a time period. _Reach for it when:_ Protecting services from too many requests. _Don't confuse with:_ Throttling, backpressure.
+- **Backpressure**: A way for a slower consumer to signal a faster producer to slow down. _Reach for it when:_ Slow consumers overwhelmed by fast producers. _Don't confuse with:_ Rate limiting.
+- **Retry with backoff**: Retrying failed operations with increasing delays between attempts. _Reach for it when:_ Handling temporary failures. _Don't confuse with:_ Exponential backoff with jitter.
+- **Jitter**: Random variation added to retry delays so many clients don't retry at the same moment. _Reach for it when:_ Many clients retrying at the same moment.
+- **Circuit breaker**: Stopping calls to a failing dependency for a while, then testing whether it recovered. _Reach for it when:_ Failing dependencies causing cascading failures. _Don't confuse with:_ Retry.
+- **Timeout**: A limit on how long to wait for an operation before giving up. _Reach for it when:_ Requests hanging indefinitely.
+- **Fail fast**: Detecting and reporting errors immediately instead of continuing in a bad state. _Reach for it when:_ Catching errors early. _Don't confuse with:_ Fail silently.
+- **Fail-safe / fail-closed**: On failure, defaulting to the safer state, such as denying access. _Reach for it when:_ Choosing safe behavior on failure. _Don't confuse with:_ Fail-open.
+- **Fallback**: An alternative behavior used when the preferred one fails. _Reach for it when:_ Providing an alternative when something fails. _Don't confuse with:_ Graceful degradation.
+- **Redundancy (fault tolerance)**: Extra components that take over if one fails. _Reach for it when:_ Removing single points of failure.
+- **Single point of failure**: A component whose failure brings down the whole system. _Reach for it when:_ Finding what could take the whole system down.
+- **Fault tolerance**: The ability to keep operating correctly when parts fail. _Reach for it when:_ Systems that keep working despite failures. _Don't confuse with:_ High availability.
+- **High availability**: A system designed to stay operational a very high percentage of the time. _Reach for it when:_ Requiring a system to stay up.
+- **Observability**: The ability to understand a system's internal state from its outputs, such as logs, metrics, and traces. _Reach for it when:_ Diagnosing problems in production. _Don't confuse with:_ Monitoring.
+- **Monitoring**: Tracking known metrics and alerting on known problems. _Reach for it when:_ Watching known metrics. _Don't confuse with:_ Observability.
+- **Structured logging**: Logs written as machine-readable records with fields, rather than free text. _Reach for it when:_ Logs that are hard to search or analyze.
+- **Distributed tracing**: Following a request across services to see where time is spent and where it fails. _Reach for it when:_ Finding where requests slow down across services. _Don't confuse with:_ Trace (agent).
+- **Health check**: An endpoint or probe that reports whether a service is working. _Reach for it when:_ Detecting whether a service is up.
+- **Latency percentiles (p50, p95, p99)**: Response times below which a given percentage of requests fall; tail percentiles reveal slow outliers that averages hide. _Reach for it when:_ Averages hiding slow requests. _Don't confuse with:_ Average latency.
+- **Throughput**: The amount of work a system handles per unit of time. _Reach for it when:_ Measuring capacity. _Don't confuse with:_ Latency.
+- **Bottleneck**: The part of a system that limits overall performance. _Reach for it when:_ Finding what limits performance.
+- **Horizontal vs vertical scaling**: Adding more machines versus making one machine bigger. _Reach for it when:_ Deciding how to handle more load.
+- **Sharding**: Splitting data across multiple databases or servers. _Reach for it when:_ Scaling data storage. _Don't confuse with:_ Partitioning.
+- **Load balancing**: Distributing requests across multiple servers. _Reach for it when:_ Spreading traffic across servers.
+- **Queue**: A buffer that holds tasks to be processed later, decoupling producers from consumers. _Reach for it when:_ Processing work asynchronously. _Don't confuse with:_ Pub/sub.
+- **Pub/sub**: A messaging pattern where publishers send events and subscribers receive them without knowing each other. _Reach for it when:_ Decoupling event producers and consumers. _Don't confuse with:_ Event bus.
+- **Event-driven architecture**: Components communicate by producing and reacting to events. _Reach for it when:_ Components that should react to changes without tight coupling.
+- **Webhook**: An HTTP callback sent to another system when an event happens. _Reach for it when:_ Getting notified of events instead of checking. _Don't confuse with:_ Polling.
+- **Polling**: Repeatedly asking a system whether something changed. _Reach for it when:_ Checking for changes repeatedly. _Don't confuse with:_ Webhook.
+- **Optimistic concurrency control**: Allowing concurrent edits and detecting conflicts at save time, often with version numbers. _Reach for it when:_ Handling concurrent edits. _Don't confuse with:_ Locking.
+- **Optimistic locking**: Rejecting an update if the data changed since it was read. _Reach for it when:_ Preventing lost updates. _Don't confuse with:_ Pessimistic locking.
+- **Feature flag**: A switch that turns a feature on or off without redeploying. _Reach for it when:_ Releasing code without enabling it. _Don't confuse with:_ Canary release.
+- **Canary release**: Releasing a change to a small subset of users first to detect problems. _Reach for it when:_ Reducing risk of a bad release. _Don't confuse with:_ Blue-green deployment.
+- **Blue-green deployment**: Running two identical environments and switching traffic from the old to the new. _Reach for it when:_ Zero-downtime releases. _Don't confuse with:_ Canary release.
+- **Rollback**: Returning to a previous working version or state after a bad change, such as a bad deploy or an optimistic update the server rejected. _Reach for it when:_ Recovering from a bad deploy, or undoing an instant on-screen change when the server says no.
+- **CI/CD**: Automatically building, testing, and deploying code changes. _Reach for it when:_ Automating builds, tests, and deploys.
+- **Unit test**: A test of a small piece of code in isolation. _Reach for it when:_ Testing small pieces of code. _Don't confuse with:_ Integration test.
+- **Integration test**: A test that checks several parts working together. _Reach for it when:_ Testing components together. _Don't confuse with:_ End-to-end test.
+- **End-to-end test**: A test that exercises a full user flow through the real system. _Reach for it when:_ Verifying a full user flow.
+- **Test double / mock**: A stand-in for a dependency in tests. _Reach for it when:_ Isolating code from dependencies in tests.
+- **Flaky test**: A test that passes and fails without code changes. _Reach for it when:_ Tests that fail intermittently.
+- **Smoke test (software)**: A quick check that the basic functions work after a build or deploy. _Reach for it when:_ Quickly checking a build works. _Don't confuse with:_ Smoke test (validation).
+- **Property-based testing**: Generating many inputs to check that stated properties always hold. _Reach for it when:_ Testing invariants across many inputs. _Don't confuse with:_ Example-based tests.
+- **Fuzzing**: Feeding random or malformed inputs to find crashes and bugs. _Reach for it when:_ Finding crashes with unexpected inputs.
+- **Code smell**: A surface sign that may indicate a deeper design problem. _Reach for it when:_ Code that looks suspicious but isn't clearly broken.
+- **Premature optimization**: Optimizing before knowing it matters, often adding complexity for little gain. _Reach for it when:_ Optimizing before measuring.
+- **YAGNI**: "You aren't gonna need it": don't build features or flexibility until they are needed. _Reach for it when:_ Resisting speculative features.
+- **KISS**: Keep it simple: prefer the simplest solution that works. _Reach for it when:_ Choosing simplicity.
+- **DRY**: Don't repeat yourself: each piece of knowledge should have one authoritative representation. _Reach for it when:_ Removing duplicated logic. _Don't confuse with:_ Premature abstraction.
+- **Least privilege**: Giving each user or component only the access it needs. _Reach for it when:_ Limiting access for safety.
+- **Defense in depth**: Using multiple layers of security controls so one failure doesn't compromise the system. _Reach for it when:_ Relying on one security control.
+- **Secrets management**: Storing and providing credentials securely instead of in code. _Reach for it when:_ Credentials appearing in code or config.
+- **Input validation**: Checking incoming data before using it. _Reach for it when:_ Rejecting bad input. _Don't confuse with:_ Sanitization.
+- **Sanitization**: Cleaning input to remove dangerous content. _Reach for it when:_ Removing dangerous content from input. _Don't confuse with:_ Validation.
+- **Authentication vs authorization**: Authentication verifies who someone is; authorization decides what they are allowed to do. _Reach for it when:_ Confusing login with permissions.
+- **CORS**: A browser mechanism controlling which origins may request resources from a server. _Reach for it when:_ Browser errors about cross-origin requests.
+- **CSRF**: An attack that tricks a user's browser into sending unwanted requests to a site where they are logged in. _Reach for it when:_ Protecting logged-in users from forged requests. _Don't confuse with:_ XSS.
+- **XSS**: An attack that injects malicious scripts into pages viewed by other users. _Reach for it when:_ Protecting users from injected scripts. _Don't confuse with:_ CSRF.
+- **SQL injection**: An attack that inserts malicious SQL through untrusted input. _Reach for it when:_ Untrusted input used in database queries.
+- **Dependency injection**: Providing a component's dependencies from outside rather than creating them inside. _Reach for it when:_ Making code easier to test by passing in dependencies.
+- **Monolith vs microservices**: One deployable application versus many independently deployable services. _Reach for it when:_ Choosing system structure.
+- **Modular monolith**: A single deployable application organized into well-separated modules. _Reach for it when:_ Wanting modularity without distributed-system overhead.
+- **State machine**: Modeling behavior as states and transitions between them. _Reach for it when:_ Complex UI or workflow states. _Don't confuse with:_ Finite state machine.
+- **Optimistic update**: Applying a change locally before the server confirms it. _Reach for it when:_ Updating data before server confirmation. _Don't confuse with:_ Optimistic UI.
+- **Hydration**: Attaching client-side JavaScript behavior to server-rendered HTML. _Reach for it when:_ Server-rendered pages that misbehave on the client.
+- **Server-side rendering (SSR)**: Generating HTML on the server for each request. _Reach for it when:_ Rendering pages on the server. _Don't confuse with:_ Static site generation.
+- **Static site generation (SSG)**: Generating HTML at build time. _Reach for it when:_ Pre-rendering pages at build time. _Don't confuse with:_ SSR.
+- **Bundle size**: The amount of JavaScript and assets sent to the browser. _Reach for it when:_ Slow page loads from large JavaScript.
+- **Tree shaking**: Removing unused code from a bundle during build. _Reach for it when:_ Reducing bundle size.
+- **Lazy loading**: Loading code or content only when needed. _Reach for it when:_ Deferring code or images until needed.
+- **Core Web Vitals**: Google's user-experience metrics for loading (LCP), responsiveness (INP), and visual stability (CLS). _Reach for it when:_ Measuring real-user page experience.
+- **Edge case**: An unusual or extreme input or situation at the boundary of normal operation. _Reach for it when:_ Testing unusual inputs. _Don't confuse with:_ Happy path.
+- **Happy path**: The normal flow where everything goes as expected. _Reach for it when:_ Describing the normal flow. _Don't confuse with:_ Edge case.
+- **Definition of done**: The agreed criteria a piece of work must meet to be considered complete. _Reach for it when:_ Agreeing when work is complete.
+- **Acceptance criteria**: Specific conditions a feature must satisfy to be accepted. _Reach for it when:_ Specifying what a feature must do to be accepted.
+- **Architecture decision record (ADR)**: A short document recording a decision, its context, alternatives, and consequences. _Reach for it when:_ Recording why a technical decision was made.

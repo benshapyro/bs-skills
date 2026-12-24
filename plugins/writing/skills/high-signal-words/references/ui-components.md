@@ -1,0 +1,71 @@
+# UI components and patterns
+
+Naming the thing on screen: components, overlays, states.
+
+- **Bottom sheet**: A panel that slides up from the bottom edge of the screen, usually over the current content, and can often be dragged down to close. _Reach for it when:_ "a popup from the bottom". _Don't confuse with:_ Modal dialog.
+- **Modal dialog**: A window that appears on top of the page and blocks interaction with everything behind it until it is closed or answered. _Reach for it when:_ You want the user to deal with something before continuing. _Don't confuse with:_ Non-modal dialog, popover, bottom sheet.
+- **Non-modal dialog**: A dialog that stays open while the user keeps working with the rest of the page. _Reach for it when:_ "a popup that doesn't block the page".
+- **Alert dialog**: A modal dialog that interrupts the user to convey important information or ask them to confirm an action, and must be responded to before continuing. _Reach for it when:_ Confirming deletes. _Don't confuse with:_ Confirmation dialog.
+- **Popover**: A small floating panel anchored to the element that opened it, usually closed by clicking outside. _Reach for it when:_ "a little box that pops up next to the button". _Don't confuse with:_ Tooltip (not interactive), modal.
+- **Tooltip**: A short text label that appears on hover or focus to explain a control; it is not interactive. _Reach for it when:_ "a hint when you hover". _Don't confuse with:_ Popover, hover card.
+- **Hover card**: A preview card that appears when hovering a link or avatar and can contain rich content and links. _Reach for it when:_ "show a preview when I hover their name". _Don't confuse with:_ Tooltip.
+- **Toast / snackbar**: A brief, non-blocking message that appears, usually at an edge, and disappears on its own. _Reach for it when:_ "a little confirmation message". _Don't confuse with:_ Banner, alert.
+- **Banner**: A message bar placed in the page layout that stays until dismissed or resolved. _Reach for it when:_ Site-wide notices, errors that persist. _Don't confuse with:_ Toast.
+- **Drawer / side sheet**: A panel that slides in from the side edge of the screen. _Reach for it when:_ "a menu that slides in from the side". _Don't confuse with:_ Bottom sheet.
+- **Action sheet**: A list of actions for the current item that slides up from the bottom, common on mobile. _Reach for it when:_ "options for this item" on mobile.
+- **Context menu**: A menu opened by right-click or long-press that offers actions for the item under the pointer. _Reach for it when:_ "right-click menu".
+- **Dropdown menu**: A menu of actions or links opened from a button. _Reach for it when:_ A button that reveals a list of actions. _Don't confuse with:_ Listbox, combobox.
+- **Split button**: A main action button with an attached arrow that opens related alternative actions. _Reach for it when:_ "Save, with other save options".
+- **Segmented control**: A row of joined buttons where exactly one option is selected, used to switch views or modes. _Reach for it when:_ "tabs that look like a switch". _Don't confuse with:_ Tabs (tabs switch content panels; segmented controls can also set a value).
+- **Tabs**: A set of labels that each show a different panel of content in the same area. _Reach for it when:_ Switching between panels of content. _Don't confuse with:_ Segmented control.
+- **Accordion / disclosure**: A heading that expands and collapses the content under it. _Reach for it when:_ "sections that open and close".
+- **Combobox**: A text input combined with a list of suggestions that filters as you type. _Reach for it when:_ "a dropdown you can type into". _Don't confuse with:_ Select, autocomplete.
+- **Autocomplete**: Suggestions offered as the user types, which can complete or fill the input. _Reach for it when:_ Helping users finish typing. _Don't confuse with:_ Combobox, typeahead.
+- **Listbox**: A list where the user selects one or more options, always visible rather than opened from a button. _Reach for it when:_ Choosing from a list that stays visible. _Don't confuse with:_ Dropdown.
+- **Command palette**: A keyboard-opened search box that finds and runs commands or navigates anywhere in the app. _Reach for it when:_ "Cmd-K search", "quick actions". _Don't confuse with:_ Search bar.
+- **Stepper (input)**: A numeric field with plus and minus buttons to increase or decrease the value. _Reach for it when:_ Quantity pickers. _Don't confuse with:_ Stepper (progress).
+- **Stepper (progress)**: A row of numbered steps showing where the user is in a multi-step process. _Reach for it when:_ Checkout or wizard progress. _Don't confuse with:_ Stepper (input).
+- **Slider**: A control for picking a value by dragging a handle along a track. _Reach for it when:_ Picking a value along a range. _Don't confuse with:_ Range slider.
+- **Range slider**: A slider with two handles that selects a minimum and maximum. _Reach for it when:_ Price filters.
+- **Toggle / switch**: A control that turns one setting on or off and takes effect immediately. _Reach for it when:_ An on/off setting. _Don't confuse with:_ Checkbox (usually submitted with a form).
+- **Chip / tag**: A small labeled element used for filters, selections, or categories, often removable. _Reach for it when:_ "little pills showing the selected filters".
+- **Badge**: A small marker on an element showing a count or status, such as unread messages. _Reach for it when:_ Showing a count or status on an item. _Don't confuse with:_ Chip.
+- **Avatar**: An image or initials representing a person or account. _Reach for it when:_ Showing who a person or account is in a list or comment.
+- **Breadcrumbs**: A trail of links showing where the current page sits in the hierarchy. _Reach for it when:_ "show where I am in the site". _Don't confuse with:_ Stepper.
+- **Pagination**: Splitting a long list into numbered pages. _Reach for it when:_ Long lists that are hard to scroll through. _Don't confuse with:_ Infinite scroll, "load more".
+- **Infinite scroll**: Loading more items automatically as the user scrolls to the end. _Reach for it when:_ Feeds that load continuously. _Don't confuse with:_ Pagination (better when users need to find or return to items).
+- **Load more**: A button that appends the next batch of items to the list. _Reach for it when:_ A middle ground between pagination and infinite scroll.
+- **Carousel**: A set of items shown a few at a time that the user pages through horizontally. _Reach for it when:_ Showing a few items at a time horizontally. _Don't confuse with:_ Gallery.
+- **Lightbox**: A full-screen overlay for viewing an image or media larger, with the page dimmed behind. _Reach for it when:_ Viewing an image larger without leaving the page.
+- **Data table**: A table for scanning, sorting, and comparing rows of structured data. _Reach for it when:_ Scanning and comparing rows of data. _Don't confuse with:_ Data grid.
+- **Data grid**: A table that also supports editing, selection, resizing, and other spreadsheet-like actions. _Reach for it when:_ Editable, spreadsheet-like tables. _Don't confuse with:_ Data table.
+- **Sticky header**: A header or column that stays visible while the rest of the content scrolls. _Reach for it when:_ "keep the column names visible".
+- **Frozen column**: A table column that stays in place while the rest scrolls horizontally. _Reach for it when:_ Wide tables where the row labels scroll away.
+- **Master–detail / list–detail**: A layout with a list on one side and the selected item's details on the other. _Reach for it when:_ Inbox-style layouts.
+- **Sidebar / navigation rail**: A vertical navigation column, narrow (rail) or wide (sidebar). _Reach for it when:_ Vertical navigation on larger screens. _Don't confuse with:_ Bottom navigation.
+- **Bottom navigation**: A bar of top-level destinations along the bottom of a mobile screen. _Reach for it when:_ Top-level navigation on phones. _Don't confuse with:_ Tab bar.
+- **Floating action button**: A prominent circular button floating above content for the screen's main action. _Reach for it when:_ The single main action on a mobile screen.
+- **Overflow menu**: A menu (often a "…" or kebab icon) holding secondary actions that don't fit on screen. _Reach for it when:_ Too many actions crowding a toolbar.
+- **Kebab / meatball menu**: The icon of three vertical (kebab) or horizontal (meatball) dots that opens an overflow menu. _Reach for it when:_ Naming the "three dots" icon.
+- **Empty state**: The screen shown when there is no content yet, ideally explaining why and what to do next. _Reach for it when:_ "what shows when the list is empty". _Don't confuse with:_ No-results state.
+- **No-results state**: The screen shown when a search or filter returns nothing, distinct from having no data at all. _Reach for it when:_ Searches or filters that return nothing. _Don't confuse with:_ Empty state.
+- **Skeleton screen**: A placeholder shaped like the coming content, shown while it loads. _Reach for it when:_ "a loading placeholder that looks like the page". _Don't confuse with:_ Spinner.
+- **Spinner**: A small animated indicator showing that something is loading, without hinting at the content. _Reach for it when:_ Short waits where the layout isn't known. _Don't confuse with:_ Skeleton screen.
+- **Progress bar**: An indicator showing how much of a task is complete. _Reach for it when:_ Showing how far a task has gotten. _Don't confuse with:_ Progress indicator (indeterminate).
+- **Inline validation**: Checking a form field and showing errors as the user fills it in, not only on submit. _Reach for it when:_ Catching form errors as the user types. _Don't confuse with:_ Error summary.
+- **Error summary**: A list of all form errors at the top of a form, linking to each field. _Reach for it when:_ Long forms with several errors on submit. _Don't confuse with:_ Inline validation.
+- **Helper text**: Short guidance under a field explaining what to enter. _Reach for it when:_ Explaining what to enter in a field. _Don't confuse with:_ Placeholder.
+- **Placeholder text**: Hint text inside an empty field that disappears when typing; it should not replace a label. _Reach for it when:_ Reviewing fields that rely on placeholder instead of a label. _Don't confuse with:_ Label.
+- **Floating label**: A field label that starts inside the field and moves up when the field is focused or filled. _Reach for it when:_ Saving space while keeping a visible label. _Don't confuse with:_ Placeholder.
+- **Input mask**: Formatting applied to input as it is typed, such as phone numbers or card numbers. _Reach for it when:_ Formatting input as it is typed. _Don't confuse with:_ Forgiving format.
+- **Character counter**: A count of characters typed, often against a limit. _Reach for it when:_ Inputs with length limits.
+- **Date picker**: A calendar control for choosing a date. _Reach for it when:_ Choosing dates. _Don't confuse with:_ Date range picker.
+- **Coach mark**: A one-time visual hint pointing at a feature to teach it. _Reach for it when:_ Pointing out a feature once. _Don't confuse with:_ Tooltip, onboarding tour.
+- **Onboarding checklist**: A list of setup tasks shown to new users, often with progress. _Reach for it when:_ Guiding new users through setup tasks. _Don't confuse with:_ Onboarding tour.
+- **Bulk actions**: Selecting several rows and applying one action to all of them. _Reach for it when:_ Doing the same thing to many rows.
+- **Inline edit**: Editing content in place, without opening a separate form or page. _Reach for it when:_ Quick edits without opening a form.
+- **Drag handle**: A visible grip showing that an item can be dragged. _Reach for it when:_ Making draggable items discoverable.
+- **Drop zone**: An area that accepts a dragged item or file. _Reach for it when:_ Drag-and-drop uploads or arranging.
+- **Diff viewer**: A view showing what changed between two versions of text or code. _Reach for it when:_ Reviewing what changed between versions.
+- **Minimap**: A small overview of a large document, canvas, or map showing where the current view is. _Reach for it when:_ Navigating large canvases, maps, or long documents.
+- **Kanban board**: Columns of cards representing stages, where cards move between columns. _Reach for it when:_ Tracking work across stages.
