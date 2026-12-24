@@ -2,7 +2,7 @@
 
 Worked hooks from the runs of this skill, made generic. They are examples to adapt to the repo's own language, paths and checks, not files to paste. Check the hook input format against the current Claude Code docs first.
 
-Contents: wiring in settings; the shell tripwire; the push-to-default-branch check; check after each edit and the reminder; cases to pin as tests; known limits.
+Contents: wiring in settings; the shell tripwire; the push-to-default-branch check; check after each edit and the done-gate; cases to pin as tests; known limits.
 
 The first two were smoke-tested in this generic form in a scratch repo in November 2026, with the cases listed at the end.
 
@@ -249,29 +249,34 @@ The examples below test only the main-branch matcher. “Allow” means this one
 
 What it will not catch: git config that routes a plain push to main (`remote.origin.push=HEAD:refs/heads/main`), aliases, or a script file that pushes. Say so in the file header; only branch protection on the server closes those.
 
-## Immediate feedback only
+## Check after each edit, and done-gate: `scripts/hook-check.sh`
 
-The Stop event can give one follow-up reminder. It cannot certify completion. Replace the old Stop example with separate whole-task verification from `delivery.md`. For an edit, use this pattern in a tested hook.
+One script serves both events. Set `CHECK` to the repo's own fast check and `SCOPE_RE` to the folders it applies to. The done-gate sends the agent back once when a changed or new file fails. It cannot certify the whole task: it does not see work already committed, so finish with the comparison in `delivery.md` as well.
 
 ```bash
 #!/usr/bin/env bash
 # PostToolUse (Edit|Write): runs the project's fast check on the one file just edited.
-# Quick feedback only. Final checks must include commits since the task began.
+# Stop: runs it on every changed or new file, so the agent is sent back when one fails.
+# It does not see work already committed. Check the whole task separately at the end.
 # Exit 2 with the findings on stderr. Exit 0 means nothing to report.
 set -u
 INPUT=$(cat)
+
+field() { printf '%s' "$INPUT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);const v=process.argv[1].split(".").reduce((o,k)=>o&&o[k],j);process.stdout.write(v==null?"":String(v))}catch{}})' "$1"; }
+
+EVENT=$(field hook_event_name)
+# Already continued once because of this hook: let the agent stop and report instead of looping.
+# This comes before the setup checks, or a missing script would block every attempt to stop.
+[ "$EVENT" = "Stop" ] && [ "$(field stop_hook_active)" = "true" ] && exit 0
+
 ROOT="${CLAUDE_PROJECT_DIR:-$PWD}"
 cd "$ROOT" || { echo "Missing project root" >&2; exit 2; }
 CHECK="scripts/fast-check.sh"          # the project's own check: takes file paths, exits non-zero on a failure
 SCOPE_RE='^(src|content|pages)/'       # the folders the check applies to
 [ -x "$CHECK" ] || { echo "Missing check" >&2; exit 2; }
 
-field() { printf '%s' "$INPUT" | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{try{const j=JSON.parse(s);const v=process.argv[1].split(".").reduce((o,k)=>o&&o[k],j);process.stdout.write(v==null?"":String(v))}catch{}})' "$1"; }
-
-if [ "$(field hook_event_name)" = "Stop" ]; then
-  # Already continued once because of this hook: let the agent stop and report instead of looping.
-  [ "$(field stop_hook_active)" = "true" ] && exit 0
-  exit 0  # Advisory only. Full verification uses the saved starting commit.
+if [ "$EVENT" = "Stop" ]; then
+  FILES=$( { git diff --name-only --diff-filter=d HEAD 2>/dev/null; git ls-files --others --exclude-standard 2>/dev/null; } | sort -u | grep -E "$SCOPE_RE")
 else
   FILE=$(field tool_input.file_path)
   [ -z "$FILE" ] && { echo "Missing file path" >&2; exit 2; }
@@ -323,11 +328,12 @@ Check hook:
 
 - PostToolUse on a failing file in scope: exit 2, findings on stderr
 - PostToolUse on a clean file, and on a file out of scope: exit 0
-- Stop is advisory. Check a failing new file and a failing committed file separately.
-- Stop with `stop_hook_active` true and a failing file: exit 0
+- Stop with a failing new file: exit 2. After the fix: exit 0
+- Stop with `stop_hook_active` true: exit 0, with a failing file and with the check script missing
+- Stop with a failing file already committed: exit 0, which is why the whole task is checked separately
 
 ## Known limits
 
 - The tripwire reads text. A script file, `bash -c "..."`, or a variable holding the path gets past it.
 - The write test is broad on purpose. A command that both writes somewhere harmless and mentions a protected path is blocked. That is the safe side to err on, and why the message tells the agent to use the Edit tool.
-- Stop can miss committed work. Verify against the saved starting point separately.
+- The done-gate only sees files git reports as changed or new. It misses committed work, so verify against the saved starting point separately (`delivery.md`). A check that depends on the whole project (a type check, a build) needs its own gate and a time budget.

@@ -149,3 +149,36 @@ test('inventory does not execute Git clean, smudge or filesystem monitor command
   git('-c', 'core.fsmonitor=false', 'hash-object', '--path=AGENTS.md', 'AGENTS.md');
   assert.ok(existsSync(join(dir, 'clean-marker')));
 });
+
+test('unresolved names what to open, stays quiet on plain steps and never prints inline values', t => {
+  const step = s => 'on: push\njobs:\n  j:\n    steps:\n' + s;
+  const { run } = fixture(t, {
+    '.github/workflows/plain.yml': step('      - uses: actions/checkout@v4\n      - run: echo hi\n'),
+    '.github/workflows/third.yml': step('      - uses: org/ship-it@v1\n      - run: npm test\n'),
+    '.github/workflows/hidden.yml': step('      - run: echo $(./ship.sh)\n'),
+    '.github/workflows/inline.yml': step('      - run: TOKEN=PRIVATE ./x\n'),
+    '.github/workflows/called.yml': 'on: push\njobs:\n  j:\n    uses: org/other/.github/workflows/c.yml@v1\n',
+  });
+  const out = run();
+  assert.doesNotMatch(out, /plain\.yml.*unresolved/);
+  assert.match(out, /third\.yml.*unresolved.*org\/ship-it@v1, npm/);
+  assert.match(out, /hidden\.yml.*unresolved.*shell script/);
+  assert.match(out, /inline\.yml.*unresolved.*a command or script/);
+  assert.match(out, /called\.yml.*unresolved.*another repository/);
+  assert.doesNotMatch(out, /PRIVATE/);
+});
+
+test('linked instruction files are read once and links to private or outside files are not', t => {
+  const { dir, run } = fixture(t, { 'AGENTS.md': 'Rules', '.env': 'PRIVATE' });
+  symlinkSync('AGENTS.md', join(dir, 'CLAUDE.md'));
+  const out = run('--claude-mode', 'claude-md-and-agents-md');
+  assert.match(out, /Claude expected[^\n]*: CLAUDE\.md \(local only\) · 5 chars/);
+  assert.match(out, /\x60CLAUDE\.md\x60 \| 1 \| 5/);
+  assert.doesNotMatch(out, /unresolved import or file/);
+  symlinkSync('.env', join(dir, 'CLAUDE.local.md'));
+  assert.equal(safeRead(dir, 'CLAUDE.local.md'), null);
+  symlinkSync('/etc/hosts', join(dir, 'GEMINI.md'));
+  assert.equal(safeRead(dir, 'GEMINI.md'), null);
+  symlinkSync('../outside.md', join(dir, 'AGENTS.override.md'));
+  assert.equal(safeRead(dir, 'AGENTS.override.md'), null);
+});

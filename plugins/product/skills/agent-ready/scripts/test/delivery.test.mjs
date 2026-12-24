@@ -205,3 +205,36 @@ test('nested Git indexes need separate verification', t => {
     assert.match(result.stderr, /submodule/i);
   }
 });
+
+test('Windows line endings survive replay and rollback', t => {
+  const { dir, git, write, task, plan } = fixture(t);
+  write('run.bat', 'one\r\ntwo\r\n');
+  git('add', 'run.bat');
+  git('commit', '-qm', 'windows file');
+  assert.equal(task('start').status, 0);
+  write('run.bat', 'one\r\ntwo\r\nthree\r\n');
+  write('new.ps1', 'new\r\n');
+  git('add', '.');
+  git('commit', '-qm', 'edit');
+  const patch = join(dir, 'series.patch');
+  writeFileSync(patch, git('format-patch', '--stdout', '--binary', 'HEAD~1'));
+  writeFileSync(plan, '["new.ps1","run.bat"]');
+  const good = task('delivery', plan, patch);
+  assert.equal(good.status, 0, good.stderr);
+});
+
+test('files the person ignores in their own Git settings are not task changes', t => {
+  const { dir, repo, write, state } = fixture(t);
+  writeFileSync(join(dir, 'ignore'), 'scratch-notes/\n');
+  writeFileSync(join(dir, 'config'), '[core]\n\texcludesFile = ' + join(dir, 'ignore') + '\n');
+  const own = { ...env, GIT_CONFIG_GLOBAL: join(dir, 'config') };
+  const run = mode => spawnSync(process.execPath, [join(scripts, 'verify-task.mjs'), mode, repo, state], { encoding: 'utf8', env: own });
+  write('scratch-notes/a', 'one');
+  const start = run('start');
+  assert.equal(JSON.parse(start.stdout).preExisting, 0);
+  write('scratch-notes/a', 'changed');
+  write('blog/post.js', 'task');
+  const scan = run('check');
+  assert.equal(scan.status, 0, scan.stderr);
+  assert.deepEqual(JSON.parse(scan.stdout).paths, ['blog/post.js']);
+});
