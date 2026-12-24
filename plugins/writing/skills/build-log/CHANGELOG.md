@@ -2,6 +2,17 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v2.0 — 2026-12-24 12:05 PST
+
+Raises the bar and builds in the bigger lesson. Directed by Ben Shapiro, after a logged entry turned out to be an obvious setup slip.
+
+- New bar: would it change what someone does on a different project, and would it surprise them, with evidence. The old triggers are now places to look, because "a cheap check saved an expensive mistake" is what let the weak entry in.
+- Added five questions that lead from the event to the bigger lesson, asked at Capture. Before, this waited for three lessons at a Curate.
+- Audience is a column and part of the surprise test, not a fixed reader, because Ben writes for students, practitioners and executives.
+- Untested fixes are marked open until there's a result.
+- Entry columns go from 12 to 8. Dropped Kind, Source, Theme, Depth, Angle and Status. Source folds into Evidence, and bigger lessons have their own section, so Kind isn't needed.
+- Dropped fixed counts (sentences, candidates, rows) and gave reasons for the rules that stay.
+
 ## v1.1 — 2026-11-23 14:20 PST
 
 Says how this log differs from the lessons in handover notes (fixes for the process versus stories worth telling), so a lesson isn't lost between them; the maintenance section now uses the standard text the other skills share. On Ben's request.

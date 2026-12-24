@@ -1,7 +1,7 @@
 {
   "name": "writing",
   "description": "Writing and explaining: tighten any draft without losing meaning, find and learn the precise words for what you mean, interactive walkthroughs of dense material, an adaptive tutor, and a build log that turns lessons into posts.",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "author": {
     "name": "Ben Shapiro"
   },

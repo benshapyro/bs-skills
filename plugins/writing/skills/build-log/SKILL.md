@@ -2,120 +2,122 @@
 name: "build-log"
 description: "Keeps a build log of lessons and insights learned while researching, designing, building and testing, in a Claude Doc. Use when asked to log a lesson, start, tidy or harvest a build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
 metadata:
-  version: "1.1"
+  version: "2.0"
 ---
 
 # Build log
 
-Keeps one living log of what the work taught, so it can become posts, talks, demos and portfolio pieces later. It works at two speeds, like a field notebook and the write-up after the trip: **Capture** jots a lesson down on the spot, in the log itself; **Curate** later merges, promotes and summarizes.
+Keeps one living log of what the work taught, so it can become posts, talks, demos and portfolio pieces later. The owner reads it to find material, so a few strong entries beat a complete record.
 
-The rule that matters most: a lesson is never only offered in a chat reply. It goes into the log's Inbox the moment it is captured, and the owner keeps or cuts it there.
+It works at two speeds. **Capture** writes a lesson down as it happens, while the numbers and reasons are fresh. **Curate** later merges, promotes and summarizes.
+
+Put a captured lesson in the log's Inbox right away, not only in a chat reply. Lessons that were only offered in chat got lost. The owner keeps or cuts them in the log.
 
 ## The bar
 
-Would the owner tell it to a room of peers? A few lessons a week, not one per task.
+**Would it change what someone does on a different project, and would it surprise them?** It also needs evidence.
 
-Capture when:
-- a measurement settled a decision or overturned a guess;
-- a bug or result surprised everyone;
-- the owner overruled Claude, or Claude caught itself carrying a stale assumption;
-- the same fix worked across many cases, so a pattern showed up;
-- a cheap check saved an expensive mistake;
-- the owner points at something and says to log it.
+- *Different project* rules out facts that only matter here.
+- *Surprise* rules out advice that's true but obvious. Judge it for at least one audience the owner writes for, such as students, practitioners or executives. What's obvious to one can be news to another, so note who it's for.
+- *Evidence* rules out opinions. A promising idea with nothing measured yet can go in, marked "Idea".
 
-A project's handover notes also record lessons, for fixing how the work is done. This log keeps the ones worth telling. A lesson can be both: capture it here too and link the note as Evidence.
+Two examples:
 
-Skip routine changes, what the docs or code already say, private details about other people, and anything secret. Never invent a number, link or date. A lesson with nothing measured yet goes in with Strength "Idea".
+- **In:** an AI grader can score well overall while every mistake leans the same way. The average hides it, and anyone who uses AI to grade things could be caught by it.
+- **Out:** a tool was signed in to the wrong account. It mattered that day, but "check your account" surprises no one.
+
+Good places to look: a result that overturned a guess, a surprise, the owner overruling Claude, Claude catching its own stale assumption, or the same fix working across many cases. These are places to look, not reasons to log. The bar still decides, and most work produces nothing to log.
+
+A project's handover notes record lessons for fixing how the work is done. This log keeps the ones worth telling. One lesson can be both.
+
+## Find the bigger lesson
+
+For each candidate, work out:
+
+1. What looked true?
+2. What was really going on, and why?
+3. What fixed it, and has the fix been tested?
+4. Where else would this happen?
+5. What is this an example of?
+
+The answers usually hold the lesson. The event itself is only the example. If question 4 has no answer, it's probably a local fix and doesn't belong here.
+
+Use question 5 to connect entries. When a new one is an example of something already in the log, say so and strengthen that lesson. When two or more point the same way, write the bigger lesson above them, with the entries as its evidence. Suggest it to the owner as soon as you see it, because one well-supported idea makes a better piece than several small ones. Say so when the bigger idea is already well known; then the examples are what's new.
+
+Don't force it. An entry can stand alone.
 
 ## When to run
 
-- **Asked:** "log this", "add that to the build log", "anything here for the log?", a doc comment pointing at a passage, "start a build log", "tidy the log", "harvest".
-- **A piece of work finishes:** a PR merges, an eval or test run reports, a research question is answered, a design or doc is signed off, a release ships. Look back over that piece and capture up to three candidates.
-- **Mid-work:** a moment from the list above. Capture it then, in one line of the reply.
+- **Asked:** "log this", "anything here for the log?", a doc comment pointing at a passage, "start a build log", "tidy the log", "harvest".
+- **A piece of work finishes:** a PR merges, a test run reports, a research question is answered, a design is signed off. Look back over it.
+- **Mid-work:** something clears the bar. Capture it and mention it in one line.
 
-## Find the log (every job starts here)
+## Find the log
 
-1. Look for the log's link where the project keeps standing facts: project memory, the project instructions, or a `Build log: <link>` line in CLAUDE.md or AGENTS.md.
-2. No link: ask once whether to start one (see Start). In a one-off chat, offer to keep the rows in the reply instead.
-3. Read the log's current version before writing. The owner edits it too, and their edits win.
+Look for its link where the project keeps standing facts: project memory, the project instructions, or a `Build log:` line in CLAUDE.md or AGENTS.md. If there's none, ask once whether to start one. In a one-off chat, offer to keep the rows in the reply instead.
 
 ## Capture
 
-1. Write the candidate in the entry format, with the real numbers and links from the work just done.
-2. Search the log for the same point in other words. If it's there, add the new evidence to that row and raise its Depth. Don't add a second row.
-3. If it's new, add it at the top of the Inbox with Status "Candidate" and its Source.
-4. Say so in one line of the reply: "Added to the build log Inbox: *lesson*." For a deepened row: "Deepened in the build log: *lesson*."
-5. If the log can't be reached, say so plainly and put the full rows in the reply as a ready-to-paste table, so nothing is lost silently.
+1. Read the log as it stands. The owner edits it too.
+2. Look for the same point in other words. If it's there, add the new evidence to that entry, because one deep entry is worth more than two thin ones.
+3. Otherwise add it at the top of the Inbox.
+4. Tell the owner in one line what you added or strengthened.
 
-**One writer per log.** In a project with several threads or workers, only the coordinator (or whoever the project names) writes to the log. Others put candidates in their report, one line of what happened plus the evidence, and the writer files them in the Inbox the same turn the report arrives.
+If you can't reach the log, say so and put the full entry in the reply, so it isn't lost silently.
 
-## Curate
-
-Run when asked, and suggest it once the Inbox holds about ten rows.
-
-1. Go through the Inbox with the owner: keep, merge into an existing row, or cut. Kept rows move to Lessons. Don't cut without the owner's word.
-2. Look for clusters: three or more lessons pointing the same way become a Framework row that names and links them.
-3. Rebuild **At a glance** from the rows (never by hand on each write): lessons per theme and per depth, the date of this Curate, and the three strongest rows not yet used.
-4. Update **Content ideas**: pieces the lessons could become, with the rows each draws on.
-5. Report in a few lines: what moved, what merged, and the one or two rows ready to become content.
-
-## Start
-
-1. Create the log as a Claude Doc with the layout below. Title: "<Project> build log".
-2. Save its link where the project keeps standing facts (project memory, project instructions, or CLAUDE.md / AGENTS.md), and tell the owner where.
-3. Offer a Harvest (below).
-4. Leave Themes empty. Propose themes after about ten lessons, from what the lessons actually cover.
-
-## Harvest
-
-A one-time read of the past, asked for first. Read conversations, commits, PRs, issues, design records and docs for candidates; merge near-duplicates before writing (expect several raw notes per lesson); add them to the Inbox in small batches; and record each source and what was read in **Sources read**, so nothing is read twice.
+**One writer per log.** When several threads or workers share a project, one of them writes, normally the coordinator. Otherwise edits overwrite each other and the same lesson lands twice. The others send what happened and the evidence.
 
 ## Entry format
 
-| Column | What goes in it | Filled by |
-| --- | --- | --- |
-| Date | The day it happened, like 11 Nov 2026 | Claude |
-| Lesson | The point as one claim, under 15 words | Claude |
-| Context | 3 to 5 sentences for someone who wasn't there: the situation, what happened with a number, why it matters | Claude |
-| Evidence | Links to PRs, issues, docs, runs or conversations, added to as the idea grows | Claude |
-| Kind | Lesson (one story) or Framework (a way of thinking built from several lessons, linking them) | Claude |
-| Source | The thread, conversation or doc it came from | Claude |
-| Theme | One of the log's own themes, blank until themes exist | Claude suggests, owner can change |
-| Depth | Seed (one story and a number), Explored (several sources and numbers), Deep (enough for a full piece) | Claude |
-| Strength | Strong (carries a piece alone), Supporting (true but well known: evidence inside a strong piece), Idea (nothing measured yet) | Claude suggests, owner decides |
-| Angle | What it could become: a post, a demo, a talk, a portfolio piece | Claude |
-| Used | "Not yet", or where it was used | Owner only |
+| Column | What goes in it |
+| --- | --- |
+| Date | The day it happened |
+| Lesson | The point as one short claim |
+| What happened | What looked true, what was really going on, why, and the fix. Short enough to skim, complete enough for someone who wasn't there. Use real numbers and explain any jargon |
+| Where else it applies | Other situations where this would happen |
+| Who it's for | The audiences who would find it useful and new |
+| Evidence | Links to the source: a PR, a run, a doc, a conversation |
+| Strength | Strong (carries a piece alone), Supporting (evidence inside a stronger piece) or Idea (nothing measured yet). Claude suggests, the owner decides |
+| Used | "Not yet", or where it was used. The owner fills this in |
 
-Inbox rows also carry Status: Candidate. Write Context for a stranger: plain words, jargon explained, numbers with units.
+If a fix hasn't been tested, say it's still open, and update the entry when the result is in. A lesson built on an unproven fix can turn out to be wrong.
 
-## Log layout
+## Curate
 
-1. **How this log works.** Three or four lines: what it's for, who writes, the bar, and that Used and Strength are the owner's.
-2. **At a glance.** Rebuilt on each Curate.
-3. **Inbox.** New candidates, newest first.
-4. **Lessons.** Kept rows, newest first. Once a table passes about 25 rows, start a new one per month, which also keeps each write small.
-5. **Frameworks.** Each with a short paragraph and links to its lessons.
-6. **Themes.** Each with a short do and don't.
-7. **Content ideas.** Piece, kind, built from, good for.
-8. **Sources read.** What a Harvest covered.
+Run when asked. Suggest it when the Inbox is getting hard to skim.
 
-## Where the log lives
+- Go through the Inbox with the owner: keep, merge or cut. Kept entries move to Lessons. Cutting is their call.
+- Look across all the entries for bigger lessons that weren't visible one at a time.
+- Check entries marked open and update the ones with results.
+- Update Content ideas: what each piece could be, who it's for, and the entries behind it.
+- Close with what changed and which one or two entries are ready to use.
 
-| Setting | Where the link lives | Who writes |
-| --- | --- | --- |
-| A project with threads | Project memory plus one line in the project instructions | The coordinator; threads send candidates |
-| A single repo | A `Build log:` line in CLAUDE.md or AGENTS.md | The session |
-| A standalone chat with Claude Docs | The owner keeps the link; ask for it, or find "build log" in their artifacts | The chat |
-| No Docs tools | Nowhere | Nobody: give ready-to-paste rows and say they weren't written |
+## Start
 
-One log per project. Don't mix projects in one log unless the owner asks.
+Create the log as a Claude Doc titled "<Project> build log", save its link where the project keeps standing facts, and tell the owner where. Offer a Harvest.
 
-## Rules
+Sections, top to bottom, with the most useful first:
 
-- Read before every write; never overwrite the owner's edits or their Used and Strength calls.
-- Never invent evidence. Link the real source, or leave the row an Idea.
-- Name no private people, clients or other users in a row; the log may become public content.
-- Write a few rows per edit, not the whole log at once.
+1. **Bigger lessons.** Each with a short explanation, its examples and where else it applies.
+2. **How this log works.** What it's for, the bar, who writes, and what the owner decides.
+3. **Inbox.** New entries, newest first.
+4. **Lessons.** Kept entries, newest first.
+5. **Content ideas.**
+6. **Sources read.** What a Harvest covered.
+
+Add a section only when there's something to put in it. Keep one log per project unless the owner asks otherwise.
+
+An existing log can keep its old layout. Move it to this one at the next Curate if the owner wants that.
+
+## Harvest
+
+A one-time read of the past, asked for first because it can be long. Go through conversations, commits, PRs, issues and docs. Merge near-duplicates before writing, hold everything to the bar, and add entries in small batches. Record what was read in Sources read, so nothing is read twice.
+
+## Hard rules
+
+- Never invent a number, link, date or piece of evidence.
+- Never include secrets, or name private people, clients or other users. The log may become public.
+- Never overwrite the owner's edits or their Strength and Used calls.
 
 ## Keeping this skill up to date
 
