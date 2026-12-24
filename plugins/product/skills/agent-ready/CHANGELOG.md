@@ -6,7 +6,7 @@ A record of every change to this skill, most recent first.
 
 At the owner's request, replace the single readiness grade with action-by-action findings for Claude Code and Codex. Quick review, full audit and approved local improvements have separate scopes. Adoption is optional and cannot authorize work. Load specialist references only for the requested topic. Keep instruction auditing available as a focused review and compare with Claude's optional built-in audit. This reduces routine reading without dropping the checks for serious risks.
 
-Rebuilt on v6.0 on 2026-12-24, at Ben's request. It keeps v6.0's fixes: the inventory runs first, the done-gate example blocks, and lint, type and test commands may run in a temporary copy. The description keeps v6.0's trigger phrases, because the shorter one stopped loading the skill for "our CLAUDE.md is too big" and "set up Claude Code on this repo".
+Rebuilt on v6.0 on 2026-12-24, at Ben's request. It keeps v6.0's fixes: the inventory runs first, the done-gate example blocks, and lint, type and test commands may run in a temporary copy. The description keeps v6.0's trigger phrases, because the shorter one stopped loading the skill for "our CLAUDE.md is too big" and "set up Claude Code on this repo". In a comparison with v6.0 on the five test projects, three runs each, it met 74 of 84 checks against 81, at about the same cost.
 
 ### Historical observations moved from the previous guide
 
