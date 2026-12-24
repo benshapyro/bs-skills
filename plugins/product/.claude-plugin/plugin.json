@@ -1,7 +1,7 @@
 {
   "name": "product",
   "description": "Deciding what to build and getting it built well: PRDs, build specs for coding agents, a done-check that sets what done means for other work and checks it against the evidence, codebase audits for non-technical owners, a readiness review for Claude Code and Codex with optional tested local improvements, changelogs, automatic Claude reviews on GitHub pull requests, and design system discovery and alignment.",
-  "version": "0.17.0",
+  "version": "0.19.0",
   "author": {
     "name": "Ben Shapiro"
   },

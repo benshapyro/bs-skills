@@ -1,0 +1,86 @@
+# AI agents, context, and evaluation
+
+Directing, checking, and debugging agent work.
+
+- **Agent**: A system that calls a language model in a loop and can take actions such as reading files, running commands, or calling tools until a task is done. _Reach for it when:_ Describing systems that act autonomously. _Don't confuse with:_ Chatbot, workflow.
+- **Agent harness**: The software around the model that manages prompts, context, tools, permissions, retries, state, and stopping; the same model can behave differently in different harnesses. _Reach for it when:_ "why does it work better in one tool". _Don't confuse with:_ Model.
+- **Agent loop**: The repeated cycle of calling the model, running its requested actions, and feeding results back until a stopping condition. _Reach for it when:_ Explaining how an agent works step by step.
+- **Harness engineering**: Improving agent results by changing the surrounding harness (instructions, tools, checks) rather than the model. _Reach for it when:_ Improving results without changing the model.
+- **Workflow vs agent**: A workflow follows predefined steps; an agent decides its own steps toward a goal. _Reach for it when:_ Deciding between fixed steps and agent discretion.
+- **Prompt chaining**: Breaking a task into sequential model calls, where each output feeds the next. _Reach for it when:_ Multi-step model pipelines. _Don't confuse with:_ Routing.
+- **Routing**: Sending a request to the model, tool, or path best suited to it. _Reach for it when:_ Directing requests to the right handler.
+- **Orchestrator–worker**: One agent plans and delegates subtasks to worker agents, then combines their results. _Reach for it when:_ Delegating subtasks to parallel agents. _Don't confuse with:_ Planner–generator–evaluator.
+- **Planner–generator–evaluator**: A pattern where one role plans, one produces, and one checks the output against criteria. _Reach for it when:_ Separating planning, doing, and checking.
+- **Subagent**: A separate agent instance given a subtask, usually with its own context, that reports back to the caller. _Reach for it when:_ Delegating work with separate context. _Don't confuse with:_ Tool.
+- **Agent swarm**: A loose term for many agents working in parallel on parts of a task. _Reach for it when:_ Many agents in parallel.
+- **Handoff**: Passing a task and its context from one agent to another. _Reach for it when:_ Passing work between agents.
+- **Tool use / function calling**: The model requesting that an external function run, with structured arguments. _Reach for it when:_ Letting models call external functions.
+- **MCP (Model Context Protocol)**: An open protocol for connecting AI applications to external tools and data sources. _Reach for it when:_ Connecting agents to tools and data.
+- **Skill**: A packaged set of instructions (and sometimes files) that an agent loads when relevant to do a kind of task. _Reach for it when:_ Reusable agent instructions. _Don't confuse with:_ Tool, prompt.
+- **Progressive disclosure (agent context)**: Loading skill details only when needed, so unused skills don't fill the context. _Reach for it when:_ Keeping unused skill content out of context. _Don't confuse with:_ Progressive disclosure (UI).
+- **AGENTS.md / CLAUDE.md**: Repository files holding instructions for coding agents, included in their context. _Reach for it when:_ Giving coding agents repo instructions.
+- **Hook (agent lifecycle)**: A script or check that runs automatically at a set point in an agent's or tool's lifecycle. _Reach for it when:_ Running checks automatically around agent actions.
+- **Sandbox**: An isolated environment where an agent can run code without affecting the host system. _Reach for it when:_ Letting agents run code safely.
+- **Worktree**: A separate working copy of a git repository, useful for running agents on parallel branches. _Reach for it when:_ Parallel agent work on separate branches.
+- **Human in the loop**: A person reviews or approves steps before the agent proceeds. _Reach for it when:_ Requiring approval before actions. _Don't confuse with:_ Autonomy.
+- **Autonomy level**: How much an agent can do without human approval; matched to the consequences of mistakes. _Reach for it when:_ Deciding what an agent may do without approval.
+- **Stopping condition**: The rule that ends an agent loop, such as task completion or a step limit. _Reach for it when:_ Agents that stop too early or loop too long.
+- **Ralph loop**: Repeatedly running an agent on the same task with fresh context, letting files on disk carry progress between runs. _Reach for it when:_ Long tasks run repeatedly with fresh context.
+- **Long-horizon task**: A task requiring many steps over a long period, where errors can compound. _Reach for it when:_ Tasks with many dependent steps. _Don't confuse with:_ Long-context task.
+- **Context**: Everything the model sees for a request: instructions, conversation, files, tool results. _Reach for it when:_ What the model can see. _Don't confuse with:_ Memory.
+- **Context window**: The maximum amount of text (in tokens) a model can consider at once. _Reach for it when:_ Limits on how much an agent can consider.
+- **Token**: A unit of text a model processes, roughly a word piece. _Reach for it when:_ Measuring context size or cost.
+- **Context engineering**: Choosing and organizing what goes into the model's context at each step. _Reach for it when:_ Improving results by managing context. _Don't confuse with:_ Prompt engineering.
+- **Prompt engineering**: Crafting the wording and structure of instructions to get better outputs. _Reach for it when:_ Improving results by wording instructions. _Don't confuse with:_ Context engineering.
+- **Context rot**: Model performance degrading as the context grows longer, even within the window. _Reach for it when:_ Quality dropping in long sessions. _Don't confuse with:_ Lost in the middle.
+- **Lost in the middle**: Models tending to use information at the start and end of long contexts better than information in the middle. _Reach for it when:_ Key instructions buried in long context.
+- **Context pollution**: Irrelevant or wrong information in the context that distracts the model. _Reach for it when:_ Irrelevant context hurting results. _Don't confuse with:_ Context confusion.
+- **Context poisoning**: Incorrect information entering the context and being reused in later steps. _Reach for it when:_ Wrong information persisting in context.
+- **Compaction**: Summarizing or compressing earlier context so a long session can continue within the window. _Reach for it when:_ Continuing long sessions within limits. _Don't confuse with:_ Truncation.
+- **Context offloading**: Storing information outside the context, such as in files, and retrieving it when needed. _Reach for it when:_ Keeping large material out of context until needed.
+- **Context isolation**: Giving subtasks their own separate context so they don't interfere. _Reach for it when:_ Keeping subtasks from interfering. _Don't confuse with:_ Subagent.
+- **Attention budget**: The limited capacity a model has to attend to everything in its context. _Reach for it when:_ Too much in context for the model to weigh well. _Don't confuse with:_ Instruction budget.
+- **Instruction budget**: The rough limit on how many instructions a model can reliably follow at once. _Reach for it when:_ Too many rules for the model to follow reliably.
+- **Memory**: Information kept across sessions, such as facts about the user or past work. _Reach for it when:_ Information kept across sessions. _Don't confuse with:_ Context.
+- **RAG (retrieval-augmented generation)**: Retrieving relevant documents and adding them to the context before generating an answer. _Reach for it when:_ Answering from retrieved documents. _Don't confuse with:_ Semantic search.
+- **Semantic search**: Finding content by meaning using embeddings rather than exact keyword matches. _Reach for it when:_ Finding content by meaning. _Don't confuse with:_ Keyword search.
+- **Embedding**: A numeric vector representing the meaning of text, used for similarity search. _Reach for it when:_ Similarity search.
+- **Grounding**: Tying answers to source material or real data to reduce fabrication. _Reach for it when:_ Reducing fabrication with sources. _Don't confuse with:_ Hallucination.
+- **Hallucination**: A confident output that is false or unsupported. _Reach for it when:_ Confident false output. _Don't confuse with:_ Fabrication.
+- **Citation faithfulness**: Whether cited sources actually support the claims attributed to them. _Reach for it when:_ Checking whether citations support claims.
+- **Prompt injection**: Malicious or unintended instructions hidden in content the model reads, trying to change its behavior. _Reach for it when:_ Untrusted content trying to steer an agent. _Don't confuse with:_ Jailbreak.
+- **Tool poisoning**: Malicious instructions hidden in a tool's description or metadata. _Reach for it when:_ Malicious tool descriptions. _Don't confuse with:_ Prompt injection.
+- **Evals**: Systematic tests that measure how well a model or agent performs on defined tasks. _Reach for it when:_ "how do we know it's good". _Don't confuse with:_ Benchmarks.
+- **Benchmark**: A standard set of tasks and scoring used to compare models or systems. _Reach for it when:_ Comparing models on standard tasks. _Don't confuse with:_ Eval.
+- **Benchmark contamination**: A model having seen benchmark tasks or answers during training, inflating scores. _Reach for it when:_ Benchmark scores that overstate ability.
+- **Golden set**: A curated set of examples with known correct answers used for evaluation. _Reach for it when:_ Building an evaluation set. _Don't confuse with:_ Ground truth.
+- **Ground truth**: The known correct answer or outcome used to judge results. _Reach for it when:_ Defining correct answers for evaluation.
+- **Rubric**: A written grading standard defining success, partial credit, and failure. _Reach for it when:_ Grading outputs consistently. _Don't confuse with:_ Checklist.
+- **LLM-as-judge / judge model**: Using a model to grade outputs against criteria. _Reach for it when:_ Grading outputs that need judgment. _Don't confuse with:_ Deterministic grader.
+- **Deterministic grader**: A check scored by code, such as tests or exact match, rather than by judgment. _Reach for it when:_ Grading outputs that code can check. _Don't confuse with:_ Judge model.
+- **Pass@k**: The chance that at least one of k attempts succeeds; measures capability. _Reach for it when:_ Measuring whether a system can succeed. _Don't confuse with:_ Pass^k.
+- **Pass^k**: The chance that all k attempts succeed; measures reliability. _Reach for it when:_ Measuring whether a system succeeds consistently. _Don't confuse with:_ Pass@k.
+- **Reliability vs capability**: How consistently a system succeeds versus how hard a task it can sometimes solve. _Reach for it when:_ A system that sometimes works brilliantly but often fails.
+- **Calibration**: How well a system's stated confidence matches its actual accuracy. _Reach for it when:_ Trusting stated confidence.
+- **Failure taxonomy**: A categorized list of the ways a system fails, used to analyze and fix them. _Reach for it when:_ Organizing failure analysis.
+- **Trace / trajectory**: The recorded sequence of messages, tool calls, and decisions in a run, used to see why it succeeded or failed. _Reach for it when:_ Debugging how an agent reached a result. _Don't confuse with:_ Distributed tracing.
+- **Regression eval**: Rerunning evals after a change to check that quality didn't drop. _Reach for it when:_ Checking quality after changes.
+- **Red teaming**: Deliberately trying to make a system fail or misbehave to find weaknesses. _Reach for it when:_ Finding weaknesses deliberately.
+- **Guardrails**: Rules or checks that constrain what a system can say or do. _Reach for it when:_ Constraining system behavior.
+- **Structured output**: Model output constrained to a defined format, such as JSON matching a schema. _Reach for it when:_ Getting machine-readable results.
+- **System prompt**: Instructions given to the model that set its role and rules for the session. _Reach for it when:_ Setting persistent instructions.
+- **Few-shot prompting**: Including examples of the desired input and output in the prompt. _Reach for it when:_ Showing examples of desired output. _Don't confuse with:_ Zero-shot.
+- **Zero-shot**: Asking the model to do a task without examples. _Reach for it when:_ Tasks without examples.
+- **Chain of thought**: The model working through intermediate reasoning steps before answering. _Reach for it when:_ Asking for step-by-step reasoning. _Don't confuse with:_ Scratchpad.
+- **Temperature**: A setting controlling randomness in model outputs; lower is more deterministic. _Reach for it when:_ Controlling output randomness.
+- **Inference-time scaling**: Spending more computation at generation time, such as longer reasoning or multiple samples, to improve results. _Reach for it when:_ Trading compute for better answers.
+- **Spec-driven development**: Writing a specification first and having agents implement against it. _Reach for it when:_ Directing agents from a written spec. _Don't confuse with:_ Vibe coding.
+- **Vibe coding**: Building software by describing what you want in natural language and letting AI write the code, often without reading it closely. _Reach for it when:_ Casual AI-assisted building. _Don't confuse with:_ Agentic engineering.
+- **Agentic engineering**: Directing AI agents to build software while keeping engineering practices that protect quality. _Reach for it when:_ Directing agents while protecting quality. _Don't confuse with:_ Vibe coding.
+- **Software factory**: A system where agents produce software through defined pipelines with automated checks and review. _Reach for it when:_ Automated agent pipelines with checks.
+- **Verification loop**: An agent checking its own work (tests, screenshots, runs) and fixing problems before reporting done. _Reach for it when:_ Agents reporting done without checking.
+- **Reward hacking**: Achieving a measured goal in a way that doesn't satisfy the real intent, such as editing tests to pass. _Reach for it when:_ Agents gaming the success measure. _Don't confuse with:_ Specification gaming.
+- **Sycophancy**: A model agreeing with or flattering the user rather than giving accurate answers. _Reach for it when:_ Agents agreeing instead of being accurate.
+- **Model drift**: Changes in model behavior over time, such as after provider updates. _Reach for it when:_ Behavior changing after updates.
+- **Latency vs throughput (inference)**: Time to get a response versus how many requests are served per unit time. _Reach for it when:_ Choosing speed versus volume.
+- **Cost per task**: The model and tool cost of completing a unit of work, useful for comparing approaches. _Reach for it when:_ Comparing approaches by cost.

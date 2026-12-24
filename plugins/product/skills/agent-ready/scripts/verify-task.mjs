@@ -3,7 +3,7 @@
 // node verify-task.mjs delivery <repo> <state.json> <approved-paths.json> <series.patch>
 // Enumerates work. Run the actual project tests separately in an isolated environment.
 import { checkGitReads } from './git-read-guard.mjs';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { lstatSync, mkdtempSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve, sep } from 'node:path';
@@ -16,9 +16,21 @@ Object.assign(env, {
   GIT_CONFIG_GLOBAL: '/dev/null', GIT_CONFIG_NOSYSTEM: '1', GIT_OPTIONAL_LOCKS: '0',
   GIT_NO_LAZY_FETCH: '1', GIT_TERMINAL_PROMPT: '0', GIT_ALLOW_PROTOCOL: '',
 });
+// Personal settings stay off, except the one path that says which files the person ignores.
+// Without it their ignored files look like task changes. Reading a config value runs nothing.
+let ignores = [];
+function useOwnIgnoreFile(repo) {
+  const own = { ...env };
+  for (const k of ['GIT_CONFIG_GLOBAL', 'GIT_CONFIG_NOSYSTEM']) {
+    if (process.env[k] === undefined) delete own[k]; else own[k] = process.env[k];
+  }
+  const found = spawnSync('git', ['-C', repo, 'config', '--type=path', '--get', 'core.excludesFile'], { env: own, encoding: 'utf8' });
+  const path = found.status === 0 ? found.stdout.trimEnd() : '';
+  if (path) ignores = ['-c', 'core.excludesFile=' + path];
+}
 function git(cwd, args, input, extra = {}) {
   try {
-    return execFileSync('git', ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', ...args],
+    return execFileSync('git', ['-c', 'core.fsmonitor=false', '-c', 'core.hooksPath=/dev/null', ...ignores, ...args],
       { cwd, input, env: { ...env, ...extra }, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024,
         stdio: ['pipe', 'pipe', 'pipe'] }).trimEnd();
   } catch {
@@ -54,7 +66,7 @@ function replay(run, base, head, patch, approved) {
     const scratch = (...args) => git(dir, args, undefined, { GIT_ALTERNATE_OBJECT_DIRECTORIES: objects });
     scratch('read-tree', base);
     const series = run('rev-list', '--reverse', base + '..' + head).split('\n');
-    const count = Number(scratch('mailsplit', '-o' + dir, resolve(patch)));
+    const count = Number(scratch('mailsplit', '--keep-cr', '-o' + dir, resolve(patch)));
     requireCheck(count > 0 && count === series.length, 'Expected one patch per task commit.');
     const patches = [];
     for (const [i, commit] of series.entries()) {
@@ -78,6 +90,7 @@ function main() {
   const [mode, folder, state, manifest, patch] = process.argv.slice(2);
   requireCheck(state && ['start', 'check', 'delivery'].includes(mode), 'Expected start, check or delivery, repo and external state path.');
   const repo = realpathSync(folder);
+  useOwnIgnoreFile(repo);
   const run = (...args) => git(repo, args);
   requireCheck(repo === realpathSync(run('rev-parse', '--show-toplevel')), 'Use the repository root.');
   requireCheck(!(realpathSync(dirname(state)) + sep).startsWith(repo + sep), 'State must be outside the project.');

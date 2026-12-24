@@ -85,23 +85,40 @@ export function runsOnPushTo(text, branch) {
 const deployment = /deploy|gcloud run|vercel|netlify|wrangler|kubectl|terraform apply|publish|gh release|semantic-release|docker push|aws s3 sync|firebase hosting|pages-build/i;
 const hosts = /^(?:vercel\.json|\.vercel\/project\.json|netlify\.toml|wrangler\.(?:toml|jsonc?)|fly\.toml|render\.yaml|firebase\.json|amplify\.yml|\.gitlab-ci\.yml|cloudbuild\.yaml)$/;
 
+// Name what a person has to open by hand. A label on every workflow would say nothing.
+const PLAIN_ACTION = /^actions\/(?:checkout|cache|setup-[a-z]+|upload-artifact|download-artifact)@[\w.-]+$/;
+const PLAIN_COMMAND = /^(?:echo|true|exit|cd|ls|mkdir|pwd|sleep)$/;
+function unseen(step) {
+  if (step?.uses !== undefined) {
+    if (typeof step.uses !== 'string') return ['an unreadable step'];
+    if (PLAIN_ACTION.test(step.uses)) return [];
+    return [/^[\w./-]{1,80}(?:@[\w./-]{1,60})?$/.test(step.uses) ? step.uses : 'an action'];
+  }
+  if (typeof step?.run !== 'string') return ['an unreadable step'];
+  // Redirects, substitutions and continued lines can hide a command, so never call them plain.
+  if (/[`<>\\]|\$\(/.test(step.run)) return ['a shell script'];
+  const names = step.run.split(/\n|&&|\|\|?|;|&/).map(s => s.trim()).filter(s => s && !s.startsWith('#')).map(s => s.split(/\s+/)[0]);
+  // The first word only, and only when it looks like a program, so an inline value is never printed.
+  return names.filter(n => !PLAIN_COMMAND.test(n)).map(n => /^(?:npm|npx|pnpm|yarn|bun|node|deno|make|just|task|python3?|pip|uv|go|cargo|gradle|mvn|bash|sh|gh|git|docker|ruby|bundle)$/.test(n) ? n : 'a command or script');
+}
+
 export function workflowReport(files, read, branch) {
   const rows = new Map();
   for (const f of files.filter(f => /^\.github\/workflows\/[^/]+\.ya?ml$/i.test(f))) {
     const text = read(f), doc = mapping(text ?? '');
-    const events = triggers(doc), targets = [];
+    const events = triggers(doc), targets = [], open = new Set();
     let unresolved = !events || !doc?.jobs || typeof doc.jobs !== 'object' || Array.isArray(doc.jobs);
     for (const job of Object.values(doc?.jobs ?? {})) {
       if (!job?.uses && !Array.isArray(job?.steps)) unresolved = true;
       if (job?.uses) {
         if (typeof job.uses === 'string' && /^\.\/\.github\/workflows\/[^/]+\.ya?ml$/.test(job.uses)) targets.push(job.uses.slice(2));
-        else unresolved = true;
+        else open.add('a workflow in another repository');
       }
       for (const step of Array.isArray(job?.steps) ? job.steps : []) {
-        if (step?.uses || typeof step?.run !== 'string' || !deployment.test(step.run)) unresolved = true;
+        for (const item of unseen(step)) open.add(item);
       }
     }
-    rows.set(f, { events, targets, unresolved, name: doc?.name, downstream: [], deploy: deployment.test(text || '') });
+    rows.set(f, { events, targets, unresolved, open: [...open], name: doc?.name, downstream: [], deploy: deployment.test(text || '') });
   }
   // workflow_run points backwards to one or more named workflows.
   const byName = new Map();
@@ -131,7 +148,7 @@ export function workflowReport(files, read, branch) {
   const lines = ['## Workflow candidates (default branch ' + (branch ? branch + ' from local origin/HEAD' : 'unknown') + ')',
     '', 'Static evidence only. Check job conditions, scripts, actions, remote settings and external hosting before assuming a push is safe.'];
   for (const [f, row] of rows) {
-    const { events, targets, unresolved, deploy } = row;
+    const { events, targets, unresolved, open, deploy } = row;
     const names = Object.keys(events || {});
     const auto = names.some(n => !['workflow_dispatch', 'workflow_call', 'repository_dispatch'].includes(n));
     const status = pushStatus(events, branch);
@@ -145,7 +162,8 @@ export function workflowReport(files, read, branch) {
       row.downstream.length && 'can trigger ' + row.downstream.join(', '),
       [...targets, ...row.downstream].some(t => ships.has(t)) && 'possible indirect deployment',
       events?.workflow_run && 'indirect run after another workflow',
-      (unresolved || targets.some(t => !rows.has(t))) && 'unresolved actions, scripts or workflow details',
+      (unresolved || targets.some(t => !rows.has(t))) && 'unresolved workflow details',
+      open.length && 'unresolved, open by hand: ' + open.slice(0, 5).join(', ') + (open.length > 5 ? ' and ' + (open.length - 5) + ' more' : ''),
     ];
     lines.push(`- \`${f}\`: ${details.filter(Boolean).join(' · ')}`);
   }

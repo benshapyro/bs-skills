@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Read-only repository inventory. Instruction discovery estimates startup, never proves delivery.
 import { execFileSync, spawnSync } from 'node:child_process';
-import { existsSync, lstatSync, readFileSync } from 'node:fs';
+import { existsSync, lstatSync, readFileSync, readlinkSync } from 'node:fs';
 import { basename, dirname, join, resolve, relative, isAbsolute, posix } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { mapping, workflowReport } from './inventory-workflows.mjs';
@@ -52,8 +52,20 @@ function lines(text) {
   return text.split('\n').length;
 }
 
+/** One hop only, inside the repo. CLAUDE.md linked to AGENTS.md is a normal setup. */
+function linkTarget(repo, f) {
+  try {
+    if (!lstatSync(join(repo, f)).isSymbolicLink()) return f;
+    const target = readlinkSync(join(repo, f));
+    const path = posix.join(posix.dirname(f), target);
+    return isAbsolute(target) || path.startsWith('..') ? null : path;
+  } catch { return f; }
+}
+
 export function safeRead(repo, f) {
   if (SECRET_NAME.test(f) || isAbsolute(f)) return null;
+  if (isInstructionFile(f)) f = linkTarget(repo, f);
+  if (f === null || SECRET_NAME.test(f)) return null;
   try {
     const path = resolve(repo, f);
     const rel = relative(repo, path);
@@ -108,9 +120,12 @@ function estimates(repo, files, tracked, opts) {
   const paths = (dir, names) => names.map(n => posix.join(dir, n)).filter(f => files.has(f));
   const claudeFiles = dirs.flatMap(dir => paths(dir, ['CLAUDE.md', '.claude/CLAUDE.md', 'CLAUDE.local.md']));
   const agents = dirs.flatMap(dir => paths(dir, ['AGENTS.md', '.claude/AGENTS.md']));
-  const expected = new Map(), issues = new Set(), codex = [];
+  const expected = new Map(), seen = new Set(), issues = new Set(), codex = [];
   function visit(f, depth = 0) {
-    if (expected.has(f)) return;
+    // A link and its target are one file, loaded once.
+    const real = linkTarget(repo, f) ?? f;
+    if (seen.has(real)) return;
+    seen.add(real);
     const text = files.has(f) ? safeRead(repo, f) : null;
     if (text === null || depth > 5) { issues.add('Claude unresolved import or file ' + f); return; }
     expected.set(f, [...text].length);

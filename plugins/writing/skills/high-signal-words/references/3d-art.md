@@ -1,0 +1,44 @@
+# 3D art pipeline
+
+Making 3D assets: modeling, sculpting, retopology, UVs, baking, texturing, rigging, and export.
+
+- **3D art pipeline**: The sequence of steps that turns a 3D idea into a game-ready asset, typically concept, blockout, modeling or sculpting, retopology, UVs, baking, texturing, rigging, and engine import. _Reach for it when:_ Planning or fixing how 3D assets get made. _Don't confuse with:_ Asset pipeline.
+- **Concept art**: Drawings or paintings that explore the look of characters, environments, or objects before they are built. _Reach for it when:_ Deciding the look before modeling.
+- **Blockout**: Building a rough version of a 3D scene or asset from simple shapes to test scale, composition, and proportions. _Reach for it when:_ Checking scale and layout before detailed modeling. _Don't confuse with:_ Grayboxing.
+- **3D modeling**: Creating 3D shapes from polygons, curves, or other geometry. _Reach for it when:_ Making 3D objects. _Don't confuse with:_ Sculpting.
+- **Digital sculpting**: Shaping a high-detail 3D model as if it were clay, used for organic forms and fine surface detail. _Reach for it when:_ Detailed organic shapes. _Don't confuse with:_ 3D modeling.
+- **High-poly vs low-poly**: High-poly models have many polygons and capture fine detail; low-poly models have fewer polygons and are cheap enough to render in real time. _Reach for it when:_ Detail versus performance.
+- **Retopology**: Rebuilding a high-detail model with cleaner, lower-polygon geometry suitable for animation and real-time rendering. _Reach for it when:_ Sculpted models too heavy or messy to animate.
+- **Topology / edge flow**: How a mesh's polygons are arranged, which affects how it deforms when animated and how it looks when smoothed. _Reach for it when:_ Models pinching or deforming badly when animated.
+- **Polygon / triangle count (polycount)**: The number of polygons or triangles in a model, used as a budget for performance. _Reach for it when:_ Models too heavy to render. _Don't confuse with:_ LOD.
+- **UV unwrapping**: Flattening a 3D model's surface into 2D coordinates so textures can be applied to it. _Reach for it when:_ Textures looking stretched or misplaced.
+- **UV seams**: Edges where a model's surface is cut so it can be laid flat for texturing, ideally placed where they are hard to see. _Reach for it when:_ Visible lines in textures. _Don't confuse with:_ UV unwrapping.
+- **Texel density**: How many texture pixels cover a given amount of a model's surface, which should be consistent across assets so detail looks even. _Reach for it when:_ Some objects looking sharper or blurrier than others.
+- **Texture baking**: Transferring detail from a high-poly model or lighting into texture maps for a low-poly model. _Reach for it when:_ Capturing detail without extra polygons.
+- **Normal map baking**: Baking surface detail from a high-poly model into a normal map that makes a low-poly model look detailed under lighting. _Reach for it when:_ Low-poly models looking flat. _Don't confuse with:_ Normal mapping.
+- **Ambient occlusion (AO)**: Shading in creases, corners, and contact areas where light is blocked, adding depth; also a baked texture map storing this shading. _Reach for it when:_ Objects looking flat where surfaces meet.
+- **Texture maps (PBR set)**: The images that define a material's look, commonly base color (albedo), normal, roughness, metallic, and ambient occlusion. _Reach for it when:_ Setting up a realistic material.
+- **Albedo / base color**: The base color of a surface without lighting or shadow information. _Reach for it when:_ Baked lighting showing up in a color texture.
+- **Roughness and metallic maps**: Texture maps that control how rough or shiny a surface is and whether it behaves like metal. _Reach for it when:_ Materials looking uniformly shiny or dull.
+- **Trim sheet**: A texture containing reusable strips of detail, such as edges, panels, or moldings, mapped onto many parts of models. _Reach for it when:_ Repeating detail across many environment pieces. _Don't confuse with:_ Tiling texture.
+- **Tiling / seamless texture**: A texture that repeats across a surface without visible seams. _Reach for it when:_ Visible seams on repeated surfaces.
+- **Decals**: Images projected or placed onto surfaces to add detail such as dirt, cracks, signs, or bullet holes. _Reach for it when:_ Adding surface detail without new models.
+- **Vertex colors**: Colors stored on a mesh's vertices, often used to blend materials, add variation, or control effects without textures. _Reach for it when:_ Blending materials across a surface.
+- **Kitbashing**: Building new models by combining pieces from existing models or kits. _Reach for it when:_ Making many assets quickly from shared parts. _Don't confuse with:_ Modular assets.
+- **Modular assets / modular kit**: Environment pieces designed to fit together on a grid, such as walls, floors, and corners, so levels can be assembled from them. _Reach for it when:_ Building many environments from reusable pieces. _Don't confuse with:_ Kitbashing.
+- **Hard-surface modeling**: Modeling man-made objects with defined edges and mechanical forms, such as vehicles, weapons, and machinery. _Reach for it when:_ Mechanical objects. _Don't confuse with:_ Organic modeling.
+- **Silhouette**: The outline shape of a character or object, which should be recognizable even without detail or color. _Reach for it when:_ Characters hard to tell apart at a glance. _Don't confuse with:_ Readability.
+- **Rigging**: Building a skeleton and controls for a 3D model so it can be posed and animated. _Reach for it when:_ A model that needs to move. _Don't confuse with:_ Skinning.
+- **Skeleton / armature**: The hierarchy of bones inside a rig that deform a model. _Reach for it when:_ Defining how a model bends.
+- **Skinning / weight painting**: Binding a mesh to bones and assigning how much each bone influences each part of the mesh. _Reach for it when:_ Mesh collapsing or stretching at joints. _Don't confuse with:_ Rigging.
+- **Blend shapes / morph targets**: Stored alternate shapes of a mesh, such as facial expressions, blended in to animate deformation. _Reach for it when:_ Facial animation or shape changes.
+- **FK vs IK (animation)**: Forward kinematics poses a limb by rotating each joint from the base outward; inverse kinematics places the end, such as a hand or foot, and calculates the joints. _Reach for it when:_ Choosing how to pose limbs. _Don't confuse with:_ Inverse kinematics.
+- **Animation retargeting**: Applying animations made for one skeleton to another with different proportions. _Reach for it when:_ Reusing animations across characters.
+- **Keyframe animation**: Animation defined by poses at specific frames, with the software filling in the frames between. _Reach for it when:_ Hand-authored animation. _Don't confuse with:_ Procedural animation.
+- **Smoothing groups / hard and soft edges**: Settings that control whether edges between faces look sharp or smooth when shaded. _Reach for it when:_ Models showing unwanted facets or overly soft edges.
+- **Flipped normals**: Faces whose outward direction is reversed, which can make them appear invisible or lit incorrectly. _Reach for it when:_ Parts of a model invisible or dark.
+- **Texture compression**: Reducing texture memory and file size with formats designed for GPUs, at some cost to quality. _Reach for it when:_ Textures using too much memory.
+- **Channel packing**: Storing different grayscale maps, such as roughness, metallic, and AO, in the red, green, and blue channels of one texture to save memory. _Reach for it when:_ Too many separate texture files.
+- **Mesh export formats (FBX, glTF)**: File formats used to move 3D models, rigs, and animations between tools and engines. _Reach for it when:_ Models losing rigs, materials, or scale when imported.
+- **LOD authoring**: Creating simpler versions of a model for use at greater distances. _Reach for it when:_ Detailed models rendered far away. _Don't confuse with:_ LOD.
+- **Procedural texturing / materials**: Generating textures or materials with rules and nodes rather than painting them by hand, so they can vary and be adjusted. _Reach for it when:_ Hand-painting many variations.

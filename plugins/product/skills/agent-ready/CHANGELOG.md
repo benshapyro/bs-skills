@@ -6,6 +6,8 @@ A record of every change to this skill, most recent first.
 
 At the owner's request, replace the single readiness grade with action-by-action findings for Claude Code and Codex. Quick review, full audit and approved local improvements have separate scopes. Adoption is optional and cannot authorize work. Load specialist references only for the requested topic. Keep instruction auditing available as a focused review and compare with Claude's optional built-in audit. This reduces routine reading without dropping the checks for serious risks.
 
+Rebuilt on v6.0 on 2026-12-24, at Ben's request. It keeps v6.0's fixes: the inventory runs first, the done-gate example blocks, and lint, type and test commands may run in a temporary copy. The description keeps v6.0's trigger phrases, because the shorter one stopped loading the skill for "our CLAUDE.md is too big" and "set up Claude Code on this repo".
+
 ### Historical observations moved from the previous guide
 
 These observations describe the earlier trials only. Current recommendations are in the skill and its references.
@@ -19,6 +21,7 @@ At the owner's request, establish permission boundaries before suggesting fewer 
 - List all workflows, follow local calls, expose unresolved triggers, measure descriptions consistently, query Git ignore rules and separate estimated Claude and Codex startup files.
 - Check approved moves against the delivered files and scope. Track the whole task across commits. Replay each patch and reverse it in a temporary Git index.
 - Add negative tests, revisit the overnight prompt scenario and include the licensed offline YAML parser. Run `node --test scripts/test/*.test.mjs`. A passing structural check cannot certify live enforcement.
+- After a review on 2026-12-23: the delivery check accepts files with Windows line endings and leaves out files the person ignores in their own Git settings; the done-gate example blocks again and is tested from the text as printed; the inventory is run first, directly on the checkout, and names the actions and commands to open by hand; linked instruction files are read; lint, type and test commands may run in a temporary copy. The overnight-prompts graders name specific findings again.
 
 ## v5.0 — 2026-12-10 14:00 PST
 

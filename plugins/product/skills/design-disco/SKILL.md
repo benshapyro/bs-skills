@@ -2,7 +2,7 @@
 name: design-disco
 description: Runs discovery and alignment for a product's design system, whether one exists already, there is nothing, or the product itself is not built yet, from an alignment gate and a framed interview to a core idea, a written brief, measured checks, a cold review, a look the decision-maker picked, and a kit. Use when someone asks whether a product has a design system, wants one, wants to fix an inconsistent UI, asks "should we use shadcn (or MUI, or Tailwind UI)", needs the brand, look and first screens for a new product, or wants a redesign agreed before anyone builds it, even if nobody says "design system". Not for building individual screens after the kit is agreed, for brand identity work with no product planned, or for a one-off page restyle.
 metadata:
-  version: "2.0"
+  version: "3.0"
 ---
 
 # Design disco
@@ -19,7 +19,8 @@ The lesson in one line: align before drawing, find the idea before the look, che
 - **Every "pass" carries its proof** next to it (a number, a screenshot, a test). No proof, not passing.
 - **One idea per screen** in anything the owner or decider reads. Decks and docs that try to show everything do not get read.
 - **One decision log per topic**, updated on every decision, with the options considered and which earlier decision it amends. **Re-read it before publishing anything**, so a page never says something is pending that was already decided.
-- **Don't be different for its own sake.** Common choices (a warm off-white page, a calm serif, large type) usually exist for good reasons. A product stands out through its idea, voice and safety, not by making the design worse.
+- **Don't be different for its own sake, and don't repeat yourself by accident.** Common choices (large type, plain words, clear contrast) usually exist for good reasons, and a product stands out through its idea, voice and safety, not by making the design worse. But a choice that also matches the owner's last project, or your own usual look, has to be named out loud and approved, not arrived at by drift.
+- **Examples in this skill show the form of an answer, never the answer.** They come from earlier engagements in different fields. Never lift an idea, palette, font or motion from them.
 - **Safety and navigation patterns are decided on real app structure**, not on a style page. A style page can set the principle ("help is always one tap away"); where it lives is decided with the screens.
 - Public text (pull requests, commits, issues) reads as professional team work, with no internal process notes.
 
@@ -32,12 +33,15 @@ Before any question, post a short gate and get the owner's OK or edits. Scale it
 - **Research** you plan to do and what it should settle.
 - **Product definition check:** how defined is the product? If the form (app, web, text messages) or the core flows are still open, keep the system form-neutral and label any screens as exploration. Flag it now, not after the brand is done.
 - **Who decides, and in what order** (for example the owner, then the client, then users), and what each needs to see. Plan the decider's page from here (step 7).
+- **Look-alike sources:** before any idea is drawn up, list the owner's recent design work (earlier briefs, kits, decks and design artifacts you can find, including ones made by Claude) and your own usual look. Write one line for each: its core idea, colours, type and motion. These are treated as already taken.
 - **Bias check:** if the product gets its own brand or an endorsed one, hold back the client's current visual look until the feeling is decided, then use it only as a clash check. If it sits under their brand, read it right after "whose brand" and record only hard facts (name, colors, type, tone) as constraints.
 
 Then pick the path:
 - **Path A, nothing exists in the product:** a live product with no tokens file, no shared components, styles copied page to page.
 - **Path B, something exists:** a tokens or theme file, a component library, a design file, or brand guidelines. Find it first (instruction files such as CLAUDE.md, the Tailwind config, theme files, `components/ui`, brand docs, a brand skill). The job is **audit and extend, not replace**. A full redesign on path B needs the owner to say so.
 - **Path C, the product is not built yet:** no code, no users, maybe no chosen form. Brand, system and first screens are designed together. Steps 1 and 2 become "gather inputs" (below), and step 9 does not apply.
+
+**Demo or simulation, with no product given:** make up a product as far as possible from the look-alike sources (a different field, audience and mood), say what you checked it against, and label everything as fictional.
 
 ## Step 1. Look at today (paths A and B)
 
@@ -52,7 +56,7 @@ Then pick the path:
 
 From the analytics tool: traffic by device, the main funnels and where people drop off, the most visited screens. Check what an event actually measures before trusting a drop-off (an event that fires on page load is not a user quitting). Give each number a confidence: checked live, one-time reading, or a guess.
 
-Path C: name the hardest real conditions instead (older eyes, a hard day, 3 a.m., weak signal) and any research on the audience.
+Path C: name the hardest real conditions instead (for example glare, noise, sweaty or gloved hands, weak signal, a hard day, first use) and any research on the audience.
 
 ## Step 3. Interview the owner
 
@@ -98,9 +102,9 @@ Questions 3, 15, 17, 19 and 20 are asked on every path.
 
 ## Step 4. Find the idea, then play it back
 
-**Widen first.** Look at references inside the category, to see what is overused, and outside it, for craft (well-made products the owner or the field admires). Note any look-alikes, but weigh them against the "don't be different for its own sake" rule.
+**Widen first.** Look at references inside the category, to see what is overused, and outside it, for craft (well-made products the owner or the field admires). Then compare against the look-alike sources from step 0: the owner's own recent work and your usual look, not only the category. Weigh what you find against the "don't be different for its own sake" rule, and record the check in the brief.
 
-**Core idea.** Brainstorm 5 to 7 candidate ideas the whole brand can hang on (a metaphor or a promise). For each: how it would look, how it would sound, and the trap to watch for. Add guard rails for the audience (for example "a lamp, never a porch light" for people waiting on someone). The owner picks a shortlist to explore in step 7, or one to go with. For a small or internal product, shrink this to two or three ideas in one message.
+**Core idea.** Brainstorm 5 to 7 candidate ideas the whole brand can hang on (a metaphor or a promise), drawn from at least four different territories (for example a place, an object, a role, a medium, a game, a ritual), and include one that is the deliberate opposite of the obvious answer. If two ideas share a territory, or one shares an idea, palette, type or motion with a look-alike source, replace it or label it as a deliberate reuse for the owner to approve. For each: how it would look, how it would sound, and the trap to watch for. Add guard rails for the audience in the form "an X, never a Y", written fresh for this product. The owner picks a shortlist to explore in step 7, or one to go with. For a small or internal product, shrink this to two or three ideas in one message.
 
 **Principles and personality.** Write 3 to 5 principles as trade-offs ("quiet over clever") and the personality as what it is and what it never is.
 
@@ -114,6 +118,7 @@ One file in the project's shared folder, or a shared document if the team edits 
 - Open questions, each naming who decides.
 - What we know about today, or the inputs on path C (numbers, counts, a link to the screenshots).
 - Still to produce.
+- Look-alike check: what the idea and look were compared against, and what is shared, if anything.
 - Decision log: date, decision, options considered, who, where (call, comment, chat). The tooling choice goes here, last.
 
 The brief is the source of truth. Every later page links to it, and changes are made there first.
@@ -132,7 +137,7 @@ Keep them as a script or checklist that runs on any screen. Run them on every lo
 ## Step 7. Make looks, review cold, let the decider pick
 
 **Making looks.** Use a design generator such as Juice only if the owner wants one (question 18); otherwise the agent (Claude, Codex or another) designs the looks directly. Either way:
-- Brief short and open: the audience, the feeling, the idea and the must-haves (for example "say it's an AI", "a help link on screen", "easy to read for older eyes"). Fixing the layout, words and colors leaves only paint to change.
+- Brief short and open: the audience, the feeling, the idea and the must-haves (for example "say it's an AI", "a help link on screen", "readable in glare"). Fixing the layout, words and colors leaves only paint to change.
 - Change one thing per comparison, and show each idea on two moments (an ordinary one and a hard one).
 - With a tool, check its limits before writing prompts (one screen per run, side-by-side requests ignored, website runs not visible to the agent) and budget the runs.
 - Mine the results for words and interactions as well as looks, and ignore features the tool invents.
@@ -140,7 +145,7 @@ Keep them as a script or checklist that runs on any screen. Run them on every lo
 
 **Narrowing.** Make 3 looks from the brief, or one per shortlisted idea. The owner narrows to 2, and the rest are shown as "also considered". On paths A and B, show each look next to today.
 
-**Cold review.** Before the decider sees the pick, send it to 3 to 5 reviewers (subagents where they exist, otherwise explicit fresh-eyes passes), each in a role chosen for this product and its hardest real users: for example a brand and visual designer, a UX researcher for the main audience, a motion designer if motion carries the idea, and a voice and safety reviewer for the domain. Give each the product facts and a short lens checklist, not your reasoning. Merge the findings and weigh them by how many reviewers raise them: what all of them flag is a must-fix; what one flags is a question, not a verdict. Fix what is clear within decided principles, and bring only the real calls to the owner.
+**Cold review.** Before the decider sees the pick, send it to 3 to 5 reviewers (subagents where they exist, otherwise explicit fresh-eyes passes), each in a role chosen for this product and its hardest real users: for example a brand and visual designer, a UX researcher for the main audience, a motion designer if motion carries the idea, and a voice and safety reviewer for the domain. Always add one look-alike reviewer, given screenshots of the owner's recent work, the category leaders and your usual look, who answers one question: could this be mistaken for any of them? Give each the product facts and a short lens checklist, not your reasoning. Merge the findings and weigh them by how many reviewers raise them: what all of them flag is a must-fix; what one flags is a question, not a verdict. Fix what is clear within decided principles, and bring only the real calls to the owner.
 
 **The decider's page.** Make it for the person named in step 0, in plain words, with internal notes removed (decision numbers, "decided by", internal names): a short look-and-feel page and a clean clickable walkthrough. One decision per page. Share it so the decider can comment directly, and treat comments as input to confirm, not instructions. The decider hears about a change before users see it. Record the pick in the decision log the same day.
 
@@ -168,7 +173,7 @@ List what the kit still lacks (states, components, dark mode, motion, illustrati
 ## Deliverables checklist
 
 Every path:
-- [ ] Gate approved, with who decides and the product definition check
+- [ ] Gate approved, with who decides, the product definition check and the look-alike sources listed
 - [ ] Interview answered; core idea, principles and personality; played back and approved
 - [ ] Brief with decision log
 - [ ] Measured checks, run before review
