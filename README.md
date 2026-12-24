@@ -129,7 +129,13 @@ Use a plugin or a single skill, not both, or you'll have the skill twice.
 | `elon` | `cut-and-simplify` |
 | `build-log` | `lessons-log` |
 
-Claude Code moves `learning-loop` to its new name for you. In Codex, remove it and add `project-setup`. In both, install any plugin that now holds a skill you use.
+What to do depends on where you installed them:
+
+- **Claude app or Cowork:** `learning-loop` is removed and nothing takes its place, including in Claude Code if your plugins sync there. Open **Customize > Plugins** and add `project-setup` from `bs-skills`.
+- **Claude Code, with `claude plugin install`:** `learning-loop` moves to its new name for you.
+- **Codex:** remove `learning-loop` and add `project-setup`.
+
+Then add any other plugin that now holds a skill you use.
 
 ## For contributors
 
