@@ -1,0 +1,45 @@
+# Sound design and game audio
+
+Sound effects, ambience, music that reacts to play, mixing, loudness, and spatial audio.
+
+- **Sound design**: Creating and shaping the sounds of a product, film, or game, including effects, ambience, and interface sounds, to support meaning, feedback, and mood. _Reach for it when:_ "it needs sound" or sounds feeling wrong. _Don't confuse with:_ Music composition.
+- **Foley**: Sound effects recorded in sync with actions, such as footsteps, cloth movement, or handling objects, to match what is seen. _Reach for it when:_ Actions on screen sounding silent or fake. _Don't confuse with:_ Sound effects (SFX).
+- **Sound effects (SFX)**: Sounds other than music and dialogue that represent events or objects, such as impacts, doors, or interface clicks. _Reach for it when:_ Events needing audible feedback. _Don't confuse with:_ Foley.
+- **Ambience / ambience bed**: Continuous background sound that establishes a place, such as wind, traffic, birds, or room tone. _Reach for it when:_ Scenes sounding empty or dead.
+- **Room tone**: The quiet background sound of a specific space, recorded so edits can be filled without noticeable silence. _Reach for it when:_ Edits leaving unnatural gaps of silence. _Don't confuse with:_ Ambience.
+- **Diegetic vs non-diegetic sound**: Diegetic sound exists in the story world and characters could hear it; non-diegetic sound, such as a score or interface sound, is added for the audience. _Reach for it when:_ Deciding whether a sound belongs in the world. _Don't confuse with:_ Diegetic UI.
+- **Adaptive music**: Music that changes in response to what is happening, such as combat starting, tension rising, or a location changing. _Reach for it when:_ Music that stays the same regardless of gameplay. _Don't confuse with:_ Interactive music.
+- **Interactive music**: Music that responds to player actions or choices directly, such as notes triggered by movement or rhythm tied to input. _Reach for it when:_ Music the player influences. _Don't confuse with:_ Adaptive music.
+- **Horizontal resequencing**: Changing music by switching between different musical segments, such as from an exploration piece to a combat piece. _Reach for it when:_ Music needing to move between different sections. _Don't confuse with:_ Vertical layering.
+- **Vertical layering / vertical remixing**: Changing music by adding or removing layers, such as adding percussion or strings as intensity rises, while the underlying piece continues. _Reach for it when:_ Music intensity needing to rise and fall smoothly. _Don't confuse with:_ Horizontal resequencing.
+- **Musical stinger**: A short musical phrase triggered by an event, such as discovering something, winning, or being spotted. _Reach for it when:_ Marking a moment with music.
+- **Leitmotif**: A recurring musical theme associated with a character, place, or idea. _Reach for it when:_ Giving characters or places a musical identity.
+- **Transition segment**: A short piece of music that bridges two musical states so the change doesn't sound abrupt. _Reach for it when:_ Music jumping abruptly between states. _Don't confuse with:_ Crossfade.
+- **Mixing**: Balancing and combining multiple audio tracks, adjusting levels, panning, EQ, and effects so each element is clear. _Reach for it when:_ Sounds competing or drowning each other out. _Don't confuse with:_ Mastering.
+- **Mastering**: The final processing of a finished mix to set overall loudness, tone, and consistency for release. _Reach for it when:_ Preparing final audio for release. _Don't confuse with:_ Mixing.
+- **Ducking / sidechain**: Automatically lowering one sound, such as music, while another, such as dialogue, plays, so the important sound stays clear. _Reach for it when:_ Dialogue or cues lost under music.
+- **Loudness normalization / LUFS**: Adjusting audio to a standard perceived loudness, measured in LUFS, so different sounds or tracks play at consistent levels. _Reach for it when:_ Some sounds much louder than others. _Don't confuse with:_ Peak level.
+- **Dynamic range**: The difference between the quietest and loudest parts of audio. _Reach for it when:_ Audio sounding flat or having sudden jumps in volume.
+- **Compression (audio)**: Reducing the difference between loud and quiet parts of a sound, making levels more even. _Reach for it when:_ Sounds with uneven volume. _Don't confuse with:_ Audio file compression.
+- **Limiter**: A processor that prevents audio from exceeding a set level, avoiding clipping. _Reach for it when:_ Audio distorting at loud peaks. _Don't confuse with:_ Compression.
+- **Clipping**: Distortion that happens when an audio signal exceeds the maximum level that can be represented. _Reach for it when:_ Crackling or harsh distortion at loud moments.
+- **EQ (equalization)**: Adjusting the level of specific frequency ranges in a sound, such as cutting low rumble or boosting clarity. _Reach for it when:_ Sounds muddy, harsh, or thin.
+- **Frequency masking**: One sound hiding another in the same frequency range, making the hidden sound hard to hear. _Reach for it when:_ Sounds lost when played together.
+- **ADSR envelope**: How a sound's loudness changes over time: attack (rise), decay (fall to sustain level), sustain (held level), and release (fade after stopping). _Reach for it when:_ Shaping how a sound starts and ends.
+- **Transient**: The short, sharp beginning of a sound, such as the initial hit of a drum or impact, which gives it punch. _Reach for it when:_ Impacts lacking punch.
+- **Spatial audio / 3D audio**: Placing sounds in three-dimensional space around the listener, so they seem to come from specific directions and distances. _Reach for it when:_ Sounds not seeming to come from where their source is. _Don't confuse with:_ Stereo panning.
+- **Stereo panning**: Placing a sound between the left and right channels. _Reach for it when:_ Moving a sound left or right. _Don't confuse with:_ Spatial audio.
+- **HRTF (head-related transfer function)**: A model of how the head and ears change sound from different directions, used to create convincing 3D audio over headphones. _Reach for it when:_ 3D audio over headphones lacking height or direction. _Don't confuse with:_ Spatial audio.
+- **Distance attenuation**: How a sound gets quieter as the listener moves farther from its source. _Reach for it when:_ Distant sounds as loud as nearby ones.
+- **Audio occlusion / obstruction**: Muffling or reducing a sound when walls or objects block the path between source and listener. _Reach for it when:_ Sounds heard clearly through walls.
+- **Reverb**: Reflections of sound in a space that create a sense of room size and character. _Reach for it when:_ Sounds lacking a sense of space. _Don't confuse with:_ Echo.
+- **Doppler effect**: The change in pitch of a sound as its source moves toward or away from the listener, such as a passing vehicle. _Reach for it when:_ Fast-moving objects sounding static.
+- **Audio middleware**: Tools such as Wwise or FMOD that manage game audio separately from engine code, including mixing, adaptive music, and events. _Reach for it when:_ Complex game audio logic built directly in engine code.
+- **One-shot vs looping sound**: A one-shot plays once per trigger; a looping sound repeats until stopped, such as an engine or ambience. _Reach for it when:_ Sounds repeating when they shouldn't, or stopping too soon.
+- **Pitch and volume randomization**: Slightly varying the pitch or volume each time a sound plays so repeated sounds don't feel mechanical. _Reach for it when:_ Repeated sounds like footsteps or shots sounding identical.
+- **Voice limiting / voice stealing**: Capping how many instances of a sound can play at once, and stopping older or quieter ones when the cap is reached. _Reach for it when:_ Many copies of a sound piling up and getting loud.
+- **UI sounds / earcons**: Short sounds that confirm interface actions or convey information, such as clicks, notifications, or errors. _Reach for it when:_ Interface actions lacking audible confirmation.
+- **Sonic branding / audio logo**: A distinctive sound or short musical phrase that identifies a brand, such as a startup chime. _Reach for it when:_ Giving a brand a recognizable sound.
+- **Dialogue mixing / intelligibility**: Balancing and processing dialogue so speech is clear and understandable over music and effects. _Reach for it when:_ Speech hard to understand. _Don't confuse with:_ Ducking.
+- **ADR (automated dialogue replacement)**: Re-recording dialogue in a studio to replace lines recorded on set or in noisy conditions. _Reach for it when:_ Dialogue with poor recording quality.
+- **Audio implementation**: Connecting sounds to game events and states in the engine or middleware, including triggers, parameters, and mixing rules. _Reach for it when:_ Sounds existing but not playing at the right moments.

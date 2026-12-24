@@ -1,0 +1,68 @@
+# Motion and animation
+
+Naming movement: timing, easing, springs, transitions, and polish.
+
+- **Easing**: How an animation's speed changes over its duration. _Reach for it when:_ "make the animation smoother". _Don't confuse with:_ Linear motion.
+- **Ease-out**: An easing that starts fast and ends slow; the usual choice for elements responding to the user. _Reach for it when:_ Entrances, responses to clicks. _Don't confuse with:_ Ease-in.
+- **Ease-in**: An easing that starts slow and ends fast; often feels sluggish in UI. _Reach for it when:_ Exits. _Don't confuse with:_ Ease-out.
+- **Ease-in-out**: An easing that starts slow, speeds up, then slows down; suited to elements moving from one place to another on screen. _Reach for it when:_ Elements moving from one position to another on screen.
+- **Linear easing**: Constant speed; suited to continuous motion like spinners or marquees, rarely to UI transitions. _Reach for it when:_ Spinners, marquees, or continuous loops.
+- **Cubic-bezier**: A curve defined by four numbers that describes a custom easing. _Reach for it when:_ Needing an easing curve between the standard options.
+- **Asymmetric easing**: An easing that speeds up and slows down at different rates, which can feel more natural. _Reach for it when:_ Motion that feels mechanical.
+- **Spring**: Motion driven by physics (stiffness, damping, mass) instead of a fixed duration; settles naturally and handles interruption well. _Reach for it when:_ "more natural". _Don't confuse with:_ Easing curve.
+- **Stiffness / tension**: How strongly a spring pulls toward its target; higher feels snappier. _Reach for it when:_ A spring that feels too soft or too snappy.
+- **Damping**: How quickly a spring stops oscillating; lower damping means more bounce. _Reach for it when:_ A spring that bounces too much or too little.
+- **Mass**: How heavy a spring-animated element feels; more mass is slower. _Reach for it when:_ Motion that should feel heavy or light.
+- **Bounce**: A spring overshooting its target and settling back. _Reach for it when:_ Playful springy motion. _Don't confuse with:_ Overshoot.
+- **Overshoot**: Going slightly past the target before settling. _Reach for it when:_ Motion that goes slightly past its target. _Don't confuse with:_ Bounce, pop in.
+- **Perceptual duration**: How long a spring animation feels finished, even though it keeps settling slightly afterward. _Reach for it when:_ Judging how long a spring animation feels.
+- **Interruptible animation**: An animation that can be smoothly redirected mid-way instead of having to finish first. _Reach for it when:_ Animations that feel laggy when clicked quickly.
+- **Velocity**: Speed and direction of motion; a spring can carry it into the next animation when interrupted. _Reach for it when:_ Animations that restart abruptly after a gesture.
+- **Momentum**: Motion that continues with carried velocity, such as after a flick or drag. _Reach for it when:_ Motion continuing after a gesture. _Don't confuse with:_ Momentum scrolling.
+- **Stagger**: Animating several items one after another with a small delay between each. _Reach for it when:_ "make the list items come in one by one".
+- **Orchestration / choreography**: Timing several animations so they feel like one coordinated motion. _Reach for it when:_ Coordinating several animations. _Don't confuse with:_ Stagger.
+- **Enter / exit animation**: The animation an element plays when added to or removed from the screen. _Reach for it when:_ Elements appearing or disappearing abruptly.
+- **Fade in / fade out**: Appearing or disappearing by changing opacity. _Reach for it when:_ Simple, subtle appearance changes.
+- **Slide in**: Entering by moving in from off-screen. _Reach for it when:_ Panels or toasts entering from an edge.
+- **Scale in**: Appearing by growing from smaller to full size, often with a fade. _Reach for it when:_ Elements appearing by growing. _Don't confuse with:_ Pop in.
+- **Pop in**: Appearing with a slight overshoot, like bouncing into place. _Reach for it when:_ Playful appearance with overshoot. _Don't confuse with:_ Scale in.
+- **Reveal**: Uncovering content gradually, often with a clip-path or mask. _Reach for it when:_ Uncovering content with a wipe or mask.
+- **Crossfade**: One element fading out while another fades in, in the same place. _Reach for it when:_ Swapping one image or state for another in place.
+- **Morph**: One shape smoothly changing into another. _Reach for it when:_ One icon or shape turning into another. _Don't confuse with:_ Shared element transition.
+- **Shared element transition**: An element moving and transforming from one place into another across views, like a thumbnail expanding into a detail page. _Reach for it when:_ "the image should grow into the page". _Don't confuse with:_ Morph, container transform.
+- **Layout animation**: Animating an element's change in size or position instead of letting it snap. _Reach for it when:_ Lists that jump when items are added.
+- **FLIP**: A technique for layout animation: record First and Last positions, Invert the difference with a transform, then Play it back, so layout changes animate cheaply. _Reach for it when:_ Animating layout changes smoothly. _Don't confuse with:_ Layout animation.
+- **Direction-aware transition**: Content sliding one way when going forward and the opposite way when going back, giving navigation a sense of direction. _Reach for it when:_ Navigation that should show forward versus back.
+- **Continuity transition**: A change that keeps users oriented by visually connecting the before and after states. _Reach for it when:_ Keeping users oriented during changes. _Don't confuse with:_ Spatial consistency.
+- **Spatial consistency**: Keeping an element's identity and position consistent across states so users can track where things went. _Reach for it when:_ Users losing track of where an element went.
+- **Origin-aware animation**: An element animating out of the control that triggered it, like a popover growing from its button. _Reach for it when:_ "the menu appears from nowhere".
+- **Transform origin**: The anchor point that scaling or rotation happens around. _Reach for it when:_ Scaling or rotating from the wrong point.
+- **Scroll reveal**: Elements animating into place as they enter the viewport while scrolling. _Reach for it when:_ Content animating in as it scrolls into view. _Don't confuse with:_ Scroll-driven animation.
+- **Scroll-driven animation**: An animation whose progress is tied directly to scroll position, so it moves as the user scrolls. _Reach for it when:_ Animation tied to scroll position. _Don't confuse with:_ Scroll reveal.
+- **Parallax**: Background and foreground moving at different speeds to create a sense of depth. _Reach for it when:_ Adding depth to scrolling scenes.
+- **Page transition**: An animation played when navigating from one page or route to another. _Reach for it when:_ Animating navigation between pages. _Don't confuse with:_ View transition.
+- **View transition**: A browser feature that animates between two states or pages, connecting shared elements. _Reach for it when:_ Animating between pages or states on the web.
+- **Press / tap feedback**: A small visual response, often a slight scale-down, when a control is pressed. _Reach for it when:_ "the buttons feel dead".
+- **Hold to confirm**: Requiring the user to hold a button while a progress indicator fills, to prevent accidental destructive actions. _Reach for it when:_ Destructive actions where accidental taps are costly.
+- **Swipe to dismiss**: Dragging an element off-screen to close it. _Reach for it when:_ Closing toasts, drawers, or cards on touch.
+- **Rubber-banding (overscroll)**: Resistance and snap-back when dragging past a boundary, as in iOS overscroll. _Reach for it when:_ The iOS-style bounce at scroll edges. _Don't confuse with:_ Rubber-banding (difficulty, network).
+- **Drag to reorder**: Dragging list items to rearrange them while others move aside. _Reach for it when:_ Letting users arrange lists themselves.
+- **Shake / wiggle**: A quick side-to-side motion signaling an error or rejected input. _Reach for it when:_ Signaling a rejected input or wrong password.
+- **Ripple**: A circle expanding from the tap point to confirm a press. _Reach for it when:_ Confirming a tap, Material-style.
+- **Anticipation**: A small movement in the opposite direction before the main motion, hinting at what is about to happen. _Reach for it when:_ Adding a wind-up before motion. _Don't confuse with:_ Follow-through.
+- **Follow-through**: Parts continuing to move and settle after the main motion stops, adding a sense of weight. _Reach for it when:_ Adding weight after motion stops. _Don't confuse with:_ Anticipation.
+- **Squash and stretch**: Deforming an element along its direction of motion to suggest weight, speed, and flexibility. _Reach for it when:_ Making motion feel lively or weighty.
+- **Microinteraction**: A small, contained interaction with feedback, such as a like button animation or a toggle. _Reach for it when:_ Small feedback moments like liking or toggling.
+- **Skeleton shimmer**: A moving sheen across a skeleton placeholder while content loads. _Reach for it when:_ Loading placeholders that should feel active.
+- **Number ticker / count-up**: Digits rolling or counting up to a new value. _Reach for it when:_ Animating changing numbers. _Don't confuse with:_ Tabular numerals.
+- **Text morph**: Text animating character by character when its value changes. _Reach for it when:_ Numbers or labels changing and needing attention drawn to the change.
+- **Typewriter effect**: Text appearing one character at a time. _Reach for it when:_ Text appearing as if typed.
+- **Marquee**: Content scrolling continuously in a loop. _Reach for it when:_ Showing more logos or text than fits, in a loop.
+- **Pulse**: A gentle repeating change in scale or opacity to draw attention. _Reach for it when:_ Drawing attention to a live or pending element.
+- **Idle animation**: Subtle motion while an element waits to be interacted with. _Reach for it when:_ Static elements that should feel alive.
+- **Purposeful animation**: Motion that serves a function, such as orienting, giving feedback, or showing relationships, rather than decorating. _Reach for it when:_ Deciding whether an animation earns its place.
+- **Frequency of use**: The principle that the more often users see an animation, the shorter and subtler it should be. _Reach for it when:_ Animations users see constantly feeling slow.
+- **Duration**: How long an animation takes; most UI motion falls roughly in the 150–300 ms range. _Reach for it when:_ Animations feeling too slow or too fast.
+- **Jank**: Visible stutter when frames are dropped during animation or scrolling. _Reach for it when:_ "it feels choppy". _Don't confuse with:_ Frame pacing.
+- **Compositing**: Letting the GPU move or fade an element on its own layer without recalculating layout or repainting. _Reach for it when:_ Keeping animations smooth. _Don't confuse with:_ Hardware acceleration.
+- **Layout thrashing**: Animating properties like width or top that force layout recalculation every frame, causing jank. _Reach for it when:_ Animations that stutter. _Don't confuse with:_ Compositing.

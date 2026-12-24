@@ -1,0 +1,80 @@
+# Layout, typography, color, and visual craft
+
+How a screen is arranged and styled, and words for reviewing visual quality.
+
+- **Visual hierarchy**: Arranging size, weight, color, and position so the most important thing is seen first. _Reach for it when:_ "it all looks the same importance", "make it pop".
+- **Proximity / grouping**: Placing related items close together and unrelated ones apart so relationships are visible without lines or boxes. _Reach for it when:_ "these should feel like a group".
+- **Alignment**: Lining elements up along shared edges or axes so the layout feels ordered. _Reach for it when:_ "it looks messy". _Don't confuse with:_ Optical alignment.
+- **Optical alignment**: Adjusting position by eye rather than by exact measurements, because some shapes (icons, triangles, rounded letters) look off-center when mathematically centered. _Reach for it when:_ "the icon looks off" even though the numbers match.
+- **Whitespace / negative space**: Empty space around and between elements, used to separate and emphasize. _Reach for it when:_ "it feels cramped", "give it room to breathe".
+- **Spacing scale**: A fixed set of spacing values (such as 4, 8, 12, 16, 24) used everywhere instead of arbitrary gaps. _Reach for it when:_ "the spacing is inconsistent". _Don't confuse with:_ 8-point grid.
+- **8-point grid**: A spacing system where sizes and gaps are multiples of 8 (with 4 as a half step). _Reach for it when:_ Making spacing consistent. _Don't confuse with:_ Spacing scale.
+- **Visual rhythm**: A consistent, repeating pattern of spacing, sizes, or elements that makes a layout feel coherent. _Reach for it when:_ A page that feels random or uneven in its spacing.
+- **Density**: How much content fits in a given area; compact for expert tools, spacious for casual reading. _Reach for it when:_ "show more at once" vs "too much on screen".
+- **Content max-width**: A limit on how wide a content column gets, so lines stay readable on large screens. _Reach for it when:_ "the text stretches across my monitor". _Don't confuse with:_ Measure.
+- **Gutters**: The spaces between columns in a grid. _Reach for it when:_ Columns feeling cramped or too far apart. _Don't confuse with:_ Margins.
+- **Bento grid**: A layout of tiles of different sizes arranged like a bento box, each tile holding one piece of content. _Reach for it when:_ "a grid of mixed-size cards".
+- **Masonry**: A grid where items of different heights stack into columns without fixed row heights. _Reach for it when:_ A Pinterest-style grid. _Don't confuse with:_ Bento grid.
+- **Card grid**: A grid of uniform cards. _Reach for it when:_ Showing many similar items.
+- **Holy grail layout**: A page with a header, footer, main content, and two side columns. _Reach for it when:_ Describing a classic header, footer, and side-column page.
+- **Sticky elements**: Elements that scroll with the page until they reach an edge, then stay fixed there. _Reach for it when:_ Headers that should stay visible while scrolling. _Don't confuse with:_ Fixed elements.
+- **Z-index / layering scale**: A planned set of stacking levels for overlapping elements (content, dropdowns, modals, toasts). _Reach for it when:_ "the dropdown appears behind the modal".
+- **Above the fold**: The part of a page visible without scrolling. _Reach for it when:_ Deciding what must be visible before scrolling.
+- **Full bleed**: Content, usually an image, that extends to the edges of the screen with no margin. _Reach for it when:_ Images that stop short of the edges.
+- **F-pattern / Z-pattern**: Common eye-scanning paths on text-heavy pages (F) and sparse pages (Z). _Reach for it when:_ Deciding where to place key content.
+- **Safe area**: The part of a screen not covered by notches, rounded corners, or system bars. _Reach for it when:_ Mobile layouts where content gets cut off. _Don't confuse with:_ Overscan.
+- **Thumb zone**: The area of a phone screen easy to reach with the thumb holding it. _Reach for it when:_ Placing primary actions on mobile.
+- **Breakpoint**: A screen width at which a responsive layout changes. _Reach for it when:_ Responsive layouts that change at screen widths. _Don't confuse with:_ Container query.
+- **Container query**: A style rule based on the size of an element's container rather than the whole screen, so a component adapts wherever it is placed. _Reach for it when:_ "this card should change layout depending on where it's used". _Don't confuse with:_ Breakpoint.
+- **Fluid type and spacing**: Sizes that scale smoothly with the viewport instead of jumping at breakpoints. _Reach for it when:_ Sizes that jump awkwardly between screen sizes.
+- **Type scale**: A planned set of font sizes with consistent ratios between steps. _Reach for it when:_ "the headings are random sizes". _Don't confuse with:_ Modular scale.
+- **Modular scale**: A type or size scale where each step is the previous multiplied by a fixed ratio. _Reach for it when:_ Building a consistent size scale from a ratio. _Don't confuse with:_ Type scale.
+- **Line height / leading**: The vertical distance between lines of text. _Reach for it when:_ "the lines are too tight".
+- **Tracking / letter-spacing**: Uniform spacing added or removed between all letters in a run of text. _Reach for it when:_ Adjusting spacing across all letters. _Don't confuse with:_ Kerning.
+- **Kerning**: Adjusting the space between specific pairs of letters so they look evenly spaced. _Reach for it when:_ Fixing awkward gaps between specific letter pairs. _Don't confuse with:_ Tracking.
+- **Measure / line length**: The number of characters per line; roughly 45–75 is commonly recommended for body text. _Reach for it when:_ "lines are too long to read comfortably". _Don't confuse with:_ Content max-width.
+- **Tabular numerals**: Digits that all have the same width, so numbers line up in columns and don't shift as they change. _Reach for it when:_ Tables, timers, counters, dashboards. _Don't confuse with:_ Proportional numerals.
+- **Optical sizing**: Adjusting letterforms for the size they are shown at, so small text stays legible and large text looks refined. _Reach for it when:_ Text that looks thin or clumsy at very small or very large sizes.
+- **Variable font**: A single font file with adjustable axes such as weight, width, or optical size. _Reach for it when:_ Fine control over weight or width without loading many files.
+- **Text wrap balance / pretty**: CSS options that even out line lengths in headings (balance) or avoid awkward last lines (pretty). _Reach for it when:_ "the heading breaks badly".
+- **Widows and orphans**: A single word or short line left alone at the end (widow) or start (orphan) of a paragraph or column. _Reach for it when:_ Awkward line breaks.
+- **Line clamp / truncation**: Cutting text after a set number of lines, usually with an ellipsis. _Reach for it when:_ Limiting long text to a set number of lines. _Don't confuse with:_ Truncation.
+- **Eyebrow / overline**: A small label above a heading that gives category or context. _Reach for it when:_ Adding a small category label above a title.
+- **Small caps**: Capital letters drawn at about the height of lowercase letters, used for labels. _Reach for it when:_ Labels or abbreviations set in capitals that feel too loud.
+- **Weight contrast**: Using clearly different font weights to create hierarchy. _Reach for it when:_ Weak hierarchy between headings and body.
+- **Font pairing**: Choosing two typefaces that work together, often one for headings and one for body. _Reach for it when:_ Choosing heading and body typefaces.
+- **X-height**: The height of lowercase letters such as x; larger x-heights tend to read better at small sizes. _Reach for it when:_ Comparing how readable fonts are at small sizes.
+- **Baseline**: The invisible line that letters sit on. _Reach for it when:_ Aligning text or icons to text. _Don't confuse with:_ Baseline grid.
+- **Design tokens**: Named, reusable design values (colors, spacing, radii, type) stored in one place and used across code and design. _Reach for it when:_ "keep colors consistent across the app". _Don't confuse with:_ CSS variables (one way to implement tokens).
+- **Semantic color tokens**: Color tokens named by role (text-muted, surface-danger) rather than by value (gray-500). _Reach for it when:_ Naming colors by role so themes can change. _Don't confuse with:_ Primitive tokens.
+- **Neutral ramp**: A stepped range of grays from near-white to near-black used for backgrounds, borders, and text. _Reach for it when:_ Building consistent grays for backgrounds, borders, and text.
+- **Tinted neutrals**: Grays with a slight hue, often matching the brand color, instead of pure gray. _Reach for it when:_ Grays that feel cold or disconnected from the brand color.
+- **Accent color**: The color reserved for primary actions and emphasis. _Reach for it when:_ Choosing the color for primary actions. _Don't confuse with:_ Brand color.
+- **60-30-10 rule**: A rough proportion guideline: about 60% dominant color, 30% secondary, 10% accent. _Reach for it when:_ Deciding how much of each color to use.
+- **Contrast ratio**: A numeric measure of how different two colors are in luminance, used to check text readability (WCAG AA requires 4.5:1 for normal text). _Reach for it when:_ Checking whether text is readable enough.
+- **OKLCH**: A color space where equal numeric changes look like roughly equal visual changes, which makes generating palettes and shades more predictable. _Reach for it when:_ Generating consistent shades and palettes. _Don't confuse with:_ HSL.
+- **Perceptual uniformity**: The property of a color space where numeric distance matches perceived difference. _Reach for it when:_ Choosing a color space for predictable palettes. _Don't confuse with:_ OKLCH.
+- **Dark mode elevation**: In dark themes, showing raised surfaces with lighter backgrounds rather than shadows. _Reach for it when:_ Dark themes where raised surfaces are hard to tell apart.
+- **Scrim / overlay**: A semi-transparent layer behind a dialog or menu that dims the background and signals it is inactive. _Reach for it when:_ Dimming the page behind a dialog.
+- **Saturation discipline**: Using strong colors sparingly so they keep their emphasis. _Reach for it when:_ Too many bright colors competing.
+- **Elevation scale**: A set of shadow or surface levels that show how far above the page an element sits. _Reach for it when:_ Inconsistent shadows across components.
+- **Hairline border**: A very thin, subtle border, often 1px or less. _Reach for it when:_ Heavy borders making a design feel boxed in.
+- **Corner radius scale**: A planned set of corner rounding values. _Reach for it when:_ Keeping corner rounding consistent. _Don't confuse with:_ Concentric radii.
+- **Concentric radii**: When a rounded element sits inside another, making the inner radius equal the outer radius minus the padding so the corners look parallel. _Reach for it when:_ "the corners look weird nested".
+- **Squircle / corner smoothing**: Rounded corners with a smoother, continuous curve than a plain circular arc. _Reach for it when:_ Rounded corners that look slightly pinched where the curve meets the edge.
+- **Glassmorphism / background blur**: A translucent surface that blurs what is behind it. _Reach for it when:_ Frosted translucent panels.
+- **Grain / noise texture**: A subtle noise overlay that adds texture or reduces gradient banding. _Reach for it when:_ Flat gradients showing banding, or wanting texture.
+- **Dividers vs spacing**: Separating groups with lines or with empty space; spacing is often cleaner when proximity already groups things. _Reach for it when:_ Too many lines separating sections.
+- **Interaction states**: The visual states of a control: default, hover, focus, active/pressed, disabled, loading, selected. _Reach for it when:_ "the button doesn't react".
+- **Button hierarchy**: Ordering buttons by importance (primary, secondary, tertiary/ghost) so the main action is obvious. _Reach for it when:_ Several buttons competing to be the main action.
+- **Touch target**: The tappable area of a control; common guidance is about 44×44 points. _Reach for it when:_ Controls that are hard to tap. _Don't confuse with:_ Hit area.
+- **Hit area / hit slop**: The region that responds to a tap or click, which can be larger than the visible control. _Reach for it when:_ "easier to tap". _Don't confuse with:_ Touch target.
+- **Focus ring**: The visible outline around the element that currently has keyboard focus. _Reach for it when:_ Making keyboard focus visible. _Don't confuse with:_ Focus visible.
+- **Overflow / long-content states**: How a layout handles unusually long text, many items, or missing images. _Reach for it when:_ Reviewing designs for edge cases.
+- **Pixel snapping**: Aligning elements and edges to whole pixels so they render crisply. _Reach for it when:_ Blurry lines or icons on screen.
+- **Layout shift (CLS)**: Content moving unexpectedly while a page loads; Cumulative Layout Shift is the web metric for it. _Reach for it when:_ "the page jumps while loading".
+- **Squint test**: Blurring or squinting at a design to check whether hierarchy and grouping still read. _Reach for it when:_ Reviewing a screen.
+- **Reference matching**: Comparing a built screen against a reference design or screenshot for fidelity. _Reach for it when:_ Checking a build against a design or screenshot.
+- **Dark pattern**: An interface designed to trick or pressure users into choices against their interest. _Reach for it when:_ Reviewing designs that pressure users. _Don't confuse with:_ Nudge.
+- **Confirmshaming**: Wording a decline option to guilt the user, such as "No thanks, I don't want to save money". _Reach for it when:_ A dark pattern.
+- **Progressive enhancement**: Building a working baseline first, then adding richer features for capable browsers or devices. _Reach for it when:_ Supporting older or limited browsers. _Don't confuse with:_ Graceful degradation.
