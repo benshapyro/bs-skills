@@ -1,0 +1,73 @@
+# UX principles, responsiveness, accessibility, and UI copy
+
+How an interface behaves for people, including perceived speed, accessibility, and small text.
+
+- **Affordance**: A property of an object that suggests how it can be used, such as a handle that suggests pulling. _Reach for it when:_ Discussing how an object suggests use. _Don't confuse with:_ Signifier.
+- **Signifier**: A perceivable cue that tells users where and how to act, such as a label or an underline on a link. _Reach for it when:_ "people don't realize they can click it". _Don't confuse with:_ Affordance.
+- **Progressive disclosure**: Showing only the essential options first and revealing advanced ones on request. _Reach for it when:_ "too much stuff on the screen". _Don't confuse with:_ Progressive enhancement.
+- **Information scent**: The cues (labels, links, previews) that tell users whether following a path will lead to what they want. _Reach for it when:_ "people can't find things in the nav".
+- **Information architecture**: How content is organized, labeled, and linked so people can find and understand it. _Reach for it when:_ Organizing and labeling content. _Don't confuse with:_ Navigation.
+- **Wayfinding**: The cues that help people know where they are, where they can go, and how to get back. _Reach for it when:_ Helping users know where they are. _Don't confuse with:_ Breadcrumbs.
+- **Mental model**: What a user believes about how a system works, which shapes what they expect it to do. _Reach for it when:_ Users expecting the product to behave like something else.
+- **Cognitive load**: The mental effort needed to use an interface or understand information. _Reach for it when:_ "this is overwhelming".
+- **Recognition over recall**: Showing options so users can recognize them instead of making them remember. _Reach for it when:_ Reducing what users must remember. _Don't confuse with:_ Command palette vs menus.
+- **Gestalt principles**: Perceptual rules describing how people group visual elements, such as proximity, similarity, continuity, and common region. _Reach for it when:_ Explaining why elements look grouped. _Don't confuse with:_ Proximity.
+- **Common region**: The Gestalt principle that elements inside the same bounded area are perceived as a group. _Reach for it when:_ Grouping with a background or border instead of spacing.
+- **Fitts's law**: The time to reach a target depends on its distance and size; bigger, closer targets are faster. _Reach for it when:_ Justifying larger or closer controls.
+- **Hick's law**: The time to make a decision grows with the number and complexity of choices. _Reach for it when:_ Justifying fewer options.
+- **Jakob's law**: Users spend most of their time on other sites, so they expect yours to work like those. _Reach for it when:_ Justifying familiar patterns.
+- **Tesler's law**: Every system has a certain amount of complexity that cannot be removed, only moved, for example from the user to the system. _Reach for it when:_ Deciding whether complexity should sit with the user or the system.
+- **Doherty threshold**: Productivity rises when a system responds in under about 400 ms, keeping the user in flow. _Reach for it when:_ Justifying fast responses. _Don't confuse with:_ Perceived latency.
+- **Peak-end rule**: People judge an experience mostly by its most intense moment and its end. _Reach for it when:_ Designing the end of a flow, such as confirmation or completion.
+- **Aesthetic-usability effect**: Users perceive more attractive designs as easier to use. _Reach for it when:_ Judging whether polish is masking usability problems.
+- **Von Restorff effect**: The item that differs from the rest is the one most likely to be remembered. _Reach for it when:_ Making one action stand out.
+- **Goal gradient effect**: People speed up as they get closer to a goal. _Reach for it when:_ Progress indicators, onboarding checklists. _Don't confuse with:_ Endowed progress.
+- **Endowed progress**: Giving users a head start on a progress goal to increase completion. _Reach for it when:_ Increasing completion of multi-step goals. _Don't confuse with:_ Goal gradient effect.
+- **Zeigarnik effect**: Unfinished tasks are remembered better than finished ones. _Reach for it when:_ Reminding users of unfinished tasks.
+- **Sensible defaults**: Pre-filled choices that work for most users so they don't have to decide. _Reach for it when:_ Forms or settings that ask too much of new users.
+- **Error prevention**: Designing so mistakes are hard to make, rather than only reporting them afterward. _Reach for it when:_ Reducing mistakes before they happen. _Don't confuse with:_ Forgiving format.
+- **Forgiving format**: Accepting input in several formats (with or without spaces, dashes) instead of rejecting it. _Reach for it when:_ "it rejects my phone number". _Don't confuse with:_ Input mask.
+- **Undo over confirm**: Letting users reverse an action instead of asking them to confirm it first. _Reach for it when:_ Avoiding confirmation dialogs for reversible actions. _Don't confuse with:_ Confirmation dialog.
+- **Direct manipulation**: Interacting with objects by acting on them directly, such as dragging, rather than through commands. _Reach for it when:_ Replacing commands or forms with dragging and editing in place.
+- **Hover intent**: Waiting briefly before reacting to a hover, so menus don't open when the pointer just passes over. _Reach for it when:_ Menus that flicker open.
+- **Perceived latency**: How long a response feels to the user, which can differ from actual latency. _Reach for it when:_ "it feels slow". _Don't confuse with:_ Actual latency, perceived performance.
+- **Perceived performance**: How fast an interface feels, improved by feedback, skeletons, and optimistic updates even when real speed is unchanged. _Reach for it when:_ Making waits feel shorter. _Don't confuse with:_ Perceived latency.
+- **Optimistic UI**: Updating the interface immediately as if an action succeeded, then correcting it if the server fails. _Reach for it when:_ "it waits for the server before showing my message". _Don't confuse with:_ Pessimistic UI.
+- **Pessimistic UI**: Waiting for the server to confirm an action before showing it as done. _Reach for it when:_ Payments and other actions where showing a false success would be costly. _Don't confuse with:_ Optimistic UI.
+- **Graceful degradation**: Designing so a system keeps working, with reduced features, when something fails or is unavailable. _Reach for it when:_ "it breaks completely when X fails". _Don't confuse with:_ Progressive enhancement, fallback.
+- **Instant feedback**: Responding visibly to an action immediately, even if the result takes longer. _Reach for it when:_ Actions that seem to do nothing for a moment.
+- **Debounce**: Waiting until input has stopped for a set time before acting, such as searching after typing pauses. _Reach for it when:_ Reacting after typing pauses. _Don't confuse with:_ Throttle.
+- **Throttle**: Allowing an action at most once per time interval, such as handling scroll events. _Reach for it when:_ Limiting how often frequent events are handled. _Don't confuse with:_ Debounce.
+- **Prefetching**: Loading data or pages before the user asks for them, based on likely next steps. _Reach for it when:_ Pages or data that load slowly after a click.
+- **Deep linking**: A link that opens a specific screen or state inside an app, not just its home. _Reach for it when:_ Sharing or returning to a specific state in an app.
+- **Back behavior**: How the back button or gesture behaves, including restoring scroll and state. _Reach for it when:_ Back navigation losing scroll position or state.
+- **Faceted search / filters**: Narrowing results by combining filters across several attributes. _Reach for it when:_ Filtering by several attributes. _Don't confuse with:_ Search.
+- **Keyboard shortcut**: A key or key combination that triggers an action without the pointer. _Reach for it when:_ Power users repeating actions often.
+- **Focus management**: Controlling which element receives keyboard focus, such as moving it into a newly opened dialog and back when it closes. _Reach for it when:_ Focus lost or misplaced after dialogs open or close. _Don't confuse with:_ Focus trap.
+- **Focus trap**: Keeping keyboard focus inside a modal while it is open. _Reach for it when:_ Keeping keyboard users inside a modal. _Don't confuse with:_ Keyboard trap (a bug).
+- **Keyboard trap**: A place where keyboard focus gets stuck and the user can't move on; an accessibility failure. _Reach for it when:_ Accessibility review of focus behavior. _Don't confuse with:_ Focus trap.
+- **Semantic HTML**: Using HTML elements for their meaning (button, nav, heading) so browsers and assistive technologies understand them. _Reach for it when:_ Accessible markup. _Don't confuse with:_ ARIA.
+- **ARIA**: Attributes that add roles, states, and labels for assistive technology when native HTML can't express them. _Reach for it when:_ Adding accessibility information where HTML falls short. _Don't confuse with:_ Semantic HTML.
+- **Accessible name**: The text a screen reader announces for an element, from its content, label, or aria-label. _Reach for it when:_ Icon-only buttons that screen readers can't describe.
+- **Live region**: A part of the page whose changes are announced by screen readers without moving focus. _Reach for it when:_ Announcing toasts or async updates.
+- **Skip link**: A link, usually hidden until focused, that lets keyboard users jump past repeated navigation to the main content. _Reach for it when:_ Keyboard users tabbing through long navigation on every page.
+- **Alt text**: A text description of an image for people who can't see it. _Reach for it when:_ Images without descriptions.
+- **Tab order / focus order**: The sequence in which keyboard focus moves through elements. _Reach for it when:_ Keyboard focus jumping around illogically.
+- **Dynamic type / text scaling**: Supporting the user's preferred text size without breaking the layout. _Reach for it when:_ Layouts that break when users enlarge text.
+- **Color never the only signal**: Conveying status or meaning with text or icons as well as color, so color-blind users aren't excluded. _Reach for it when:_ Status shown only by red or green.
+- **Reduced motion**: Respecting the user's system setting to reduce animation, by toning it down or removing it. _Reach for it when:_ Animations for users sensitive to motion.
+- **Text expansion**: Allowing for translated text that is longer than the original without breaking layouts. _Reach for it when:_ Layouts that break in translation.
+- **RTL support**: Supporting right-to-left languages by mirroring layout and direction. _Reach for it when:_ Supporting Arabic or Hebrew layouts. _Don't confuse with:_ Logical properties.
+- **Logical properties**: CSS properties based on writing direction (inline-start) instead of physical sides (left), which adapt to RTL automatically. _Reach for it when:_ Supporting right-to-left languages.
+- **Microcopy**: Small bits of interface text such as button labels, hints, and error messages. _Reach for it when:_ Small interface text that is unclear.
+- **Voice and tone**: The personality (voice) and its adjustment to the situation (tone) in product writing. _Reach for it when:_ Defining how product copy sounds. _Don't confuse with:_ Voice stays constant, tone changes.
+- **Action-led labels**: Button labels that name the action, like "Save changes" instead of "OK". _Reach for it when:_ Buttons labeled "OK" or "Submit".
+- **Front-loading**: Putting the key information at the start of a sentence, label, or heading. _Reach for it when:_ Labels or headings that bury the key word.
+- **Label vs placeholder**: A label stays visible and names the field; placeholder text disappears on typing and is a poor substitute. _Reach for it when:_ Fields that lose their label once typing starts.
+- **Sentence case**: Capitalizing only the first word and proper nouns, which is common in modern UI copy. _Reach for it when:_ Choosing capitalization style. _Don't confuse with:_ Title case.
+- **Onboarding (FTUE)**: The first-time user experience: how a new user learns and gets value from the product. _Reach for it when:_ New users not getting to value. _Don't confuse with:_ Time to first value.
+- **Contextual help**: Help shown where and when it is relevant, instead of in a separate manual. _Reach for it when:_ Help that users can't find when needed.
+- **Heuristic evaluation**: Reviewing an interface against established usability principles, done by experts rather than users. _Reach for it when:_ Expert review against usability principles. _Don't confuse with:_ Usability testing.
+- **Visual regression testing**: Automatically comparing screenshots of UI before and after a change to catch unintended visual differences. _Reach for it when:_ Catching unintended visual changes after code changes.
+- **Usability testing**: Watching representative users try to complete tasks with a product to find problems. _Reach for it when:_ Checking whether real users can complete tasks.
+- **Design QA**: Checking a built interface against the intended design for spacing, states, and behavior. _Reach for it when:_ Reviewing a build against the intended design.

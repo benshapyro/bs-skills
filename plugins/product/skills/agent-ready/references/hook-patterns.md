@@ -12,7 +12,6 @@ The first two were smoke-tested in this generic form in a scratch repo in Novemb
 {
   "permissions": {
     "defaultMode": "acceptEdits",
-    "ask": ["Bash(git push:*)"],
     "deny": ["Read(./.env)", "Read(./.env.*)"]
   },
   "hooks": {
@@ -29,7 +28,7 @@ The first two were smoke-tested in this generic form in a scratch repo in Novemb
 }
 ```
 
-Add the repo's own merge and deploy commands to `ask`, and its read-only and check commands to `allow`.
+Add the repo's merge command to `ask`, and its read-only and check commands and `git push` to `allow` once the tripwire below blocks pushes to the default branch and force pushes; add deploy commands to the tripwire's blocks. Exit 0 from the hook only means no objection: test the effective decision (allow, prompt or block) in a session.
 
 ## Shell tripwire: `scripts/guard-bash.mjs`
 
@@ -306,6 +305,14 @@ Tripwire, must pass (exit 0). These matter as much as the blocked ones:
 - `git log main -3` and `git fetch origin main && git diff main...HEAD`
 - A build with output thrown away, followed by a read of a protected file
 - Input that is not JSON
+- `gh api -X POST repos/o/r/issues/5/comments -f body=x` and `gh workflow run lint.yml --ref feat` (a check-only workflow, while CI config is protected), where the repo adds those prompts. The tripwire above has no prompt cases; add an "ask" output (`permissionDecision: "ask"`) for the cases below.
+
+Tripwire, must ask (exit 0 with a permission decision of ask), where the repo uses asks for these:
+
+- `gh api -X PUT repos/o/r/contents/README.md --input x.json`, `gh api -X PATCH repos/o/r -f visibility=public`, `gh api graphql --input q.json`, `gh api -X POST repos/o/r/pulls/5/reviews -f event=APPROVE`, a comment on another repo's endpoint: writes that are not on the safe list
+- `gh workflow run deploy.yml` and `gh workflow run lint.yml -R other/repo`
+- `git push --delete origin old` and `git push origin :old`
+- `rm -rf .github`: a folder that holds a protected file
 
 Check hook:
 
