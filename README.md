@@ -32,7 +32,7 @@ codex plugin add product@bs-skills
 
 - **`handover`** reads the newest note in a project's `docs/handovers/` at the start of a session, and writes one at the end: where things stand (each claim marked verified, stated, inferred or unknown), why, and what went wrong, with lessons a weekly review can turn into fixes.
 - **`filing`** says where a project's documents go (`docs/current/`, `docs/work/<topic>/`, `docs/decisions/`, `docs/handovers/`) and how they're named, with templates.
-- **Two reminders (Claude Code hooks):** when you say you're stopping, real work happened and no note was written, Claude is asked once to write one; when a long conversation is shortened, Claude is told what to keep. Neither writes a note itself.
+- **Two reminders (Claude Code hooks):** when you say you're stopping, real work happened and no note was written, Claude is asked once to write one; when a long conversation is shortened, Claude is told what to keep. Neither writes a note itself. The first can also read Codex session files.
 
 ## Checking a change
 
