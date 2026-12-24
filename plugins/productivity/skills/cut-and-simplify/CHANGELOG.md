@@ -2,6 +2,10 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v1.1 — 2026-12-24 14:34 PST
+
+Renamed from elon, on Ben's pick (Dec 24). The new name says what the skill does, for people who find it through a link. It still starts on "elon", "Elon's algorithm" and "what would Elon do". The steps are unchanged.
+
 ## v1.0 — 2026-12-14 10:50 PST
 
 Initial skill: Elon Musk's five-step algorithm (question every requirement, delete, simplify, speed up, automate last), shown as a Keep / Cut / Simplify table and a one-line verdict. Built from Ben's own draft, with changes from a comparison against his other skills, on Ben's pick of this plugin (Dec 14).

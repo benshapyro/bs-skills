@@ -2,7 +2,7 @@
 name: build-spec
 description: Readies work for a coding agent so it finishes alone and fixes the real problem, with a finish line written before the work, proof to bring back, a separate checker, and a later verdict on whether the run worked. For a small job it writes just a finish line and the proof; for an unattended run (overnight, a /goal loop, a headless claude -p job) a full spec and a paste-ready start command. Use for requests like "the agent finished overnight, did it work?", "here's my spec, is it safe to leave running?", "can Claude build the booking page while I sleep?" or "what does done mean for this task?". Not for deciding whether to build (use the PRD skill), schedules or loops, agent system design, code review, repo-wide checks and locks (use agent-ready), research, writing or other work that isn't code (use done-check), personal goals or decks. Never starts the build.
 metadata:
-  version: "5.1"
+  version: "5.2"
 ---
 
 # Build spec
@@ -58,7 +58,7 @@ Once they've given enough, write all of it, marking your own picks `(assumed: ..
 
 ## Write the spec
 
-Fill in a copy of `references/spec-template.md` in the project (in a repository, `docs/work/<topic>/`, beside its PRD, as the filing skill says); the ready check reads its headings, fields and columns, and its comments say what each part needs. A single-run spec past a few pages is usually a chain.
+Fill in a copy of `references/spec-template.md` in the project (in a repository, `docs/work/<topic>/`, beside its PRD, as the project-filing skill says); the ready check reads its headings, fields and columns, and its comments say what each part needs. A single-run spec past a few pages is usually a chain.
 
 - **For everyone:** a "done when" command a machine or outsider can run for a plain pass or fail; without it nothing is ready. Thin end-to-end pieces, each with a check a newcomer could judge. Seen failing means working code broken on purpose and the check catching it; red before the code exists doesn't count. Two to four real-world checks, one with a named person doing the real task on their own.
 - **For the agent:** facts as plain rules, not links ("store hours are Pacific time, not UTC"). Each rule names what enforces it; prose alone gets ignored. A rule that holds today gets a test through the whole run on the new path: testing the guard alone misses a path that skips it.

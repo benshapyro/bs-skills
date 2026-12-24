@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## v6.2 — 2026-12-24 14:34 PST
+
+Moved from the product plugin to project-setup, on Ben's go (24 Dec 2026). One test case's fake service-account key is now stored as a template and given its real name only in the test's own folder, so the repository no longer holds a file with a credential name. The skill itself is unchanged.
+
 ## v6.1 — 2026-12-24 11:25 PST
 
 The inventory lists which of the pre-commit, commit-msg and pre-push hooks Git will really run, using the hooks folder Git itself resolves, including a shared or overridden one. A Husky file with no active hook behind it is pointed out. A hook file in the repo was easy to mistake for a working lock. These checks show where Git looks; they do not prove a hook blocks anything. Adapted to v6.0's inventory from a change on Ben's machine, at his request (24 Dec 2026).

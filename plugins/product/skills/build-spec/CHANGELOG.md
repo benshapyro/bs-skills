@@ -2,6 +2,10 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v5.2 — 2026-12-24 14:34 PST
+
+filing was renamed project-filing, on Ben's go (Dec 24); the line that names it follows.
+
 ## v5.1 — 2026-12-08 13:30 PST
 
 preflight was renamed agent-ready (its v3.0), on Ben Shapiro's go; the description now points repo-wide checks there.

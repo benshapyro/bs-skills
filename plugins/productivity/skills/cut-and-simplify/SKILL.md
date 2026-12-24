@@ -1,13 +1,13 @@
 ---
-name: "elon"
+name: "cut-and-simplify"
 description: "Runs Elon Musk's five-step algorithm (question, delete, simplify, speed up, automate last) on a plan, process, setup or proposed addition, and ends with a Keep / Cut / Simplify table and a verdict. Use when the user asks whether to add, build, buy or automate something (a tool, app, subscription, routine, channel, process, report or skill), asks to cut or simplify a process, setup or plan, or says elon, Elon's algorithm or what would Elon do. Not for capturing an idea (parking-lot), a task or issue the user asked for (their tracker's skill), open loops (sweep), editing text (say-less-but-more), or deciding whether a product is worth building (prd)."
 metadata:
-  version: "1.0"
+  version: "1.1"
 ---
 
-# Elon's algorithm
+# Cut and simplify
 
-Clutter costs focus, so every part has to earn its place. This skill recommends; it never removes anything itself. What may be done without asking is the host's rules, not this skill's.
+Clutter costs focus, so every part has to earn its place. The steps are Elon Musk's five-step algorithm. This skill recommends; it never removes anything itself. What may be done without asking is the host's rules, not this skill's.
 
 ## The 5 steps, in this order
 

@@ -1,9 +1,17 @@
 {
   "name": "music",
-  "description": "Songwriting and music production with Suno: from an idea to a ready-to-paste prompt, and refining across generations.",
-  "version": "0.1.0",
+  "displayName": "Music",
+  "description": "Make songs with Suno: turn an idea into a ready-to-paste prompt, then refine it.",
+  "version": "0.1.1",
   "author": {
     "name": "Ben Shapiro"
   },
-  "license": "MIT"
+  "homepage": "https://github.com/benshapyro/bs-skills#music",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "songwriting",
+    "suno"
+  ]
 }

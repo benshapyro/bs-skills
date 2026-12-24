@@ -1,5 +1,9 @@
 # Changelog
 
+## 5.1 — 2026-12-24 14:34 PST
+
+Renamed from filing, on Ben's pick (24 Dec 2026), so it's clear this is about a project's documents. The standard itself is unchanged.
+
 ## 5.0 — 2026-12-11 22:11 PST
 
 At the project owner's request, filing now looks for earlier commitments and drafts significant choices during authorized project work. This keeps decisions available to future contributors without logging routine choices or treating discussion as approval. Reversals stay proposed until the owner approves the text. The template includes a practical way to check a decision. Synthetic cases cover when to draft, amend or leave records alone. The description keeps its earlier filing triggers beside the new decision ones, because a shorter version stopped loading the skill for a new project's docs.

@@ -1,8 +1,8 @@
 ---
-name: filing
+name: project-filing
 description: Where a project's documents go and how they're named and kept, with templates. Use when creating, naming, moving, replacing or tidying any document in a project's docs/ folder (what's true now, a piece of work's PRD, spec or research, a decision record, a handover note), when starting a new project's docs, when unsure where something belongs, or when work makes, revisits or reverses a lasting project decision, even without a request to log it. For decisions, finds prior commitments, tells discussion from a choice and drafts significant ones for the owner's approval. Not for writing the content of PRDs, build specs and handover notes (they have their own skills) or for code comments and READMEs.
 metadata:
-  version: "5.0"
+  version: "5.1"
 ---
 
 # Filing

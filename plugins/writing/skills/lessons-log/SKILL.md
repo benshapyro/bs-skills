@@ -1,11 +1,11 @@
 ---
-name: "build-log"
-description: "Keeps a build log of lessons and insights learned while researching, designing, building and testing, in a Claude Doc. Use when asked to log a lesson, start, tidy or harvest a build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
+name: "lessons-log"
+description: "Keeps a log of lessons and insights learned while researching, designing, building and testing, in a Claude Doc. Use when asked to log a lesson, start, tidy or harvest a lessons log or build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
 metadata:
-  version: "2.0"
+  version: "2.1"
 ---
 
-# Build log
+# Lessons log
 
 Keeps one living log of what the work taught, so it can become posts, talks, demos and portfolio pieces later. The owner reads it to find material, so a few strong entries beat a complete record.
 
@@ -48,13 +48,13 @@ Don't force it. An entry can stand alone.
 
 ## When to run
 
-- **Asked:** "log this", "anything here for the log?", a doc comment pointing at a passage, "start a build log", "tidy the log", "harvest".
+- **Asked:** "log this", "anything here for the log?", a doc comment pointing at a passage, "start a lessons log" (or "build log"), "tidy the log", "harvest".
 - **A piece of work finishes:** a PR merges, a test run reports, a research question is answered, a design is signed off. Look back over it.
 - **Mid-work:** something clears the bar. Capture it and mention it in one line.
 
 ## Find the log
 
-Look for its link where the project keeps standing facts: project memory, the project instructions, or a `Build log:` line in CLAUDE.md or AGENTS.md. If there's none, ask once whether to start one. In a one-off chat, offer to keep the rows in the reply instead.
+Look for its link where the project keeps standing facts: project memory, the project instructions, or a `Lessons log:` line in CLAUDE.md or AGENTS.md. Older projects may call it a build log (`Build log:`); use that one and leave its name alone. If there's none, ask once whether to start one. In a one-off chat, offer to keep the rows in the reply instead.
 
 ## Capture
 
@@ -94,7 +94,7 @@ Run when asked. Suggest it when the Inbox is getting hard to skim.
 
 ## Start
 
-Create the log as a Claude Doc titled "<Project> build log", save its link where the project keeps standing facts, and tell the owner where. Offer a Harvest.
+Create the log as a Claude Doc titled "<Project> lessons log", save its link where the project keeps standing facts, and tell the owner where. Offer a Harvest.
 
 Sections, top to bottom, with the most useful first:
 

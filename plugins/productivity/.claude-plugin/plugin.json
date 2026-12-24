@@ -1,9 +1,20 @@
 {
   "name": "productivity",
-  "description": "Keeping track of personal work: a parking lot that captures ideas and later-to-dos without slowing you down, with a weekly review and help picking what to do next, and a sweep that finds what is really still open across your tools, checks each item at its source, drafts the replies you owe and lines up clean-ups for one go, and a guided annual review of your year: a look back, a life audit, a few goals with a plan, and check-ins during the year, and Elon's five-step algorithm for questioning, cutting and simplifying a plan, process or new addition before building or automating it.",
-  "version": "0.6.0",
+  "displayName": "Productivity",
+  "description": "Decide, follow through and finish: save ideas for later, find what's still open across your tools, review your year, cut a plan down to what matters, and check that finished work is really done.",
+  "version": "0.7.0",
   "author": {
     "name": "Ben Shapiro"
   },
-  "license": "MIT"
+  "homepage": "https://github.com/benshapyro/bs-skills#productivity",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "ideas",
+    "open-loops",
+    "goals",
+    "annual-review",
+    "simplify",
+    "fact-checking"
+  ]
 }

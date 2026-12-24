@@ -3,7 +3,7 @@ name: agent-ready
 description: >-
   Gets a codebase ready for AI coding agents. Scores what is set up on a five-rung safety ladder, checks that instruction files (CLAUDE.md, AGENTS.md, rule files) are short and true to the code, and lists the gaps in plain English. On the owner's say-so, closes them as a tested local patch: permissions, secret rules, push and file locks, checks after each edit, a done-gate, trimmed instructions, and lint and type checks that freeze old problems so their count can't grow. Never pushes. Use for "is this repo agent-ready", "is it safe to let Claude loose here", "set up Claude Code on this repo", "our CLAUDE.md is too big", "Claude keeps ignoring our rules", "stop Claude adding to our lint or type errors", "agents keep stopping for permission prompts", "lock this down before the overnight run", day one on an unfamiliar codebase, or a review of hooks, settings or subagents, even if nobody says "agent-ready". Not for code-quality audits (codebase-audit), PR review setup (ai-pr-review-setup) or one task (build-spec).
 metadata:
-  version: "6.1"
+  version: "6.2"
 ---
 
 # Agent-ready

@@ -3,7 +3,7 @@
 # Check both transcript formats, repeated calls and non-human inputs.
 set -u
 here="$(cd "$(dirname "$0")/.." && pwd)"
-nudge="$here/plugins/learning-loop/hooks/handover_nudge.py"
+nudge="$here/plugins/project-setup/hooks/handover_nudge.py"
 tmp="$(mktemp -d)"; trap 'rm -rf "$tmp"' EXIT
 mkdir -p "$tmp/repo" "$tmp/data"; cd "$tmp/repo"
 git init -q && echo a > a.txt && git add a.txt && git -c user.name=t -c user.email=t@t commit -q -m init
@@ -35,6 +35,6 @@ printf '%s\n' '{"type":"event_msg","payload":{"type":"user_message","message":"d
 expect "latest person request wins" silent "$(run s9)"
 git checkout -q a.txt
 say "ok I'm stopping here" s4; expect "no work done" silent "$(run s4)"
-out="$(/usr/bin/python3 "$here/plugins/learning-loop/hooks/compact_keep.py" </dev/null)"
+out="$(/usr/bin/python3 "$here/plugins/project-setup/hooks/compact_keep.py" </dev/null)"
 [[ "$out" == *"Do not write a handover note"* ]] && echo "ok    compaction instructions" || { echo "FAIL  compaction instructions"; fails=$((fails+1)); }
 [ "$fails" -eq 0 ] && echo "All hook checks passed." || { echo "$fails check(s) failed."; exit 1; }
