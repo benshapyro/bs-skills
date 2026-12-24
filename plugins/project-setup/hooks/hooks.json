@@ -1,9 +1,17 @@
 {
   "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|clear",
+        "hooks": [
+          { "type": "command", "command": "/usr/bin/python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/handover_nudge.py\"", "timeout": 20 }
+        ]
+      }
+    ],
     "Stop": [
       {
         "hooks": [
-          { "type": "command", "command": "/usr/bin/python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/handover_nudge.py\"" }
+          { "type": "command", "command": "/usr/bin/python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/handover_nudge.py\"", "timeout": 20 }
         ]
       }
     ],

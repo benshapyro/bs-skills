@@ -41,8 +41,10 @@ Get a project ready for AI agents and keep it in order.
 
 It also has two automatic parts:
 
-- **Handover reminder:** if you say you're stopping after real work and there's no handover note, the AI is asked once to write one.
+- **Handover reminders:** when you come back to a project where the last session did real work and left no note, the AI offers to write one. If you say you're stopping, it writes the note, or offers one if the project has never had any. The first time, it explains what a handover note is. It asks once in a project without notes and at most once a day in one that keeps them, and it creates nothing in a new project without your yes. To turn it off for a project, run `git config handover.reminders off` there.
 - **Long conversations:** when Claude or Codex shortens a long conversation, it's told what to keep.
+
+To know when to offer, it keeps a few small files on your computer, in `~/.local/state/bs-skills/handover`. Nothing is sent anywhere, and you can delete them at any time.
 
 Handover notes are files in your project. They don't replace Claude's or Codex's own memory.
 
