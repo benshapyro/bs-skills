@@ -2,6 +2,17 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v3.0 — 2026-12-09
+
+From a simulation run on Dec 9 2026: asked to invent a product and surprise the owner, the skill produced a made-up product that turned out to be a reskin of the owner's previous engagement. The skill's own examples and its "common choices" rule had steered it there. Changed at Ben Shapiro's request.
+
+- New hard rule: a choice that matches the owner's last project or the agent's usual look must be named and approved, not reached by drift. The "common choices" example no longer names a specific palette or typeface.
+- New hard rule: examples in the skill show the form of an answer, never the answer.
+- Step 0 lists look-alike sources (the owner's recent design work and the agent's usual look) before any idea is drawn up. New note for demos with no product given: pick one far from those sources.
+- Step 4 compares against those sources as well as the category. Core ideas must come from at least four territories, including one deliberate opposite. Guard rails are written fresh for each product.
+- The brief gains a look-alike check section. Cold review always includes a look-alike reviewer.
+- Examples taken from one earlier engagement were replaced with examples from varied fields.
+
 ## v2.0 — 2026-12-08
 
 Rewritten from a retro on a second engagement: a brand, design system and first screens for a product with no code yet. Approved change by change by the plugin's author.
