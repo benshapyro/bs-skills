@@ -1,0 +1,38 @@
+{
+  "name": "product",
+  "version": "0.19.0",
+  "description": "From an idea to a brief a coding agent can build: decide if it's worth building (prd), agree on the look (design-disco), and write the brief and its finish line (build-spec).",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "homepage": "https://github.com/benshapyro/bs-skills#product",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "prd",
+    "product",
+    "requirements",
+    "design-system",
+    "spec",
+    "coding-agents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Product",
+    "shortDescription": "From idea to buildable brief",
+    "longDescription": "From an idea to a brief a coding agent can build: decide if it's worth building (prd), agree on the look (design-disco), and write the brief and its finish line (build-spec).",
+    "developerName": "Ben Shapiro",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/benshapyro/bs-skills#product",
+    "defaultPrompt": [
+      "Is this app idea worth building?",
+      "Help me work out the look and feel before we build.",
+      "Write a brief so a coding agent can build this on its own."
+    ]
+  }
+}

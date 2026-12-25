@@ -1,0 +1,33 @@
+{
+  "name": "music",
+  "version": "0.1.1",
+  "description": "Make songs with Suno: turn an idea into a ready-to-paste prompt, then refine it.",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "homepage": "https://github.com/benshapyro/bs-skills#music",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "music",
+    "songwriting",
+    "suno"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Music",
+    "shortDescription": "Turn ideas into Suno songs",
+    "longDescription": "Make songs with Suno: turn an idea into a ready-to-paste prompt, then refine it.",
+    "developerName": "Ben Shapiro",
+    "category": "Creativity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/benshapyro/bs-skills#music",
+    "defaultPrompt": [
+      "Turn this into a Suno song: missing the last train home, 80s synth-pop."
+    ]
+  }
+}

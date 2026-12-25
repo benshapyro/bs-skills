@@ -1,0 +1,40 @@
+{
+  "name": "project-setup",
+  "version": "0.10.0",
+  "description": "Get a project ready for AI agents and keep it in order: safety locks and short, true instructions, a codebase health check in plain English, automatic pull request reviews, a home for every document, notes for the next session, and a clean change history.",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "homepage": "https://github.com/benshapyro/bs-skills#project-setup",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "codebase",
+    "claude-md",
+    "agents-md",
+    "code-review",
+    "audit",
+    "handover",
+    "documentation",
+    "changelog"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Project setup and upkeep",
+    "shortDescription": "Get repos ready for AI agents",
+    "longDescription": "Get a project ready for AI agents and keep it in order: safety locks and short, true instructions, a codebase health check in plain English, automatic pull request reviews, a home for every document, notes for the next session, and a clean change history.",
+    "developerName": "Ben Shapiro",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/benshapyro/bs-skills#project-setup",
+    "defaultPrompt": [
+      "Is this repo ready for AI coding agents?",
+      "I'm not technical. How healthy is this codebase?",
+      "Write a handover note for the next session."
+    ]
+  }
+}

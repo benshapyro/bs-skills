@@ -1,0 +1,35 @@
+{
+  "name": "learning",
+  "version": "0.1.0",
+  "description": "Understand something properly, or help someone else to: a tutor that adapts to you, and interactive walkthroughs that explain dense material one idea at a time.",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "homepage": "https://github.com/benshapyro/bs-skills#learning",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "tutor",
+    "learning",
+    "explainer",
+    "walkthrough"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Learning",
+    "shortDescription": "Learn or explain anything well",
+    "longDescription": "Understand something properly, or help someone else to: a tutor that adapts to you, and interactive walkthroughs that explain dense material one idea at a time.",
+    "developerName": "Ben Shapiro",
+    "category": "Education & Research",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/benshapyro/bs-skills#learning",
+    "defaultPrompt": [
+      "Teach me how compound interest works.",
+      "Make an interactive walkthrough of this document."
+    ]
+  }
+}
