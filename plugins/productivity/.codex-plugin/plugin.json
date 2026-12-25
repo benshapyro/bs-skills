@@ -1,0 +1,38 @@
+{
+  "name": "productivity",
+  "version": "0.7.0",
+  "description": "Decide, follow through and finish: save ideas for later, find what's still open across your tools, review your year, cut a plan down to what matters, and check that finished work is really done.",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "homepage": "https://github.com/benshapyro/bs-skills#productivity",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "ideas",
+    "open-loops",
+    "goals",
+    "annual-review",
+    "simplify",
+    "fact-checking"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Productivity",
+    "shortDescription": "Decide, follow up and finish",
+    "longDescription": "Decide, follow through and finish: save ideas for later, find what's still open across your tools, review your year, cut a plan down to what matters, and check that finished work is really done.",
+    "developerName": "Ben Shapiro",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/benshapyro/bs-skills#productivity",
+    "defaultPrompt": [
+      "What have I left unfinished this week?",
+      "This plan is bloated. What can we cut?",
+      "Is this really done?"
+    ]
+  }
+}

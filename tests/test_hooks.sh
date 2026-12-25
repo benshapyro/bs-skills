@@ -40,4 +40,5 @@ say "ok I'm stopping here" s4; expect "no work done" silent "$(run s4)"
 out="$(/usr/bin/python3 "$here/plugins/project-setup/hooks/compact_keep.py" </dev/null)"
 [[ "$out" == *"Do not write a handover note"* ]] && echo "ok    compaction instructions" || { echo "FAIL  compaction instructions"; fails=$((fails+1)); }
 /usr/bin/python3 "$here/tests/test_handover_offers.py" >"$tmp/offers.log" 2>&1 && echo "ok    offers: $(grep -E '^Ran' "$tmp/offers.log")" || { cat "$tmp/offers.log"; fails=$((fails+1)); }
+/usr/bin/python3 "$here/tests/test_sync_codex.py" >"$tmp/codex.log" 2>&1 && echo "ok    Codex files match the Claude ones" || { cat "$tmp/codex.log"; fails=$((fails+1)); }
 [ "$fails" -eq 0 ] && echo "All hook checks passed." || { echo "$fails check(s) failed."; exit 1; }

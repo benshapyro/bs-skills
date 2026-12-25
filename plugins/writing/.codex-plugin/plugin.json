@@ -1,0 +1,36 @@
+{
+  "name": "writing",
+  "version": "0.4.0",
+  "description": "Say it clearly: tighten a draft without changing what it means, find the exact word for what you're describing, and keep a log of lessons worth sharing.",
+  "author": {
+    "name": "Ben Shapiro"
+  },
+  "homepage": "https://github.com/benshapyro/bs-skills#writing",
+  "repository": "https://github.com/benshapyro/bs-skills",
+  "license": "MIT",
+  "keywords": [
+    "writing",
+    "editing",
+    "vocabulary",
+    "lessons-learned"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Writing",
+    "shortDescription": "Clearer, more precise writing",
+    "longDescription": "Say it clearly: tighten a draft without changing what it means, find the exact word for what you're describing, and keep a log of lessons worth sharing.",
+    "developerName": "Ben Shapiro",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/benshapyro/bs-skills#writing",
+    "defaultPrompt": [
+      "What's the word for a page with lots of empty space that feels calm?",
+      "Tighten this draft without changing what it means.",
+      "Log a lesson from what we just built."
+    ]
+  }
+}

@@ -107,6 +107,14 @@ codex plugin add writing@bs-skills
 
 To update later, run `codex plugin marketplace upgrade`.
 
+**Turn skill descriptions on.** Since version 0.176, Codex shows the AI only each skill's name, so it can miss one that would help. In a test with one everyday request per skill, it picked the right one 14 times out of 20. With descriptions on, it got five of the six it had missed. The setting covers all your Codex skills and makes each session's starting text a little longer:
+
+```bash
+codex features disable omit_skill_descriptions
+```
+
+Or name the skill yourself: type `$` and pick it from the list.
+
 ### Just one skill
 
 This uses the open [skills](https://github.com/vercel-labs/skills) tool, which needs Node.js. It copies the skill into your current project, so it won't update by itself.
@@ -148,7 +156,7 @@ cd plugins/project-setup && claude plugin eval . --scaffold --allow-tools Bash W
 
 `scripts/privacy-check.sh` blocks a commit that names a client (read from a clients folder; see the script), names anyone on a project's own names list (kept outside the repository), or includes a home-folder path. Turn it on for a repository, and all its worktrees, with `scripts/install-privacy-check.sh <repo> [names-file]`. Test it with `./tests/test_privacy_check.sh`.
 
-Each skill keeps its own `CHANGELOG.md` and a `version` in its header. Raise the plugin's `version` too when a skill changes.
+Each skill keeps its own `CHANGELOG.md` and a `version` in its header. Raise the plugin's `version` too when a skill changes, then run `python3 scripts/sync-codex.py`. It copies the shared details from the `.claude-plugin` files into the Codex ones (`.codex-plugin` and `.agents/plugins`). `./tests/test_hooks.sh` fails if they're out of step.
 
 ## License
 
