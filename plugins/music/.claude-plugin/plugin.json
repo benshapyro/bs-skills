@@ -2,7 +2,7 @@
   "name": "music",
   "displayName": "Music",
   "description": "Make songs with Suno: turn an idea into a ready-to-paste prompt, then refine it.",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "author": {
     "name": "Ben Shapiro"
   },

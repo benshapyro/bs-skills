@@ -8,8 +8,9 @@ Tags: `[verified]` = confirmed from Suno's own docs/blog this session · `[sourc
 
 ## Current model
 
-- **v5.5**, released **March 26, 2026** — Suno's most expressive model to date, built around personalization. `[verified]`
-- Suno has signaled a **next-generation model built with the music industry** coming later in 2026; treat "v5.5" as current-but-not-final. `[verified]`
+- **v6.1**, announced **December 14, 2026** and rolling out to subscribers, with cleaner vocals and steadier sound in longer songs. There is also a **v6.1-wild**. `[verified]`
+- **v6 family**, released **September 9, 2026**: v6 (flagship), v6-wild (more varied) and v6-mini (available to everyone). `[verified]`
+- **v5.5** was released **March 26, 2026**. The v5.5 features, limits and tiers below were last checked in July 2026 and not against v6; re-check them before quoting. `[verify]`
 - Practical takeaway: this skill's craft (Style/Lyrics model, structures, translation, patterns) is model-independent and stays true across versions. Only the feature/tier facts below churn.
 
 ## The three v5.5 personalization features

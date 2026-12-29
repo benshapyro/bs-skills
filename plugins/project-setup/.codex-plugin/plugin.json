@@ -1,6 +1,6 @@
 {
   "name": "project-setup",
-  "version": "0.10.0",
+  "version": "0.10.1",
   "description": "Get a project ready for AI agents and keep it in order: safety locks and short, true instructions, a codebase health check in plain English, automatic pull request reviews, a home for every document, notes for the next session, and a clean change history.",
   "author": {
     "name": "Ben Shapiro"
