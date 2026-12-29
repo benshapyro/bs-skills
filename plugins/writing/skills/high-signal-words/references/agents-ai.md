@@ -84,3 +84,5 @@ Directing, checking, and debugging agent work.
 - **Model drift**: Changes in model behavior over time, such as after provider updates. _Reach for it when:_ Behavior changing after updates.
 - **Latency vs throughput (inference)**: Time to get a response versus how many requests are served per unit time. _Reach for it when:_ Choosing speed versus volume.
 - **Cost per task**: The model and tool cost of completing a unit of work, useful for comparing approaches. _Reach for it when:_ Comparing approaches by cost.
+- **Calibrated trust**: Trusting a system as much as its real abilities deserve, no more and no less. _Reach for it when:_ "how do I know when to believe the AI?". _Don't confuse with:_ Calibration, which is whether the system's own confidence matches its accuracy.
+- **Automation bias**: Going along with a machine's suggestion even when there is reason to doubt it, or missing a problem because the machine didn't flag it. _Reach for it when:_ People approving whatever the AI says. _Don't confuse with:_ Calibrated trust.

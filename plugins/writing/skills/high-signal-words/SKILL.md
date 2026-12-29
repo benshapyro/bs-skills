@@ -1,7 +1,7 @@
 ---
 name: high-signal-words
 metadata:
-  version: "1.0"
+  version: "2.0"
 description: "Finds the precise words for what the user means and explains each one so they learn it. Use on 'what's it called when...', 'what's the word for...' or 'is there a name for...', even when you already know the answer: the user wants the related words and how they differ, not just one word. Also use when the user asks for words, terms, or vocabulary for something, says they can't find the right word, describes something vaguely that has a known name, or is trying to name a feeling or think something through. Reads a vocabulary library (interfaces, design, motion, games, software, product, writing, AI agents, slides, sound, 3D art, marketing, emotions) and offers a diverse set, usually up to about 10, grouped so the different angles are visible. Not for looking up code syntax or for rewriting text."
 ---
 
@@ -11,13 +11,13 @@ Goal: help the user find and learn the words for what they mean, in this moment.
 
 ## The library
 
-The library is in `references/` next to this file: 1,161 terms, one file per domain. Each entry has the term, a definition, "reach for it when", and sometimes "don't confuse with". Read only the domain files that match the situation, in full, one at a time (the largest is about 28 KB, so reading several at once can get cut off).
+The library is in `references/` next to this file: 1,188 terms, one file per domain. Each entry has the term, a definition, "reach for it when", and sometimes "don't confuse with". Read only the domain files that match the situation, in full, one at a time (the largest is about 28 KB, so reading several at once can get cut off).
 
 | Domain | File | Covers |
 | --- | --- | --- |
-| UI components and patterns | `references/ui-components.md` | Naming the thing on screen: components, overlays, states. |
-| Layout, typography, color, and visual craft | `references/layout-visual.md` | How a screen is arranged and styled, and words for reviewing visual quality. |
-| UX principles, responsiveness, accessibility, and UI copy | `references/ux-accessibility.md` | How an interface behaves for people, including perceived speed, accessibility, and small text. |
+| UI components and patterns | `references/ui-components.md` | Naming the thing on screen: components and their parts, overlays, states. |
+| Layout, typography, color, and visual craft | `references/layout-visual.md` | How a screen is arranged and styled, and words for reviewing visual quality, such as bold, restraint, and polish. |
+| UX principles, responsiveness, accessibility, and UI copy | `references/ux-accessibility.md` | How an interface behaves for people, including moving between overview and detail, consistency, screen sizes, perceived speed, accessibility, and small text. |
 | Motion and animation | `references/motion.md` | Naming movement: timing, easing, springs, transitions, and polish. |
 | Game feel, game development, rendering, and netcode | `references/game-feel-and-dev.md` | How a game feels to control, plus building it: animation, rendering, physics, AI, audio implementation, saves, netcode, and production. |
 | Game design | `references/game-design.md` | Designing play: loops, mechanics, balance, economy, progression, pacing, onboarding, narrative, level and encounter design, and design process. |
@@ -55,10 +55,11 @@ If these files are missing, tell the user the library is missing and where you l
 7. Flag risks, briefly, on the words they apply to:
    - a word that names something close but different from what the user described (use the "don't confuse with" note), and how it differs
    - a word with more than one meaning across fields (for example "rubber-banding" in difficulty, networking, and overscroll; "hook" in writing, games, and agent tooling; "sandbox" in games and agent tooling; "persona" in user research and model behavior; "introspection" in self-reflection and model research)
+   - a word that asks for more of something, such as whitespace, weight contrast, visual hierarchy, or bold. By name alone, AI tools often don't go far enough with these, so tell the user to say how much and where. Entries marked "often weak by name alone" say what to add
    - a word that would over-specify how to build something when the user only cares about the outcome
    - a term about contested claims, such as model consciousness, model welfare, or model introspection: keep the library's caveat that the question is open
-8. Say when words won't help. If a concrete reference, screenshot, or example would communicate better than any term (often true for open-ended taste calls), say so and suggest what reference to use.
-9. Let the user choose. End by asking which words fit, or just stop after the options. Do not pick for them. If they choose, you can then rewrite their request using the chosen words, keeping their intent and not adding requirements.
+8. Say when words won't help. If a concrete reference, screenshot, or example would communicate better than any term (often true for open-ended taste calls), say so and suggest what reference to use. When the user is reacting to a design they were shown, also ask "What did you think this meant?" about the part that bothered them. A misread color or label can explain more than any term.
+9. Let the user choose. End by asking which words fit, or just stop after the options. Do not pick for them. If they choose, you can then rewrite their request using the chosen words, keeping their intent and not adding requirements. For a word that asks for more of something, include how much and where: "strong visual hierarchy" becomes "make revenue the first thing people see, about twice the size of anything else". Use what the user told you; if you had to suggest the amount or the place, say so, so they can change it.
 
 ## When the user is describing their own feelings
 

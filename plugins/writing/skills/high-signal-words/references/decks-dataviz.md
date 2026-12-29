@@ -21,4 +21,5 @@ Decks and slides, plus charts: structure, and chart tricks that mislead.
 - **Executive readout**: A short presentation of findings and recommendations to decision makers. _Reach for it when:_ Presenting findings to decision makers.
 - **Assertion-evidence structure**: A slide with a sentence stating the claim and visual evidence supporting it. _Reach for it when:_ Slides built around a claim and evidence. _Don't confuse with:_ Action title.
 - **Visual anchor**: A dominant element on a slide that draws the eye first. _Reach for it when:_ Giving a slide a clear focal element. _Don't confuse with:_ Focal point.
-- **Focal point**: The element designed to be noticed first. _Reach for it when:_ Slides where nothing draws the eye first.
+- **Focal point**: The element on a slide or screen designed to be noticed first. _Reach for it when:_ Slides or screens where nothing draws the eye first. _Don't confuse with:_ Visual hierarchy, the order of everything.
+- **Visual encoding**: Using position, size, color, or shape to stand for information. _Reach for it when:_ "what does the orange mean?". _Don't confuse with:_ Color coding, which is one kind of visual encoding.

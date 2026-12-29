@@ -69,3 +69,6 @@ Naming the thing on screen: components, overlays, states.
 - **Diff viewer**: A view showing what changed between two versions of text or code. _Reach for it when:_ Reviewing what changed between versions.
 - **Minimap**: A small overview of a large document, canvas, or map showing where the current view is. _Reach for it when:_ Navigating large canvases, maps, or long documents.
 - **Kanban board**: Columns of cards representing stages, where cards move between columns. _Reach for it when:_ Tracking work across stages.
+- **Anatomy (component)**: The named parts of a component and where each one goes, such as a card's header, body, and footer. _Reach for it when:_ "these cards aren't built the same way". _Don't confuse with:_ Variant.
+- **Variant (component)**: A planned version of a component that differs in purpose, size, or style, such as a primary and a secondary button. _Reach for it when:_ One component that needs a few different looks. _Don't confuse with:_ Interaction states, which are temporary, such as hover or disabled.
+- **Chrome (interface)**: The frame around the content that informs people or lets them act on it, such as title bars, toolbars, and navigation. _Reach for it when:_ "do we really need all that stuff around the edges?". _Don't confuse with:_ The Chrome browser.
