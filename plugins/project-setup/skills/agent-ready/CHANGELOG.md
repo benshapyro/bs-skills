@@ -2,6 +2,10 @@
 
 A record of every change to this skill, most recent first.
 
+## v6.3 — 2026-12-29 00:15 PST
+
+The story of the first five runs moved word for word from SKILL.md to `references/run-history.md`, because about 670 words of history loaded on every use and the rules it led to are already in the steps. SKILL.md keeps the list of what hasn't been tested. The checks and steps are unchanged. On Ben's request, after a prompt audit (29 Dec 2026).
+
 ## v6.2 — 2026-12-24 14:34 PST
 
 Moved from the product plugin to project-setup, on Ben's go (24 Dec 2026). One test case's fake service-account key is now stored as a template and given its real name only in the test's own folder, so the repository no longer holds a file with a credential name. The skill itself is unchanged.
