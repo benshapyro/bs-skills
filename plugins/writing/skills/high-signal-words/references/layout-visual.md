@@ -2,11 +2,11 @@
 
 How a screen is arranged and styled, and words for reviewing visual quality.
 
-- **Visual hierarchy**: Arranging size, weight, color, and position so the most important thing is seen first. _Reach for it when:_ "it all looks the same importance", "make it pop".
+- **Visual hierarchy**: Arranging size, weight, color, and position so the most important thing is seen first. _Reach for it when:_ "it all looks the same importance", "make it pop". _Don't confuse with:_ Focal point, the one element meant to be seen first (in `decks-dataviz.md`). _Often weak by name alone:_ say what should be seen first, and by how much.
 - **Proximity / grouping**: Placing related items close together and unrelated ones apart so relationships are visible without lines or boxes. _Reach for it when:_ "these should feel like a group".
 - **Alignment**: Lining elements up along shared edges or axes so the layout feels ordered. _Reach for it when:_ "it looks messy". _Don't confuse with:_ Optical alignment.
 - **Optical alignment**: Adjusting position by eye rather than by exact measurements, because some shapes (icons, triangles, rounded letters) look off-center when mathematically centered. _Reach for it when:_ "the icon looks off" even though the numbers match.
-- **Whitespace / negative space**: Empty space around and between elements, used to separate and emphasize. _Reach for it when:_ "it feels cramped", "give it room to breathe".
+- **Whitespace / negative space**: Empty space around and between elements, used to separate and emphasize. _Reach for it when:_ "it feels cramped", "give it room to breathe". _Often weak by name alone:_ say where the space goes and roughly how much.
 - **Spacing scale**: A fixed set of spacing values (such as 4, 8, 12, 16, 24) used everywhere instead of arbitrary gaps. _Reach for it when:_ "the spacing is inconsistent". _Don't confuse with:_ 8-point grid.
 - **8-point grid**: A spacing system where sizes and gaps are multiples of 8 (with 4 as a half step). _Reach for it when:_ Making spacing consistent. _Don't confuse with:_ Spacing scale.
 - **Visual rhythm**: A consistent, repeating pattern of spacing, sizes, or elements that makes a layout feel coherent. _Reach for it when:_ A page that feels random or uneven in its spacing.
@@ -41,7 +41,7 @@ How a screen is arranged and styled, and words for reviewing visual quality.
 - **Line clamp / truncation**: Cutting text after a set number of lines, usually with an ellipsis. _Reach for it when:_ Limiting long text to a set number of lines. _Don't confuse with:_ Truncation.
 - **Eyebrow / overline**: A small label above a heading that gives category or context. _Reach for it when:_ Adding a small category label above a title.
 - **Small caps**: Capital letters drawn at about the height of lowercase letters, used for labels. _Reach for it when:_ Labels or abbreviations set in capitals that feel too loud.
-- **Weight contrast**: Using clearly different font weights to create hierarchy. _Reach for it when:_ Weak hierarchy between headings and body.
+- **Weight contrast**: Using clearly different font weights to create hierarchy. _Reach for it when:_ Weak hierarchy between headings and body. _Often weak by name alone:_ name the weights, such as 700 for headings and 400 for body.
 - **Font pairing**: Choosing two typefaces that work together, often one for headings and one for body. _Reach for it when:_ Choosing heading and body typefaces.
 - **X-height**: The height of lowercase letters such as x; larger x-heights tend to read better at small sizes. _Reach for it when:_ Comparing how readable fonts are at small sizes.
 - **Baseline**: The invisible line that letters sit on. _Reach for it when:_ Aligning text or icons to text. _Don't confuse with:_ Baseline grid.
@@ -78,3 +78,9 @@ How a screen is arranged and styled, and words for reviewing visual quality.
 - **Dark pattern**: An interface designed to trick or pressure users into choices against their interest. _Reach for it when:_ Reviewing designs that pressure users. _Don't confuse with:_ Nudge.
 - **Confirmshaming**: Wording a decline option to guilt the user, such as "No thanks, I don't want to save money". _Reach for it when:_ A dark pattern.
 - **Progressive enhancement**: Building a working baseline first, then adding richer features for capable browsers or devices. _Reach for it when:_ Supporting older or limited browsers. _Don't confuse with:_ Graceful degradation.
+- **Color coding**: Giving each category its own color so people can tell them apart. _Reach for it when:_ "make each type a different color". _Don't confuse with:_ Accent color, which marks what matters most.
+- **Bold (design)**: Committing to one strong, noticeable choice instead of a safe one. Vague on its own: say what should be bold, such as the type, the color, or the idea. _Reach for it when:_ "it looks generic", "it plays it too safe". _Don't confuse with:_ Bold type, which is a heavier font weight.
+- **Restraint**: Leaving things out on purpose so what remains has more effect. _Reach for it when:_ "it's trying too hard". _Don't confuse with:_ Minimalism, which is a style; restraint can apply to any style.
+- **Polish**: The finishing work on small details, such as spacing, states, and transitions, after the main design works. _Reach for it when:_ "it works but feels unfinished". _Don't confuse with:_ Redesign, which changes the idea rather than the details.
+- **Form follows function**: The idea that how something looks should come from what it is for. _Reach for it when:_ Decoration getting in the way of use.
+- **Visual language**: The shared set of shapes, colors, type, and conventions that makes separate screens feel related. _Reach for it when:_ "these don't look like the same product". _Don't confuse with:_ Design tokens, which are the stored values behind it.

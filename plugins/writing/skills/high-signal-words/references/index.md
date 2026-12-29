@@ -1,6 +1,6 @@
 # Term index
 
-Every term, alphabetical, with the file in this folder that defines it. 1161 terms. Search this file rather than reading it whole.
+Every term, alphabetical, with the file in this folder that defines it. 1188 terms. Search this file rather than reading it whole.
 
 | Term | File |
 | --- | --- |
@@ -27,6 +27,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Activation patching / causal tracing | model-minds.md |
 | Active ragdoll | game-feel-and-dev.md |
 | Active voice | writing-rhetoric.md |
+| Adaptive design | ux-accessibility.md |
 | Adaptive music | sound-design.md |
 | ADR (automated dialogue replacement) | sound-design.md |
 | ADSR envelope | sound-design.md |
@@ -61,6 +62,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Ambivalence | emotions.md |
 | Analogy | writing-rhetoric.md |
 | Anaphora | writing-rhetoric.md |
+| Anatomy (component) | ui-components.md |
 | Anecdotal evidence | writing-rhetoric.md |
 | Anecdote | writing-rhetoric.md |
 | Animation blending | game-feel-and-dev.md |
@@ -101,6 +103,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Authoritative server | game-feel-and-dev.md |
 | Autocomplete | ui-components.md |
 | Automatic thoughts | emotions.md |
+| Automation bias | agents-ai.md |
 | Autonomy level | agents-ai.md |
 | Avatar | ui-components.md |
 | Awe | emotions.md |
@@ -132,6 +135,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Bloom | game-feel-and-dev.md |
 | Blue-green deployment | software.md |
 | BLUF (bottom line up front) | writing-rhetoric.md |
+| Bold (design) | layout-visual.md |
 | Boss design / boss phases | game-design.md |
 | Bottleneck | software.md |
 | Bottom navigation | ui-components.md |
@@ -153,6 +157,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | CAC payback period | marketing-sales.md |
 | Cache invalidation | software.md |
 | Caching | software.md |
+| Calibrated trust | agents-ai.md |
 | Calibration | agents-ai.md |
 | Call to action (CTA) | writing-rhetoric.md |
 | Call to action placement | marketing-sales.md |
@@ -178,6 +183,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Cherry-picking | writing-rhetoric.md |
 | Chip / tag | ui-components.md |
 | Chokepoint | game-design.md |
+| Chrome (interface) | ui-components.md |
 | Churn | product-research.md |
 | CI/CD | software.md |
 | Circuit (neural network) | model-minds.md |
@@ -196,6 +202,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Cohesion | software.md |
 | Cohort | product-research.md |
 | Collision layers | game-feel-and-dev.md |
+| Color coding | layout-visual.md |
 | Color grading | game-feel-and-dev.md |
 | Color never the only signal | ux-accessibility.md |
 | Colorblind modes | game-design.md |
@@ -238,6 +245,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Continuity transition | motion.md |
 | Continuous collision detection (CCD) | game-feel-and-dev.md |
 | Contrast ratio | layout-visual.md |
+| Convention | ux-accessibility.md |
 | Conversion rate | product-research.md |
 | Copywriting | marketing-sales.md |
 | Core loop | game-design.md |
@@ -285,6 +293,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Deprecation | software.md |
 | Depth vs complexity | game-design.md |
 | Derived state | software.md |
+| Design pattern | ux-accessibility.md |
 | Design pillars | game-design.md |
 | Design QA | ux-accessibility.md |
 | Design tokens | layout-visual.md |
@@ -303,6 +312,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Direct labeling | decks-dataviz.md |
 | Direct manipulation | ux-accessibility.md |
 | Direction-aware transition | motion.md |
+| Discoverability | ux-accessibility.md |
 | Discovery call | marketing-sales.md |
 | Distance attenuation | sound-design.md |
 | Distress tolerance | emotions.md |
@@ -317,6 +327,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Draw call | game-feel-and-dev.md |
 | Drawer / side sheet | ui-components.md |
 | Dread | emotions.md |
+| Drill-down | ux-accessibility.md |
 | Drop zone | ui-components.md |
 | Dropdown menu | ui-components.md |
 | DRY | software.md |
@@ -377,6 +388,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Executive summary | writing-rhetoric.md |
 | Explainability | model-minds.md |
 | Expressive writing | emotions.md |
+| External consistency | ux-accessibility.md |
 | Extrapolation / dead reckoning | game-feel-and-dev.md |
 | Eyebrow / overline | layout-visual.md |
 | F-pattern / Z-pattern | layout-visual.md |
@@ -422,6 +434,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Follow-through | motion.md |
 | Font pairing | layout-visual.md |
 | Forgiving format | ux-accessibility.md |
+| Form follows function | layout-visual.md |
 | Formative vs summative research | product-research.md |
 | FOV punch | game-feel-and-dev.md |
 | Frame budget | game-feel-and-dev.md |
@@ -448,6 +461,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Gating / lock and key | game-design.md |
 | Gestalt principles | ux-accessibility.md |
 | Ghost deck | decks-dataviz.md |
+| Glanceability | ux-accessibility.md |
 | Glassmorphism / background blur | layout-visual.md |
 | Global illumination (GI) | game-feel-and-dev.md |
 | Go-to-market (GTM) strategy | marketing-sales.md |
@@ -482,6 +496,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Hedging | writing-rhetoric.md |
 | Hedonic vs eudaimonic well-being | emotions.md |
 | Helper text | ui-components.md |
+| Heuristic | ux-accessibility.md |
 | Heuristic evaluation | ux-accessibility.md |
 | Hick's law | ux-accessibility.md |
 | High availability | software.md |
@@ -539,6 +554,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Interaction states | layout-visual.md |
 | Interactive music | sound-design.md |
 | Interest management | game-feel-and-dev.md |
+| Internal consistency | ux-accessibility.md |
 | Interoception | emotions.md |
 | Interpretability | model-minds.md |
 | Interruptible animation | motion.md |
@@ -592,6 +608,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Leading question | writing-rhetoric.md |
 | Leading vs lagging indicators | product-research.md |
 | Leaky abstraction | software.md |
+| Learnability | ux-accessibility.md |
 | Least privilege | software.md |
 | Ledge forgiveness | game-feel-and-dev.md |
 | Leitmotif | sound-design.md |
@@ -740,6 +757,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Overflow menu | ui-components.md |
 | Overgeneralization | emotions.md |
 | Overshoot | motion.md |
+| Overview first, details on demand | ux-accessibility.md |
 | Overwhelm | emotions.md |
 | Page transition | motion.md |
 | Pagination | ui-components.md |
@@ -780,6 +798,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Player fantasy | game-design.md |
 | Playtest | game-design.md |
 | Plutchik's wheel of emotions | emotions.md |
+| Polish | layout-visual.md |
 | Polling | software.md |
 | Polygon / triangle count (polycount) | 3d-art.md |
 | Polysemanticity | model-minds.md |
@@ -868,6 +887,8 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Resentment | emotions.md |
 | Residual stream | model-minds.md |
 | Response curve | game-feel-and-dev.md |
+| Responsive design | ux-accessibility.md |
+| Restraint | layout-visual.md |
 | Retention | product-research.md |
 | Retopology | 3d-art.md |
 | Retry with backoff | software.md |
@@ -888,6 +909,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | ROAS (return on ad spend) | marketing-sales.md |
 | Roguelike run structure | game-design.md |
 | Role-play (models) | model-minds.md |
+| Roll-up | ux-accessibility.md |
 | Rollback | software.md |
 | Rollback netcode | game-feel-and-dev.md |
 | Rollout plan | product-research.md |
@@ -938,6 +960,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Semantic HTML | ux-accessibility.md |
 | Semantic search | agents-ai.md |
 | Semantic versioning | software.md |
+| Semantic zoom | ux-accessibility.md |
 | Sensible defaults | ux-accessibility.md |
 | Sentence case | ux-accessibility.md |
 | Sentience | model-minds.md |
@@ -966,6 +989,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Silhouette | 3d-art.md |
 | Single point of failure | software.md |
 | Single source of truth | software.md |
+| Situation awareness | ux-accessibility.md |
 | Situational awareness (models) | model-minds.md |
 | Skeleton / armature | 3d-art.md |
 | Skeleton screen | ui-components.md |
@@ -1121,6 +1145,7 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | Variable font | layout-visual.md |
 | Variable jump height | game-feel-and-dev.md |
 | Variable reward | game-design.md |
+| Variant (component) | ui-components.md |
 | Velocity | motion.md |
 | Verbalized confidence | model-minds.md |
 | Verbs | game-design.md |
@@ -1133,7 +1158,9 @@ Every term, alphabetical, with the file in this folder that defines it. 1161 ter
 | View transition | motion.md |
 | Viral loop / viral coefficient | marketing-sales.md |
 | Visual anchor | decks-dataviz.md |
+| Visual encoding | decks-dataviz.md |
 | Visual hierarchy | layout-visual.md |
+| Visual language | layout-visual.md |
 | Visual regression testing | ux-accessibility.md |
 | Visual rhythm | layout-visual.md |
 | Voice | writing-rhetoric.md |
