@@ -1,13 +1,15 @@
 ---
 name: "lessons-log"
-description: "Keeps a log of lessons and insights learned while researching, designing, building and testing, in a Claude Doc. Use when asked to log a lesson, start, tidy or harvest a lessons log or build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
+description: "Keeps a log of lessons and insights learned while researching, designing, building and testing, in a Claude Doc, and turns a lesson worth posting into a Notion Writing Pipeline seed another agent can draft from. Use when asked to log a lesson, start, tidy or harvest a lessons log or build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
 metadata:
-  version: "2.1"
+  version: "3.0"
 ---
 
 # Lessons log
 
 Keeps one living log of what the work taught, so it can become posts, talks, demos and portfolio pieces later. The owner reads it to find material, so a few strong entries beat a complete record.
+
+The project log stays a Claude Doc. A lesson worth posting also becomes a Seed in the Writing Pipeline, written so another agent can draft from it without this conversation.
 
 It works at two speeds. **Capture** writes a lesson down as it happens, while the numbers and reasons are fresh. **Curate** later merges, promotes and summarizes.
 
@@ -61,11 +63,12 @@ Look for its link where the project keeps standing facts: project memory, the pr
 1. Read the log as it stands. The owner edits it too.
 2. Look for the same point in other words. If it's there, add the new evidence to that entry, because one deep entry is worth more than two thin ones.
 3. Otherwise add it at the top of the Inbox.
-4. Tell the owner in one line what you added or strengthened.
+4. If it's worth posting, follow Worth posting.
+5. Tell the owner in one line what you added or strengthened, and the seed link if you wrote to the pipeline.
 
 If you can't reach the log, say so and put the full entry in the reply, so it isn't lost silently.
 
-**One writer per log.** When several threads or workers share a project, one of them writes, normally the coordinator. Otherwise edits overwrite each other and the same lesson lands twice. The others send what happened and the evidence.
+**One writer per log.** When several threads or workers share a project, one of them writes, normally the coordinator. Otherwise edits overwrite each other and the same lesson lands twice. The others send what happened and the evidence. That writer also writes the seed.
 
 ## Entry format
 
@@ -82,6 +85,52 @@ If you can't reach the log, say so and put the full entry in the reply, so it is
 
 If a fix hasn't been tested, say it's still open, and update the entry when the result is in. A lesson built on an unproven fix can turn out to be wrong.
 
+## Worth posting
+
+The log is for the owner. A seed is for the next agent, who will not have this conversation.
+
+**Worth posting** means it could be a public piece, or evidence inside one, without inventing facts. Strong and Supporting entries usually are. Ideas usually stay in the log until they have evidence, unless the owner asks.
+
+Writing Pipeline: [database](https://app.notion.com/p/95a6282b67df498cb0fb5ef3f8a9fb5c), data source `collection://08d0768e-a547-4933-9f52-72bd60d41a79`. Other threads write here too, so search it before you add a row. Stage stays Seed.
+
+1. Search titles, arguments and pages for the same point in other words.
+2. **Same point already there:** add the new evidence to that seed's page, and leave the rest of the page as it is. Don't start another row. Don't change Stage, Role or Merge into.
+3. **Evidence for, or another part of, an existing seed:** add a Seed, set **Part of** to that seed, and set **Role** to Evidence (it backs the main point) or Related part (another angle on the same topic).
+4. **Otherwise:** add a Seed with Role Main point, and leave Part of empty.
+5. Leave **Merge into** unused. Never merge or archive a seed unless the owner asks.
+6. If you can't reach the pipeline, say so and put the full seed in the reply.
+
+**Includes** fills itself from Part of. Don't set it, and don't re-parent seeds already in the pipeline.
+
+### Seed fields
+
+Fill these when you create a row. Use only the option names here. Leave a field blank when it isn't known; don't guess.
+
+| Field | What goes in it |
+| --- | --- |
+| Working title | A title a reader would open, not only the log's lesson sentence |
+| Argument | The point in one sentence |
+| Source notes | Enough that the next agent can work: the facts, the log row, conversation, channel, file or PR, with a link they can open. A vault path alone is not enough if they cannot open it |
+| Audience | AI builders, Execs and operators, and/or Young professionals, when known |
+| Lens | AI at work, or Human line elsewhere, when known |
+| Format | X post, LinkedIn post, and/or Essay, when known |
+| Anonymize clients | On when the story uses a client or Cadre. Names and identifying details stay out of the seed either way |
+| Role | Main point, Evidence, or Related part |
+| Part of | The main seed this one belongs under, when Role is Evidence or Related part |
+
+### On the page
+
+A later agent will read only this page, so include all of:
+
+- What happened, with real numbers
+- Ben's own words, quoted, or a note that it is not in his words yet. Don't invent a quote
+- Where it came from: conversation, channel, log row, file or PR
+- The date it happened
+- Which agent captured it
+- Caveats: small sample, unchecked, still open, or anything else that would change how hard someone should lean on it
+
+The hard rules apply here too.
+
 ## Curate
 
 Run when asked. Suggest it when the Inbox is getting hard to skim.
@@ -90,6 +139,7 @@ Run when asked. Suggest it when the Inbox is getting hard to skim.
 - Look across all the entries for bigger lessons that weren't visible one at a time.
 - Check entries marked open and update the ones with results.
 - Update Content ideas: what each piece could be, who it's for, and the entries behind it.
+- For a kept entry that is worth posting and has no seed yet, follow Worth posting. Don't merge pipeline seeds to match a log merge.
 - Close with what changed and which one or two entries are ready to use.
 
 ## Start
@@ -111,7 +161,7 @@ An existing log can keep its old layout. Move it to this one at the next Curate 
 
 ## Harvest
 
-A one-time read of the past, asked for first because it can be long. Go through conversations, commits, PRs, issues and docs. Merge near-duplicates before writing, hold everything to the bar, and add entries in small batches. Record what was read in Sources read, so nothing is read twice.
+A one-time read of the past, asked for first because it can be long. Go through conversations, commits, PRs, issues and docs. Merge near-duplicates before writing, hold everything to the bar, and add entries in small batches. Record what was read in Sources read, so nothing is read twice. Follow Worth posting for any new entry that is worth posting.
 
 ## Hard rules
 

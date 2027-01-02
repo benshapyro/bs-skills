@@ -2,6 +2,13 @@
 
 History of changes to this skill, newest first. See the maintenance note in SKILL.md for how to keep this file current.
 
+## v3.0 — 2027-01-02 12:15 PST
+
+A lesson worth posting now becomes a Seed in the Notion Writing Pipeline, written so another agent can draft from it without this conversation, and related seeds are grouped. Directed by Ben Shapiro (2 Jan 2027). The project log stays a Claude Doc; its bar, capture, curate and hard rules are unchanged.
+
+- After capture, a Strong or Supporting lesson gets a Seed: Working title, Argument, Source notes, Audience, Lens, Format and Anonymize clients when known. The page holds what happened with real numbers, Ben's own words or a note that they aren't his yet, source, date, which agent captured it, and caveats. A vault path alone isn't enough.
+- Search the pipeline first. Same point: add evidence to the existing seed, don't start another. Evidence or another part of an existing seed: set Part of and Role (Main point, Evidence, Related part). Leave Merge into unused. Never merge or archive a seed unless Ben asks.
+
 ## v2.1 — 2026-12-24 14:34 PST
 
 Renamed from build-log, on Ben's pick (Dec 24). It records lessons, not builds, and the old name was easy to confuse with build-spec. New logs are titled "lessons log". Logs already called a build log are still found and keep their name, and "build log" still starts the skill.
