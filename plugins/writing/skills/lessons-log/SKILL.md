@@ -1,17 +1,19 @@
 ---
 name: "lessons-log"
-description: "Keeps a log of lessons and insights learned while researching, designing, building and testing, in a Claude Doc. Use when asked to log a lesson, start, tidy or harvest a lessons log or build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
+description: "Writes lessons and insights from researching, designing, building and testing as Seeds in the Notion Writing Pipeline. Use when asked to log a lesson, start, tidy or harvest a lessons log or build log, or when a piece of work finishes and something worth telling happened, even if nobody says 'log'."
 metadata:
-  version: "2.1"
+  version: "4.0"
 ---
 
 # Lessons log
 
-Keeps one living log of what the work taught, so it can become posts, talks, demos and portfolio pieces later. The owner reads it to find material, so a few strong entries beat a complete record.
+Keeps one living log of what the work taught, so it can become posts, talks, demos and portfolio pieces later. That log is the Notion Writing Pipeline. A few strong seeds beat a complete record.
 
-It works at two speeds. **Capture** writes a lesson down as it happens, while the numbers and reasons are fresh. **Curate** later merges, promotes and summarizes.
+Write a Seed so another agent can draft from it without this conversation. Do not create a Claude Doc lessons log, and do not add entries to an existing one. Claude Doc logs already in a project are left as they are; they are no longer written to. Copying their entries into the pipeline is a separate cleanup, only when asked.
 
-Put a captured lesson in the log's Inbox right away, not only in a chat reply. Lessons that were only offered in chat got lost. The owner keeps or cuts them in the log.
+It works at two speeds. **Capture** writes a lesson down as it happens, while the numbers and reasons are fresh. **Tidy** later groups related seeds. Put a captured lesson in the pipeline right away, not only in a chat reply. Lessons that were only offered in chat got lost.
+
+Writing Pipeline: [database](https://app.notion.com/p/95a6282b67df498cb0fb5ef3f8a9fb5c), data source `collection://08d0768e-a547-4933-9f52-72bd60d41a79`. Other threads write here too, so search it before you add a row. Stage stays Seed.
 
 ## The bar
 
@@ -19,7 +21,7 @@ Put a captured lesson in the log's Inbox right away, not only in a chat reply. L
 
 - *Different project* rules out facts that only matter here.
 - *Surprise* rules out advice that's true but obvious. Judge it for at least one audience the owner writes for, such as students, practitioners or executives. What's obvious to one can be news to another, so note who it's for.
-- *Evidence* rules out opinions. A promising idea with nothing measured yet can go in, marked "Idea".
+- *Evidence* rules out opinions. A promising idea with nothing measured yet can go in, marked "Idea" on the page.
 
 Two examples:
 
@@ -42,9 +44,9 @@ For each candidate, work out:
 
 The answers usually hold the lesson. The event itself is only the example. If question 4 has no answer, it's probably a local fix and doesn't belong here.
 
-Use question 5 to connect entries. When a new one is an example of something already in the log, say so and strengthen that lesson. When two or more point the same way, write the bigger lesson above them, with the entries as its evidence. Suggest it to the owner as soon as you see it, because one well-supported idea makes a better piece than several small ones. Say so when the bigger idea is already well known; then the examples are what's new.
+Use question 5 to connect seeds. When a new one is an example of something already in the pipeline, add the evidence to that seed, or set Part of. When two or more point the same way, suggest the bigger lesson to the owner as soon as you see it, because one well-supported idea makes a better piece than several small ones. Group them with Part of and Role; don't merge or archive the existing seeds. Say so when the bigger idea is already well known; then the examples are what's new.
 
-Don't force it. An entry can stand alone.
+Don't force it. A seed can stand alone.
 
 ## When to run
 
@@ -52,72 +54,76 @@ Don't force it. An entry can stand alone.
 - **A piece of work finishes:** a PR merges, a test run reports, a research question is answered, a design is signed off. Look back over it.
 - **Mid-work:** something clears the bar. Capture it and mention it in one line.
 
-## Find the log
+If asked to start a lessons log, the pipeline is it. Don't create a Claude Doc. Offer a Harvest into the pipeline.
 
-Look for its link where the project keeps standing facts: project memory, the project instructions, or a `Lessons log:` line in CLAUDE.md or AGENTS.md. Older projects may call it a build log (`Build log:`); use that one and leave its name alone. If there's none, ask once whether to start one. In a one-off chat, offer to keep the rows in the reply instead.
+A `Lessons log:` or `Build log:` link in project instructions is an old Claude Doc. Leave it. Don't write to it.
 
 ## Capture
 
-1. Read the log as it stands. The owner edits it too.
-2. Look for the same point in other words. If it's there, add the new evidence to that entry, because one deep entry is worth more than two thin ones.
-3. Otherwise add it at the top of the Inbox.
-4. Tell the owner in one line what you added or strengthened.
+1. Search titles, arguments and pages for the same point in other words.
+2. **Same point already there:** add the new evidence to that seed's page, and leave the rest of the page as it is. Don't start another row. Don't change Stage, Role or Merge into.
+3. **Evidence for, or another part of, an existing seed:** add a Seed, set **Part of** to that seed, and set **Role** to Evidence (it backs the main point) or Related part (another angle on the same topic).
+4. **Otherwise:** add a Seed. Leave Role empty, or set Main point only if at least one other seed is grouped under it. Don't set Main point on a seed with nothing under it. Leave Part of empty.
+5. Leave **Merge into** unused. Never merge or archive a seed unless the owner asks.
+6. Tell the owner in one line what you added or strengthened, with the seed link.
 
-If you can't reach the log, say so and put the full entry in the reply, so it isn't lost silently.
+**Includes** fills itself from Part of. Don't set it, and don't re-parent seeds already in the pipeline.
 
-**One writer per log.** When several threads or workers share a project, one of them writes, normally the coordinator. Otherwise edits overwrite each other and the same lesson lands twice. The others send what happened and the evidence.
+If you can't reach the pipeline, say so and put the full seed in the reply, so it isn't lost silently.
 
-## Entry format
+**One writer.** When several threads or workers share a project, one of them writes, normally the coordinator. The others send what happened and the evidence. Search anyway: other projects write to the same pipeline.
 
-| Column | What goes in it |
+If a fix hasn't been tested, say it's still open on the page, and update the seed when the result is in. A lesson built on an unproven fix can turn out to be wrong.
+
+## Seed
+
+Fill these when you create a row. Use only the option names here. Leave a field blank when it isn't known; don't guess.
+
+| Field | What goes in it |
 | --- | --- |
-| Date | The day it happened |
-| Lesson | The point as one short claim |
-| What happened | What looked true, what was really going on, why, and the fix. Short enough to skim, complete enough for someone who wasn't there. Use real numbers and explain any jargon |
-| Where else it applies | Other situations where this would happen |
-| Who it's for | The audiences who would find it useful and new |
-| Evidence | Links to the source: a PR, a run, a doc, a conversation |
-| Strength | Strong (carries a piece alone), Supporting (evidence inside a stronger piece) or Idea (nothing measured yet). Claude suggests, the owner decides |
-| Used | "Not yet", or where it was used. The owner fills this in |
+| Working title | A title a reader would open |
+| Argument | The point in one sentence |
+| Source notes | Enough that the next agent can work: the facts, conversation, channel, log row, file or PR, with a link they can open. A vault path alone is not enough if they cannot open it |
+| Audience | AI builders, Execs and operators, and/or Young professionals, when known |
+| Lens | AI at work, or Human line elsewhere, when known |
+| Format | X post, LinkedIn post, and/or Essay, when known |
+| Anonymize clients | On when the story uses a client or Cadre. Names and identifying details stay out of the seed either way |
+| Role | Evidence or Related part when grouped; Main point only if something sits under it; otherwise leave empty |
+| Part of | The main seed this one belongs under, when Role is Evidence or Related part |
 
-If a fix hasn't been tested, say it's still open, and update the entry when the result is in. A lesson built on an unproven fix can turn out to be wrong.
+### On the page
 
-## Curate
+A later agent will read only this page, so include all of:
 
-Run when asked. Suggest it when the Inbox is getting hard to skim.
+- What happened, with real numbers. Cover what looked true, what was really going on, why, the fix, and where else it applies
+- Ben's own words, quoted, or a note that it is not in his words yet. Don't invent a quote
+- Where it came from: conversation, channel, log row, file or PR
+- The date it happened
+- Which agent captured it
+- Caveats: small sample, unchecked, still open, Idea, or anything else that would change how hard someone should lean on it
 
-- Go through the Inbox with the owner: keep, merge or cut. Kept entries move to Lessons. Cutting is their call.
-- Look across all the entries for bigger lessons that weren't visible one at a time.
-- Check entries marked open and update the ones with results.
-- Update Content ideas: what each piece could be, who it's for, and the entries behind it.
-- Close with what changed and which one or two entries are ready to use.
+The hard rules apply here too.
 
-## Start
+## Tidy
 
-Create the log as a Claude Doc titled "<Project> lessons log", save its link where the project keeps standing facts, and tell the owner where. Offer a Harvest.
+Run when asked. Suggest it when related seeds are getting hard to see as one idea.
 
-Sections, top to bottom, with the most useful first:
-
-1. **Bigger lessons.** Each with a short explanation, its examples and where else it applies.
-2. **How this log works.** What it's for, the bar, who writes, and what the owner decides.
-3. **Inbox.** New entries, newest first.
-4. **Lessons.** Kept entries, newest first.
-5. **Content ideas.**
-6. **Sources read.** What a Harvest covered.
-
-Add a section only when there's something to put in it. Keep one log per project unless the owner asks otherwise.
-
-An existing log can keep its old layout. Move it to this one at the next Curate if the owner wants that.
+- Look across seeds for bigger lessons that weren't visible one at a time.
+- Check seeds marked open and update the ones with results.
+- Suggest grouping with Part of and Role. Don't merge or archive to tidy.
+- Close with what changed and which one or two seeds are ready to use.
 
 ## Harvest
 
-A one-time read of the past, asked for first because it can be long. Go through conversations, commits, PRs, issues and docs. Merge near-duplicates before writing, hold everything to the bar, and add entries in small batches. Record what was read in Sources read, so nothing is read twice.
+A one-time read of the past, asked for first because it can be long. Go through conversations, commits, PRs, issues and docs. Merge near-duplicates in your head before writing, hold everything to the bar, and add seeds in small batches. In the reply, record what was read, so nothing is read twice. Don't copy an existing Claude Doc log into the pipeline unless asked.
 
 ## Hard rules
 
 - Never invent a number, link, date or piece of evidence.
-- Never include secrets, or name private people, clients or other users. The log may become public.
-- Never overwrite the owner's edits or their Strength and Used calls.
+- Never include secrets, or name private people, clients or other users. A seed may become public.
+- Never overwrite the owner's edits.
+- Never merge or archive a seed, or fill Merge into, unless the owner asks.
+- Never create a Claude Doc lessons log, and never add to an existing one.
 
 ## Keeping this skill up to date
 
